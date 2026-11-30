@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleaning Test Page | Example Docs</title>
+<meta name="description" content="A page full of noise around a small amount of real content.">
+<style>
+  body { font-family: sans-serif; }
+  .ad { background: #ffd; }
+</style>
+<script>window.analytics = { track: function () {} }; analytics.track('view');</script>
+</head>
+<body>
+<div class="cookie-banner" role="dialog">We use cookies. <button>Accept all</button></div>
+<div class="ad" data-ad="top"><p>SPONSORED: ten thousand books for one low price!</p></div>
+<header>
+  <nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/docs/">Docs</a>
+    <a href="/docs/guide/">Guide</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Cleaning Test Page</h1>
+  <p>This is the first paragraph with <strong>bold</strong> and <em>emphasised</em> text.</p>
+  <p>
+     A second paragraph
+     split over    several lines   and spaces.
+  </p>
+
+  <h2>Reading list</h2>
+  <ul>
+    <li>Top level one
+      <ul>
+        <li>Nested a</li>
+        <li>Nested b</li>
+      </ul>
+    </li>
+    <li>Top level two</li>
+  </ul>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>First step</li>
+    <li>Second step</li>
+    <li>Third step</li>
+  </ol>
+
+  <h3>Price table</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Price</th><th>Stock</th></tr></thead>
+    <tbody>
+      <tr><td>Hardcover</td><td>$24.99</td><td>12</td></tr>
+      <tr><td>Paperback</td><td>$12.50</td><td>40</td></tr>
+      <tr><td>Ebook</td><td>$7.00</td><td>unlimited</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Sample code</h3>
+  <pre><code>const books = await fetch('/api/books');
+console.log(books.length);</code></pre>
+
+  <blockquote>Reading is to the mind what exercise is to the body.</blockquote>
+
+  <h2>Links</h2>
+  <p>
+    <a href="/docs/guide/intro">Relative link</a>,
+    <a href="https://example.com/absolute/page?b=2&amp;a=1">absolute link with unsorted query</a>,
+    <a href="/docs/guide/intro#section-2">same page with a fragment</a>,
+    <a href="mailto:editor@example.com">mail link</a>,
+    <a href="javascript:void(0)">javascript link</a>,
+    <a href="/docs/page?id=7&amp;utm_source=newsletter&amp;utm_medium=email">tracking parameters</a>,
+    <a href="../up/one">dot segments</a>,
+    <a href="HTTP://EXAMPLE.com:80/Mixed/Case">upper-case host and default port</a>,
+    <a href="/files/book.pdf">linked pdf</a>,
+    <a href="/empty-text"></a>
+  </p>
+  <script>document.write('<p>injected paragraph that must not appear</p>');</script>
+</main>
+
+<aside class="ad" data-ad="sidebar"><h3>Advertisement</h3><p>Premium reading lamps, now 20% off.</p></aside>
+<footer>
+  <p>Copyright 2026 Example Docs. All rights reserved.</p>
+  <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+</footer>
+<noscript><p>Please enable JavaScript.</p></noscript>
+</body>
+</html>
