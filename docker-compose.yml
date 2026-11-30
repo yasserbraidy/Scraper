@@ -1,0 +1,91 @@
+name: scraper
+
+x-app-env: &app-env
+  ConnectionStrings__Database: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+  Redis__ConnectionString: redis:6379
+  RabbitMq__Host: rabbitmq
+  RabbitMq__User: ${RABBITMQ_USER}
+  RabbitMq__Password: ${RABBITMQ_PASSWORD}
+  Jwt__Key: ${JWT_KEY}
+  TESTSITE_URL: ${TESTSITE_URL:-http://testsite:8080}
+  Crawler__UserAgent: ${CRAWLER_USER_AGENT:-ScraperBot/1.0 (+https://example.org/bot; mailto:crawler@example.org)}
+  Crawler__MaxAttempts: ${CRAWLER_MAX_ATTEMPTS:-5}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports: ["127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"]
+    volumes: [rabbitdata:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  testsite:
+    build: { context: ., target: testsite }
+    environment:
+      TESTSITE_LATENCY_MS: ${TESTSITE_LATENCY_MS:-0}
+    ports: ["127.0.0.1:${TESTSITE_PORT:-8081}:8080"]
+
+  migrator:
+    build: { context: ., target: migrator }
+    environment:
+      <<: *app-env
+      Seed__Admin__Email: ${SEED_ADMIN_EMAIL}
+      Seed__Admin__Password: ${SEED_ADMIN_PASSWORD}
+      Seed__Viewer__Email: ${SEED_VIEWER_EMAIL}
+      Seed__Viewer__Password: ${SEED_VIEWER_PASSWORD}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ., target: api }
+    environment: *app-env
+    ports: ["${API_PORT:-8080}:8080"]
+    depends_on:
+      migrator: { condition: service_completed_successfully }
+      testsite: { condition: service_started }
+
+  # Scale with: docker compose up --scale worker=4
+  worker:
+    build: { context: ., target: worker }
+    environment: *app-env
+    depends_on:
+      migrator: { condition: service_completed_successfully }
+      testsite: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  rabbitdata:
