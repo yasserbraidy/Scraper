@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>false</UseAppHost>
+    <ClientRoot>$(MSBuildProjectDirectory)\..\Scraper.Client\</ClientRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Scraper.Application\Scraper.Application.csproj" />
+    <ProjectReference Include="..\Scraper.Infrastructure\Scraper.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\config\sites.json" Link="config\sites.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    One app, one origin: `dotnet publish` builds the React client (src/Scraper.Client) and copies it into wwwroot, so the
+    API serves the UI. Build, test and `dotnet ef` never run npm.
+      -p:SkipClientBuild=true    use an existing Scraper.Client/build (the Docker image builds it in a Node stage)
+      -p:SkipClientPublish=true  publish the API alone
+  -->
+  <Target Name="PublishClient" AfterTargets="ComputeFilesToPublish" Condition="'$(SkipClientPublish)' != 'true'">
+    <Exec WorkingDirectory="$(ClientRoot)" Command="npm ci --no-audit --no-fund"
+          Condition="'$(SkipClientBuild)' != 'true' And !Exists('$(ClientRoot)node_modules')" />
+    <Exec WorkingDirectory="$(ClientRoot)" Command="npm run build"
+          EnvironmentVariables="VITE_API_BASE_URL=/api/v1" Condition="'$(SkipClientBuild)' != 'true'" />
+    <Error Condition="!Exists('$(ClientRoot)build\index.html')"
+           Text="Client build not found at $(ClientRoot)build\index.html. Build Scraper.Client first or pass -p:SkipClientPublish=true." />
+    <ItemGroup>
+      <_ClientFile Include="$(ClientRoot)build\**\*" />
+      <ResolvedFileToPublish Include="@(_ClientFile)" RelativePath="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+                             CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>
