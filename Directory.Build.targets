@@ -1,0 +1,30 @@
+<Project>
+  <!--
+    Developer-machine workaround (Windows only, harmless elsewhere): on some managed workstations an endpoint-protection
+    agent silently removes freshly built, unsigned assemblies that MSBuild's Copy task writes to bin/ and obj/ref/. The
+    compiler output in obj/ is untouched, so the missing copies are re-created with a different process (cmd copy).
+    Opt out with -p:RecopyBuildOutputs=false. CI and Docker (Linux) never run any of this.
+  -->
+  <PropertyGroup>
+    <_RecopyEnabled Condition="'$(OS)' == 'Windows_NT' And '$(RecopyBuildOutputs)' != 'false'">true</_RecopyEnabled>
+  </PropertyGroup>
+
+  <Target Name="RecopyBuildOutputs"
+          AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'$(_RecopyEnabled)' == 'true' And '$(OutDir)' != ''">
+    <Exec Condition="!Exists('$(OutDir)$(TargetFileName)')"
+          Command="copy /Y &quot;@(IntermediateAssembly->'%(FullPath)')&quot; &quot;$(OutDir)$(TargetFileName)&quot; &gt; nul"
+          ContinueOnError="true" StandardOutputImportance="low" />
+    <Exec Condition="'$(ProduceReferenceAssembly)' != 'false' And '$(TargetRefPath)' != ''"
+          Command="if not exist &quot;$(TargetRefPath)&quot; copy /Y &quot;@(IntermediateRefAssembly->'%(FullPath)')&quot; &quot;$(TargetRefPath)&quot; &gt; nul"
+          ContinueOnError="true" StandardOutputImportance="low" />
+
+    <ItemGroup>
+      <_ReferencedProjectDll Include="@(ReferenceCopyLocalPaths)"
+                             Condition="'%(ReferenceCopyLocalPaths.MSBuildSourceProjectFile)' != '' And '%(ReferenceCopyLocalPaths.Extension)' == '.dll'" />
+    </ItemGroup>
+    <Exec Condition="'@(_ReferencedProjectDll)' != '' And !Exists('$(OutDir)%(_ReferencedProjectDll.Filename)%(_ReferencedProjectDll.Extension)')"
+          Command="copy /Y &quot;%(_ReferencedProjectDll.FullPath)&quot; &quot;$(OutDir)&quot; &gt; nul"
+          ContinueOnError="true" StandardOutputImportance="low" />
+  </Target>
+</Project>

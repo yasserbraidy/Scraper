@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Scraper.Api/Scraper.Api.csproj" />
+    <Project Path="src/Scraper.Application/Scraper.Application.csproj" />
+    <Project Path="src/Scraper.Domain/Scraper.Domain.csproj" />
+    <Project Path="src/Scraper.Infrastructure/Scraper.Infrastructure.csproj" />
+    <Project Path="src/Scraper.Migrator/Scraper.Migrator.csproj" />
+    <Project Path="src/Scraper.TestSite/Scraper.TestSite.csproj" />
+    <Project Path="src/Scraper.Worker/Scraper.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Scraper.UnitTests/Scraper.UnitTests.csproj" />
+  </Folder>
+</Solution>
