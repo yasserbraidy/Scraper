@@ -1,32 +1,49 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
-import { Badge } from './common';
+import { Icon } from './common';
 
 export function Layout() {
   const { user, logout } = useAuth();
   return (
     <div className="shell">
-      <header className="topbar">
-        <strong className="brand">Scraper Console</strong>
-        <nav aria-label="Main">
+      <aside className="sidebar">
+        <div className="brand">
+          <span className="brand-logo">
+            <Icon name="bolt" />
+          </span>
+          <span>
+            Scraper
+            <small>Distributed crawler</small>
+          </span>
+        </div>
+        <nav className="nav" aria-label="Main">
+          <span className="nav-label">Workspace</span>
           <NavLink to="/" end>
+            <Icon name="dashboard" />
             Dashboard
           </NavLink>
-          <NavLink to="/search">Search</NavLink>
-          <NavLink to="/documents">Documents</NavLink>
+          <NavLink to="/search">
+            <Icon name="search" />
+            Search
+          </NavLink>
+          <NavLink to="/documents">
+            <Icon name="docs" />
+            Documents
+          </NavLink>
         </nav>
-        <div className="who">
-          {user && (
-            <>
-              <span>{user.email}</span>
-              <Badge tone={user.role === 'Admin' ? 'info' : 'neutral'}>{user.role}</Badge>
-              <button type="button" onClick={() => void logout()}>
-                Log out
-              </button>
-            </>
-          )}
-        </div>
-      </header>
+        {user && (
+          <div className="sidebar-foot">
+            <span className="avatar">{user.email.charAt(0).toUpperCase()}</span>
+            <span className="who-text">
+              <strong title={user.email}>{user.email}</strong>
+              <span>{user.role}</span>
+            </span>
+            <button type="button" className="icon-btn" title="Log out" aria-label="Log out" onClick={() => void logout()}>
+              <Icon name="logout" />
+            </button>
+          </div>
+        )}
+      </aside>
       <main className="content">
         <Outlet />
       </main>

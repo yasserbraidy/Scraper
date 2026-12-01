@@ -7,7 +7,7 @@ import {
   useDocumentVersions,
   useRawPage,
 } from '../../application/hooks';
-import { Badge, Empty, ErrorBox, Loading } from '../components/common';
+import { Badge, Empty, ErrorBox, Icon, Loading, Panel } from '../components/common';
 import { ContentBlocks } from '../components/ContentBlocks';
 import { formatDateTime, shortHash } from '../components/format';
 
@@ -32,9 +32,10 @@ export function DocumentPage() {
 
   return (
     <article>
-      <p>
-        <Link to="/documents">← Documents</Link>
-      </p>
+      <Link to="/documents" className="crumbs">
+        <Icon name="arrow" /> Documents
+      </Link>
+      <div className="doc-head">
       <h1>{title || d.url}</h1>
       <p className="meta">
         <Badge tone="neutral">{d.site}</Badge>{' '}
@@ -46,11 +47,12 @@ export function DocumentPage() {
           {d.url}
         </a>
       </p>
-      <p className="muted">
+      <p className="muted" style={{ marginBottom: 0 }}>
         Crawled {formatDateTime(d.crawledAt)} · first seen {formatDateTime(d.firstSeenAt)} · last seen{' '}
         {formatDateTime(d.lastSeenAt)}
         {d.removedAt ? ` · removed ${formatDateTime(d.removedAt)}` : ''} · hash {shortHash(d.contentHash)}
       </p>
+      </div>
       {viewing !== null && (
         <p className="alert alert-info">
           Viewing historical version {viewing}.{' '}
@@ -61,7 +63,7 @@ export function DocumentPage() {
       )}
 
       <div className="doc-layout">
-        <div>
+        <section className="panel">
           {Object.keys(fields).length > 0 && (
             <dl className="fields">
               {Object.entries(fields).map(([k, v]) => (
@@ -74,10 +76,12 @@ export function DocumentPage() {
           )}
           {viewing !== null && historical.isLoading ? <Loading /> : <ContentBlocks blocks={blocks ?? []} />}
           {historical.error ? <ErrorBox error={historical.error} /> : null}
-        </div>
+        </section>
 
-        <aside>
-          <h2>Version history</h2>
+        <aside className="panel">
+          <div className="panel-head">
+            <h2>Version history</h2>
+          </div>
           {versions.isLoading && <Loading />}
           {versions.error ? <ErrorBox error={versions.error} /> : null}
           <ul className="versions">
@@ -101,12 +105,12 @@ export function DocumentPage() {
 
       <LinksSection id={id} />
 
-      <section>
+      <Panel>
         <button type="button" onClick={() => setShowRaw((s) => !s)} aria-expanded={showRaw}>
           {showRaw ? 'Hide' : 'Show'} raw HTML and fetch details
         </button>
         {showRaw && <RawSection id={id} />}
-      </section>
+      </Panel>
     </article>
   );
 }
@@ -117,8 +121,7 @@ function LinksSection({ id }: { id: string }) {
   if (links.error || !links.data) return <ErrorBox error={links.error} />;
   const { outgoing, incoming } = links.data;
   return (
-    <section>
-      <h2>Links</h2>
+    <Panel title="Links">
       <div className="two-col">
         <div>
           <h3>Outgoing ({outgoing.length})</h3>
@@ -158,7 +161,7 @@ function LinksSection({ id }: { id: string }) {
           )}
         </div>
       </div>
-    </section>
+    </Panel>
   );
 }
 
