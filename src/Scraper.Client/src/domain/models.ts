@@ -219,3 +219,108 @@ export interface Health {
     lastSeen: string;
   }[];
 }
+
+export interface ThroughputPoint {
+  time: string;
+  succeeded: number;
+  failed: number;
+  retried: number;
+  skipped: number;
+}
+
+export interface Throughput {
+  windowMinutes: number;
+  bucketSeconds: number;
+  totalFinished: number;
+  pagesPerMinute: number;
+  points: ThroughputPoint[];
+}
+
+export type CrawlOutcome =
+  | 'None'
+  | 'New'
+  | 'Changed'
+  | 'Unchanged'
+  | 'NotModified'
+  | 'Removed'
+  | 'Rejected'
+  | 'BlockedByRobots'
+  | 'NotHtml';
+
+export interface Job {
+  crawlId: string;
+  site: string;
+  url: string;
+  depth: number;
+  status: CrawlUrlStatus;
+  outcome: CrawlOutcome;
+  attempts: number;
+  httpStatus: number | null;
+  lastError: string | null;
+  createdAt: string;
+  updatedAt: string;
+  documentId: string | null;
+}
+
+export interface JobQuery {
+  crawlId?: string;
+  site?: string;
+  status?: CrawlUrlStatus;
+  q?: string;
+  page: number;
+  pageSize: number;
+}
+
+export type ChangeKind = 'Changed' | 'New' | 'Removed';
+
+export interface Change {
+  documentId: string;
+  site: string;
+  url: string;
+  title: string;
+  kind: ChangeKind;
+  versionNo: number;
+  previousVersionNo: number | null;
+  at: string;
+  crawlId: string | null;
+}
+
+export type ActivitySeverity = 'ok' | 'info' | 'warn' | 'bad';
+
+export interface ActivityEvent {
+  type: string;
+  severity: ActivitySeverity;
+  time: string;
+  title: string;
+  detail: string | null;
+  site: string | null;
+  url: string | null;
+  crawlId: string | null;
+  documentId: string | null;
+}
+
+export type DiffKind = 'Same' | 'Added' | 'Removed';
+
+export interface BlockDiff {
+  kind: DiffKind;
+  blockType: string;
+  text: string;
+}
+
+export interface FieldDiff {
+  name: string;
+  before: string | null;
+  after: string | null;
+}
+
+export interface DocumentDiff {
+  documentId: string;
+  fromVersion: number;
+  toVersion: number;
+  titleBefore: string | null;
+  titleAfter: string | null;
+  added: number;
+  removed: number;
+  fields: FieldDiff[];
+  blocks: BlockDiff[];
+}

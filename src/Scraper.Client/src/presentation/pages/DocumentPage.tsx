@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   useDocument,
   useDocumentLinks,
@@ -8,11 +8,14 @@ import {
   useRawPage,
 } from '../../application/hooks';
 import { Badge, Empty, ErrorBox, Icon, Loading, Panel } from '../components/common';
+import { DiffPanel } from '../components/DiffPanel';
 import { ContentBlocks } from '../components/ContentBlocks';
 import { formatDateTime, shortHash } from '../components/format';
 
 export function DocumentPage() {
   const { id = '' } = useParams();
+  const [searchParams] = useSearchParams();
+  const diffTo = Number.parseInt(searchParams.get('diff') ?? '', 10) || undefined;
   const doc = useDocument(id);
   const versions = useDocumentVersions(id);
   const [selected, setSelected] = useState<number | null>(null);
@@ -102,6 +105,8 @@ export function DocumentPage() {
           </ul>
         </aside>
       </div>
+
+      {versions.data && versions.data.length > 1 && <DiffPanel id={id} versions={versions.data} initialTo={diffTo} />}
 
       <LinksSection id={id} />
 

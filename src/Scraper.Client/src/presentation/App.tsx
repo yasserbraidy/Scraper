@@ -1,9 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { RequireRole } from './components/RequireRole';
+import { ActivityPage } from './pages/ActivityPage';
+import { ChangesPage } from './pages/ChangesPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DocumentPage } from './pages/DocumentPage';
 import { DocumentsPage } from './pages/DocumentsPage';
+import { JobsPage } from './pages/JobsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SearchPage } from './pages/SearchPage';
 
@@ -19,6 +22,9 @@ export function App() {
         }
       >
         <Route index element={<DashboardPage />} />
+        <Route path="jobs" element={<JobsPage />} />
+        <Route path="activity" element={<ActivityPage />} />
+        <Route path="changes" element={<ChangesPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="documents/:id" element={<DocumentPage />} />

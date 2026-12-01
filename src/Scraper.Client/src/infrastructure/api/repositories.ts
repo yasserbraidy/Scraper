@@ -4,22 +4,28 @@ import type {
   DocumentPort,
   OperationsPort,
   Ports,
+  TrackingPort,
 } from '../../application/ports';
 import type {
+  ActivityEvent,
+  Change,
   Crawl,
   CrawlDetail,
   DeadLetter,
   DocumentDetail,
+  DocumentDiff,
   DocumentLinks,
   DocumentListItem,
   DocumentVersion,
   DocumentVersionSummary,
   Health,
+  Job,
   Paged,
   RawPage,
   SearchHit,
   Session,
   Site,
+  Throughput,
 } from '../../domain/models';
 import { HttpClient } from './httpClient';
 
@@ -86,6 +92,19 @@ class ApiOperations implements OperationsPort {
   retryDeadLetter = (id: string) => this.http.post<DeadLetter>(`/dlq/${id}/retry`);
 }
 
+class ApiTracking implements TrackingPort {
+  constructor(private readonly http: HttpClient) {}
+  throughput: TrackingPort['throughput'] = (minutes, bucketSeconds) =>
+    this.http.get<Throughput>('/metrics/throughput', { minutes, bucketSeconds });
+  jobs: TrackingPort['jobs'] = (q) =>
+    this.http.get<Paged<Job>>('/jobs', { crawlId: q.crawlId, site: q.site, status: q.status, q: q.q, page: q.page, pageSize: q.pageSize });
+  activity: TrackingPort['activity'] = (take, types) =>
+    this.http.get<ActivityEvent[]>('/activity', { take, types: types.length ? types.join(',') : undefined });
+  changes: TrackingPort['changes'] = (kind, site, page, pageSize) =>
+    this.http.get<Paged<Change>>('/changes', { kind, site, page, pageSize });
+  diff: TrackingPort['diff'] = (id, from, to) => this.http.get<DocumentDiff>(`/documents/${id}/diff`, { from, to });
+}
+
 export function createPorts(baseUrl: string = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'): Ports {
   const http = new HttpClient(baseUrl);
   return {
@@ -93,5 +112,6 @@ export function createPorts(baseUrl: string = import.meta.env.VITE_API_BASE_URL 
     crawls: new ApiCrawls(http),
     documents: new ApiDocuments(http),
     operations: new ApiOperations(http),
+    tracking: new ApiTracking(http),
   };
 }

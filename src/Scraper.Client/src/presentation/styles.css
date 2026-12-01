@@ -1011,3 +1011,196 @@ pre.raw {
     padding: 0.65rem 0.8rem;
   }
 }
+
+/* ───────── Charts ───────── */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.charts .panel {
+  margin-bottom: 0;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+.chart .grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 3 4;
+}
+.fill-ok { fill: var(--ok); }
+.fill-bad { fill: var(--bad); }
+.fill-warn { fill: var(--warn); }
+.fill-accent { fill: var(--accent); }
+.fill-info { fill: var(--info); }
+.stroke-ok { stroke: var(--ok); }
+.stroke-bad { stroke: var(--bad); }
+.stroke-warn { stroke: var(--warn); }
+.stroke-accent { stroke: var(--accent); }
+.stroke-info { stroke: var(--info); }
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.dot-ok { background: var(--ok); }
+.dot-bad { background: var(--bad); }
+.dot-warn { background: var(--warn); }
+.dot-accent { background: var(--accent); }
+.dot-info { background: var(--info); }
+
+/* ───────── Filters, tabs, chips ───────── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.toolbar .grow {
+  flex: 1 1 220px;
+}
+.tabs {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+  background: var(--neutral-soft);
+}
+.tabs button {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.tabs button.on {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.filter-chips button {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.filter-chips button.on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* ───────── Timeline ───────── */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.25rem 1rem;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+}
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 2.6rem;
+  bottom: -0.35rem;
+  width: 2px;
+  background: var(--border);
+}
+.tl-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.tl-ok { color: var(--ok); background: var(--ok-soft); }
+.tl-info { color: var(--info); background: var(--info-soft); }
+.tl-warn { color: var(--warn); background: var(--warn-soft); }
+.tl-bad { color: var(--bad); background: var(--bad-soft); }
+.tl-title {
+  font-weight: 600;
+}
+.tl-detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.tl-time {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* ───────── Diff ───────── */
+.diff {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+}
+.diff-line {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  padding: 0.2rem 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-Added { background: var(--ok-soft); color: var(--ok); }
+.diff-Removed { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 50%, transparent); }
+.diff-Same { color: var(--muted); }
+.diff-tag {
+  opacity: 0.6;
+  font-size: 0.7rem;
+  margin-right: 0.4rem;
+}
+.field-diff {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 20px minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.field-diff .before { color: var(--bad); text-decoration: line-through; }
+.field-diff .after { color: var(--ok); font-weight: 600; }
+.diff-summary {
+  display: flex;
+  gap: 0.5rem;
+}

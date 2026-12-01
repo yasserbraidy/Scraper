@@ -5,6 +5,8 @@ import {
   useCrawls,
   useDeadLetters,
   useHealth,
+  useQueueHistory,
+  useThroughput,
   useRetryDeadLetter,
   useSites,
   useStartCrawl,
@@ -12,6 +14,7 @@ import {
 import { isAdmin } from '../../domain/roles';
 import type { Crawl, CrawlMode } from '../../domain/models';
 import { Badge, Empty, ErrorBox, Icon, Loading, PageHeader, Panel, type IconName } from '../components/common';
+import { Legend, Lines, StackedBars } from '../components/charts';
 import { formatDateTime, shortId } from '../components/format';
 
 export function DashboardPage() {
@@ -23,6 +26,7 @@ export function DashboardPage() {
     <>
       <PageHeader title="Dashboard" subtitle="Crawl progress, queue and workers, refreshed automatically." live />
       <SystemPanel />
+      <ChartsRow />
       {admin && <StartCrawlForm onStarted={setSelected} />}
       <CrawlsPanel selected={selected} onSelect={setSelected} />
       <CrawlErrors crawlId={selected} />
@@ -89,6 +93,43 @@ function SystemPanel() {
         )}
       </Panel>
     </>
+  );
+}
+
+function ChartsRow() {
+  const throughput = useThroughput(30, 60);
+  const health = useHealth();
+  const history = useQueueHistory(health.data);
+  const t = throughput.data;
+  return (
+    <div className="charts">
+      <Panel
+        title="Throughput"
+        subtitle={t ? `${t.pagesPerMinute} pages in the last minute · ${t.totalFinished} finished in ${t.windowMinutes} min` : 'Finished jobs per minute'}
+        actions={<Legend series={[{ name: 'Succeeded', tone: 'ok' }, { name: 'Failed', tone: 'bad' }, { name: 'Retried', tone: 'warn' }]} />}
+      >
+        {!t ? (
+          <Loading />
+        ) : (
+          <StackedBars
+            data={t.points.map((p) => ({ values: [p.succeeded, p.failed, p.retried] }))}
+            series={[{ name: 'Succeeded', tone: 'ok' }, { name: 'Failed', tone: 'bad' }, { name: 'Retried', tone: 'warn' }]}
+            caption={[`${t.windowMinutes} min ago`, 'now']}
+          />
+        )}
+      </Panel>
+      <Panel
+        title="Queue and workers"
+        subtitle="Sampled every few seconds while this page is open"
+        actions={<Legend series={[{ name: 'Ready', tone: 'accent' }, { name: 'Retrying', tone: 'warn' }, { name: 'Workers', tone: 'ok' }]} />}
+      >
+        <Lines
+          data={history.map((s) => [s.ready, s.retrying, s.workers])}
+          series={[{ name: 'Ready', tone: 'accent' }, { name: 'Retrying', tone: 'warn' }, { name: 'Workers', tone: 'ok' }]}
+          caption={[history.length > 1 ? `${history.length} samples` : 'collecting…', 'now']}
+        />
+      </Panel>
+    </div>
   );
 }
 

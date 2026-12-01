@@ -1,7 +1,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
 import type { DocumentQuery } from './ports';
 import { usePorts } from './PortsContext';
-import type { StartCrawlInput } from '../domain/models';
+import type { ChangeKind, Health, JobQuery, StartCrawlInput } from '../domain/models';
 
 /** Live views poll this often (the spec allows polling). */
 export const POLL_MS = 3000;
@@ -108,5 +109,74 @@ export function useSearch(q: string, site: string | undefined, page: number, pag
     queryFn: () => documents.search(q, site, page, pageSize),
     enabled: q.trim().length > 0,
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useThroughput(minutes = 30, bucketSeconds = 60) {
+  const { tracking } = usePorts();
+  return useQuery({
+    queryKey: ['throughput', minutes, bucketSeconds],
+    queryFn: () => tracking.throughput(minutes, bucketSeconds),
+    refetchInterval: POLL_MS,
+  });
+}
+
+export interface QueueSample {
+  time: number;
+  ready: number;
+  retrying: number;
+  workers: number;
+}
+
+/** Keeps the last samples of the polled health data: the queue and worker history is built in the browser. */
+export function useQueueHistory(health: Health | undefined, max = 60): QueueSample[] {
+  const [samples, setSamples] = useState<QueueSample[]>([]);
+  const last = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!health || last.current === health.time) return;
+    last.current = health.time;
+    setSamples((prev) =>
+      [...prev, { time: Date.now(), ready: health.queue.ready, retrying: health.queue.retrying, workers: health.activeWorkerCount }].slice(-max),
+    );
+  }, [health, max]);
+  return samples;
+}
+
+export function useJobs(query: JobQuery) {
+  const { tracking } = usePorts();
+  return useQuery({
+    queryKey: ['jobs', query],
+    queryFn: () => tracking.jobs(query),
+    refetchInterval: POLL_MS,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useActivity(types: string[], take = 60) {
+  const { tracking } = usePorts();
+  return useQuery({
+    queryKey: ['activity', types, take],
+    queryFn: () => tracking.activity(take, types),
+    refetchInterval: POLL_MS,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useChanges(kind: ChangeKind, site: string | undefined, page: number, pageSize = 20) {
+  const { tracking } = usePorts();
+  return useQuery({
+    queryKey: ['changes', kind, site, page, pageSize],
+    queryFn: () => tracking.changes(kind, site, page, pageSize),
+    refetchInterval: 10_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useDocumentDiff(id: string, from: number | undefined, to: number | undefined, enabled: boolean) {
+  const { tracking } = usePorts();
+  return useQuery({
+    queryKey: ['document', id, 'diff', from, to],
+    queryFn: () => tracking.diff(id, from, to),
+    enabled,
   });
 }

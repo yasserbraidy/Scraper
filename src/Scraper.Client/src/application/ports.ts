@@ -1,13 +1,19 @@
 import type {
+  ActivityEvent,
+  Change,
+  ChangeKind,
   Crawl,
   CrawlDetail,
   DeadLetter,
   DocumentDetail,
+  DocumentDiff,
   DocumentLinks,
   DocumentListItem,
   DocumentVersion,
   DocumentVersionSummary,
   Health,
+  Job,
+  JobQuery,
   Paged,
   PageStatus,
   RawPage,
@@ -15,6 +21,7 @@ import type {
   Session,
   Site,
   StartCrawlInput,
+  Throughput,
 } from '../domain/models';
 
 /** Ports: the application layer depends on these interfaces; infrastructure implements them. */
@@ -57,9 +64,18 @@ export interface OperationsPort {
   retryDeadLetter(id: string): Promise<DeadLetter>;
 }
 
+export interface TrackingPort {
+  throughput(minutes: number, bucketSeconds: number): Promise<Throughput>;
+  jobs(query: JobQuery): Promise<Paged<Job>>;
+  activity(take: number, types: string[]): Promise<ActivityEvent[]>;
+  changes(kind: ChangeKind, site: string | undefined, page: number, pageSize: number): Promise<Paged<Change>>;
+  diff(id: string, from?: number, to?: number): Promise<DocumentDiff>;
+}
+
 export interface Ports {
   auth: AuthPort;
   crawls: CrawlPort;
   documents: DocumentPort;
   operations: OperationsPort;
+  tracking: TrackingPort;
 }

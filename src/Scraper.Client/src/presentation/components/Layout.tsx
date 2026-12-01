@@ -22,6 +22,18 @@ export function Layout() {
             <Icon name="dashboard" />
             Dashboard
           </NavLink>
+          <NavLink to="/jobs">
+            <Icon name="queue" />
+            Jobs
+          </NavLink>
+          <NavLink to="/activity">
+            <Icon name="bolt" />
+            Activity
+          </NavLink>
+          <NavLink to="/changes">
+            <Icon name="retry" />
+            Changes
+          </NavLink>
           <NavLink to="/search">
             <Icon name="search" />
             Search

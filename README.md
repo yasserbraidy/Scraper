@@ -58,6 +58,15 @@ its configured requests per second in total, however many workers run.
 | Throttling (429) | `/chaos/` endpoint returning 429 with `Retry-After` | job re-scheduled no earlier than `Retry-After` |
 | Always-failing URL | `/chaos/` endpoint returning 500 | after `Crawler__MaxAttempts` attempts it lands in the DLQ with its error; admin can retry it from the UI or `POST /api/v1/dlq/{id}/retry` |
 
+## Tracking and monitoring
+
+Beyond the required dashboard, the UI tracks the system live (read-only endpoints for viewers, all derived from the database):
+
+- **Dashboard charts:** throughput per minute (`GET /api/v1/metrics/throughput`) and queue length / workers over time.
+- **Jobs** (`GET /api/v1/jobs`): every URL job with status, attempts, HTTP code and error, filterable by crawl, site and status.
+- **Activity** (`GET /api/v1/activity`): timeline of crawls, retries, dead letters and page changes.
+- **Changes** (`GET /api/v1/changes`, `GET /api/v1/documents/{id}/diff`): new, changed and removed documents with a block-level diff between versions.
+
 ## Develop and test
 
 ```bash
