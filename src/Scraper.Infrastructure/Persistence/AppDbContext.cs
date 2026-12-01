@@ -64,6 +64,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             b.HasKey(u => new { u.CrawlId, u.UrlHash });
             b.Property(u => u.UrlHash).HasMaxLength(64);
             b.HasIndex(u => new { u.CrawlId, u.Status });
+            b.HasIndex(u => u.UpdatedAt);
             b.HasOne<Crawl>().WithMany().HasForeignKey(u => u.CrawlId).OnDelete(DeleteBehavior.Cascade);
         });
 
@@ -82,6 +83,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<PageVersion>(b =>
         {
             b.HasIndex(v => new { v.PageId, v.VersionNo }).IsUnique();
+            b.HasIndex(v => v.CrawledAt);
             b.Property(v => v.ContentHash).HasMaxLength(64);
 
             var blocksConverter = new ValueConverter<IReadOnlyList<ContentBlock>, string>(

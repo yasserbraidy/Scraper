@@ -17,7 +17,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130124236_InitialCreate";
+    public override string LastMigrationId => "20261201084458_AddTrackingIndexes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -142,6 +142,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("CrawlId", "UrlHash")
                     .HasName("pk_crawl_urls");
+
+                b.HasIndex("UpdatedAt")
+                    .HasDatabaseName("ix_crawl_urls_updated_at");
 
                 b.HasIndex("CrawlId", "Status")
                     .HasDatabaseName("ix_crawl_urls_crawl_id_status");
@@ -403,6 +406,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id")
                     .HasName("pk_page_versions");
+
+                b.HasIndex("CrawledAt")
+                    .HasDatabaseName("ix_page_versions_crawled_at");
 
                 var index = b.HasIndex("SearchVector")
                     .HasDatabaseName("ix_page_versions_search_vector");

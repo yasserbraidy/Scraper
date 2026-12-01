@@ -40,6 +40,7 @@ public static class DependencyInjection
         services.AddScoped<IRawPageRepository, RawPageRepository>();
         services.AddScoped<IDeadLetterRepository, DeadLetterRepository>();
         services.AddScoped<IDocumentReadRepository, DocumentReadRepository>();
+        services.AddScoped<ITrackingReadRepository, TrackingReadRepository>();
 
         // Redis: shared seen set, per-domain token bucket, robots cache, worker heartbeats, locks
         services.AddSingleton<IConnectionMultiplexer>(sp =>
