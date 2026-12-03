@@ -58,13 +58,13 @@
     {
       "key": "arbeitnow",
       "name": "Arbeitnow remote jobs (site C, paginated)",
-      "description": "Job board with a paginated listing (?page=N) and one detail page per job. Server-rendered HTML; robots.txt allows crawling.",
+      "description": "Job board with a paginated listing (?page=N) and one detail page per job. Server-rendered HTML; robots.txt allows crawling. Throttled to 0.5 req/s after the site answered 429 at 1 req/s.",
       "baseUrl": "https://www.arbeitnow.com/",
       "fetchMode": "Http",
       "startUrls": [
         "https://www.arbeitnow.com/jobs/locations/remote"
       ],
-      "requestsPerSecond": 1,
+      "requestsPerSecond": 0.5,
       "maxPages": 700,
       "maxDepth": 60,
       "includePatterns": [
@@ -103,14 +103,20 @@
       "baseUrl": "https://remoteok.com/",
       "fetchMode": "Browser",
       "startUrls": [
-        "https://remoteok.com/remote-dev-jobs"
+        "https://remoteok.com/remote-dev-jobs",
+        "https://remoteok.com/remote-engineer-jobs",
+        "https://remoteok.com/remote-ops-jobs",
+        "https://remoteok.com/remote-design-jobs",
+        "https://remoteok.com/remote-customer-support-jobs",
+        "https://remoteok.com/remote-sales-jobs",
+        "https://remoteok.com/remote-marketing-jobs"
       ],
       "requestsPerSecond": 1,
-      "maxPages": 160,
+      "maxPages": 220,
       "maxDepth": 2,
       "includePatterns": [
-        "^https://remoteok\\.com/remote-dev-jobs$",
-        "^https://remoteok\\.com/remote-jobs/[a-z0-9-]+$"
+        "^https://remoteok.com/remote-[a-z-]+-jobs$",
+        "^https://remoteok.com/remote-jobs/[a-z0-9-]+$"
       ],
       "excludePatterns": [
         "\\?",
@@ -135,10 +141,18 @@
         ".share-this-job"
       ],
       "fields": {
-        "company": { "selector": "tr.job td.company h3" },
-        "role": { "selector": "tr.job td.company h2" },
-        "location": { "selector": "tr.job .location" },
-        "tags": { "selector": "tr.job .tags" }
+        "company": {
+          "selector": "tr.job td.company h3"
+        },
+        "role": {
+          "selector": "tr.job td.company h2"
+        },
+        "location": {
+          "selector": "tr.job .location"
+        },
+        "tags": {
+          "selector": "tr.job .tags"
+        }
       }
     },
     {
