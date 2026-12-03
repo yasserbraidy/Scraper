@@ -112,8 +112,19 @@ app.MapGet("/b/api/book/{slug}", (string slug) =>
         .Select(x => new { slug = x.Slug, title = x.Title });
     return Results.Json(new
     {
-        slug = b.Slug, title = b.Title, author = b.Author, genre = b.Genre, isbn = b.Isbn, publisher = b.Publisher,
-        pages = b.Pages, price = b.Price, rating = b.Rating, format = b.Format, description = b.Description, themes = b.Themes, related
+        slug = b.Slug,
+        title = b.Title,
+        author = b.Author,
+        genre = b.Genre,
+        isbn = b.Isbn,
+        publisher = b.Publisher,
+        pages = b.Pages,
+        price = b.Price,
+        rating = b.Rating,
+        format = b.Format,
+        description = b.Description,
+        themes = b.Themes,
+        related
     });
 });
 

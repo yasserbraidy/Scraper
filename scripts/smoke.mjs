@@ -39,3 +39,15 @@ while (done.size < started.length) {
   }
 }
 console.log('all crawls finished');
+
+// Fail (exit 1) when a crawl fetched nothing or pages were dead-lettered, so CI notices a broken pipeline.
+let bad = 0;
+for (const { site, id } of started) {
+  const { crawl } = await call(`/crawls/${id}`, {}, accessToken);
+  const c = crawl.counts;
+  if (c.succeeded === 0 || c.dead > 0) {
+    console.error(`FAIL ${site}: succeeded=${c.succeeded} dead=${c.dead}`);
+    bad++;
+  }
+}
+process.exit(bad ? 1 : 0);

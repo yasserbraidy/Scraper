@@ -24,19 +24,19 @@ public sealed class RawPage : Entity
     public static RawPage Create(
         Guid crawlId, string siteKey, string url, string urlHash, int statusCode, string? contentType,
         string? etag, string? lastModified, string html, DateTimeOffset fetchedAt, int durationMs) => new()
-    {
-        CrawlId = crawlId,
-        SiteKey = siteKey,
-        Url = url,
-        UrlHash = urlHash,
-        StatusCode = statusCode,
-        ContentType = contentType,
-        ETag = etag,
-        LastModifiedHeader = lastModified,
-        Html = html,
-        FetchedAt = fetchedAt,
-        FetchDurationMs = durationMs
-    };
+        {
+            CrawlId = crawlId,
+            SiteKey = siteKey,
+            Url = url,
+            UrlHash = urlHash,
+            StatusCode = statusCode,
+            ContentType = contentType,
+            ETag = etag,
+            LastModifiedHeader = lastModified,
+            Html = html,
+            FetchedAt = fetchedAt,
+            FetchDurationMs = durationMs
+        };
 
     /// <summary>Re-fetching the same URL in the same crawl (a retry) overwrites the earlier attempt.</summary>
     public void Overwrite(RawPage other)
