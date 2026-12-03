@@ -82,6 +82,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Script tests (autoscaler policy)
+        working-directory: .
+        run: node --test scripts/*.test.mjs
 
   e2e:
     name: Images and end-to-end smoke
