@@ -68,7 +68,7 @@
       "maxPages": 700,
       "maxDepth": 60,
       "includePatterns": [
-        "^https://www\\.arbeitnow\\.com/jobs/locations/remote(\\?page=\\d+)?$",
+        "^https://www\\.arbeitnow\\.com/jobs/locations/remote(\\?page=([1-9]|1[0-9]|20))?$",
         "^https://www\\.arbeitnow\\.com/jobs/companies/[a-z0-9-]+/[a-z0-9-]+-\\d+$"
       ],
       "excludePatterns": [
@@ -118,8 +118,9 @@
         "/@",
         "/track-ad"
       ],
-      "waitForSelector": "tr.job",
+      "waitForSelector": "tr.job:not(.placeholder)",
       "renderTimeoutMs": 20000,
+      "contentSelector": "#jobsboard tbody",
       "removeSelectors": [
         ".ad",
         ".cookie-banner",
@@ -127,9 +128,18 @@
         "aside",
         "footer",
         "script",
-        "style"
+        "style",
+        "button",
+        "svg",
+        ".action-apply",
+        ".share-this-job"
       ],
-      "fields": {}
+      "fields": {
+        "company": { "selector": "tr.job td.company h3" },
+        "role": { "selector": "tr.job td.company h2" },
+        "location": { "selector": "tr.job .location" },
+        "tags": { "selector": "tr.job .tags" }
+      }
     },
     {
       "key": "bookhaven-static",
