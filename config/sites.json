@@ -1,77 +1,297 @@
 {
   "sites": [
     {
+      "key": "weworkremotely",
+      "name": "We Work Remotely (site A, static)",
+      "description": "Remote job board with server-rendered HTML: listings, categories, companies and job detail pages (JobPosting). Real site; robots.txt allows crawling.",
+      "baseUrl": "https://weworkremotely.com/",
+      "fetchMode": "Http",
+      "startUrls": [
+        "https://weworkremotely.com/remote-jobs"
+      ],
+      "requestsPerSecond": 1,
+      "maxPages": 400,
+      "maxDepth": 3,
+      "includePatterns": [
+        "^https://weworkremotely\\.com/remote-jobs(/[a-z0-9-]+)?$",
+        "^https://weworkremotely\\.com/categories/[a-z0-9-]+$",
+        "^https://weworkremotely\\.com/company/[a-z0-9-]+$"
+      ],
+      "excludePatterns": [
+        "/remote-jobs/(new|search|find-your-plan|\\d+)(/|$)",
+        "/admin/",
+        "/account/",
+        "/manage-company/",
+        "token="
+      ],
+      "contentSelector": ".lis-container",
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style",
+        ".lis-container__header__navigation",
+        ".lis-container__header__hero__company-info__cta",
+        ".lis-container__job__sidebar__job-about__apply-options"
+      ],
+      "fields": {
+        "company": {
+          "selector": ".lis-container__job__sidebar__companyDetails__info__title h3"
+        },
+        "category": {
+          "selector": ".lis-container__job__sidebar__job-about__list a[href^=\"/categories/\"] .box--blue:not(.box--multi)"
+        },
+        "jobType": {
+          "selector": ".box--jobType"
+        },
+        "region": {
+          "selector": ".lis-container__job__sidebar__job-about__list .boxes .box--multi"
+        },
+        "posted": {
+          "selector": ".lis-container__header__hero__company-info__icons__item"
+        }
+      }
+    },
+    {
+      "key": "arbeitnow",
+      "name": "Arbeitnow remote jobs (site C, paginated)",
+      "description": "Job board with a paginated listing (?page=N) and one detail page per job. Server-rendered HTML; robots.txt allows crawling.",
+      "baseUrl": "https://www.arbeitnow.com/",
+      "fetchMode": "Http",
+      "startUrls": [
+        "https://www.arbeitnow.com/jobs/locations/remote"
+      ],
+      "requestsPerSecond": 1,
+      "maxPages": 700,
+      "maxDepth": 60,
+      "includePatterns": [
+        "^https://www\\.arbeitnow\\.com/jobs/locations/remote(\\?page=\\d+)?$",
+        "^https://www\\.arbeitnow\\.com/jobs/companies/[a-z0-9-]+/[a-z0-9-]+-\\d+$"
+      ],
+      "excludePatterns": [
+        "__hstc"
+      ],
+      "contentSelector": "div.shadow-md.bg-white, ul:has(> li[data-slug])",
+      "removeSelectors": [
+        "button",
+        "svg",
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
+      "fields": {
+        "company": {
+          "selector": "div.shadow-md.bg-white [itemprop=hiringOrganization]"
+        },
+        "posted": {
+          "selector": "div.shadow-md.bg-white time",
+          "attribute": "datetime"
+        }
+      }
+    },
+    {
+      "key": "remoteok",
+      "name": "Remote OK (site B, JavaScript-rendered)",
+      "description": "Remote job board whose job list is built in the browser; crawled with a headless browser at 1 req/s (Crawl-delay: 1). Pages credit Remote OK as the source.",
+      "baseUrl": "https://remoteok.com/",
+      "fetchMode": "Browser",
+      "startUrls": [
+        "https://remoteok.com/remote-dev-jobs"
+      ],
+      "requestsPerSecond": 1,
+      "maxPages": 120,
+      "maxDepth": 2,
+      "includePatterns": [
+        "^https://remoteok\\.com/remote-dev-jobs$",
+        "^https://remoteok\\.com/remote-jobs/[a-z0-9-]+$"
+      ],
+      "excludePatterns": [
+        "\\?",
+        "/l/",
+        "/@",
+        "/track-ad"
+      ],
+      "waitForSelector": "tr.job",
+      "renderTimeoutMs": 20000,
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
+      "fields": {}
+    },
+    {
       "key": "bookhaven-static",
       "name": "BookHaven Static (site A)",
-      "description": "Mostly static server-rendered book catalog: genres, authors, book pages with a specifications table. Supports ETag / Last-Modified.",
+      "description": "[local demo/benchmark] Mostly static server-rendered book catalog: genres, authors, book pages with a specifications table. Supports ETag / Last-Modified.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/a/",
       "fetchMode": "Http",
-      "startUrls": ["${TESTSITE_URL:-http://testsite:8080}/a/"],
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/a/"
+      ],
       "requestsPerSecond": 10,
       "maxPages": 400,
       "maxDepth": 8,
-      "includePatterns": ["^https?://[^/]+/a/"],
-      "excludePatterns": ["^https?://[^/]+/admin/", "^https?://[^/]+/private/"],
+      "includePatterns": [
+        "^https?://[^/]+/a/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/"
+      ],
       "contentSelector": "main",
-      "removeSelectors": [".ad", ".cookie-banner", "nav", "aside", "footer", "script", "style"],
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
       "fields": {
-        "price": { "selector": ".price" },
-        "isbn": { "selector": "[data-field='isbn']" },
-        "author": { "selector": "[data-field='author']" },
-        "publisher": { "selector": "[data-field='publisher']" },
-        "pages": { "selector": "[data-field='pages']" },
-        "genre": { "selector": "[data-field='genre']" },
-        "rating": { "selector": "[data-field='rating']" }
+        "price": {
+          "selector": ".price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
       }
     },
     {
       "key": "bookhaven-js",
       "name": "BookHaven Reader (site B)",
-      "description": "Book catalog rendered entirely by JavaScript: the HTML shell is empty and all content and links are built from JSON in the browser.",
+      "description": "[local demo/benchmark] Book catalog rendered entirely by JavaScript: the HTML shell is empty and all content and links are built from JSON in the browser.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/b/",
       "fetchMode": "Browser",
-      "startUrls": ["${TESTSITE_URL:-http://testsite:8080}/b/books?page=1"],
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/b/books?page=1"
+      ],
       "requestsPerSecond": 4,
       "maxPages": 400,
       "maxDepth": 8,
-      "includePatterns": ["^https?://[^/]+/b/"],
-      "excludePatterns": ["^https?://[^/]+/admin/", "^https?://[^/]+/private/", "^https?://[^/]+/b/api/", "\\.js$"],
+      "includePatterns": [
+        "^https?://[^/]+/b/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/",
+        "^https?://[^/]+/b/api/",
+        "\\.js$"
+      ],
       "contentSelector": "main.rendered",
-      "removeSelectors": [".ad", ".cookie-banner", "nav", "aside", "footer", "script", "style"],
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
       "waitForSelector": "main.rendered[data-ready]",
       "renderTimeoutMs": 15000,
       "fields": {
-        "price": { "selector": ".price" },
-        "isbn": { "selector": "[data-field='isbn']" },
-        "author": { "selector": "[data-field='author']" },
-        "publisher": { "selector": "[data-field='publisher']" },
-        "pages": { "selector": "[data-field='pages']" },
-        "genre": { "selector": "[data-field='genre']" },
-        "rating": { "selector": "[data-field='rating']" }
+        "price": {
+          "selector": ".price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
       }
     },
     {
       "key": "bookhaven-catalog",
       "name": "BookHaven Marketplace (site C)",
-      "description": "Paginated marketplace: 35 catalog pages of 20 listings plus 700 item pages (735+ pages). Supports ETag / Last-Modified.",
+      "description": "[local demo/benchmark] Paginated marketplace: 35 catalog pages of 20 listings plus 700 item pages (735+ pages). Supports ETag / Last-Modified.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/c/",
       "fetchMode": "Http",
-      "startUrls": ["${TESTSITE_URL:-http://testsite:8080}/c/"],
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/c/"
+      ],
       "requestsPerSecond": 40,
       "maxPages": 1000,
       "maxDepth": 60,
-      "includePatterns": ["^https?://[^/]+/c/"],
-      "excludePatterns": ["^https?://[^/]+/admin/", "^https?://[^/]+/private/"],
+      "includePatterns": [
+        "^https?://[^/]+/c/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/"
+      ],
       "contentSelector": "main",
-      "removeSelectors": [".ad", ".cookie-banner", "nav", "aside", "footer", "script", "style"],
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
       "fields": {
-        "price": { "selector": ".item-price" },
-        "isbn": { "selector": "[data-field='isbn']" },
-        "author": { "selector": "[data-field='author']" },
-        "publisher": { "selector": "[data-field='publisher']" },
-        "pages": { "selector": "[data-field='pages']" },
-        "genre": { "selector": "[data-field='genre']" },
-        "rating": { "selector": "[data-field='rating']" }
+        "price": {
+          "selector": ".item-price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
       }
     },
     {
@@ -80,14 +300,25 @@
       "description": "Endpoints that time out, fail intermittently, throttle with 429 + Retry-After, always fail or are gone. Used to demo retries and the dead-letter queue.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/chaos/",
       "fetchMode": "Http",
-      "startUrls": ["${TESTSITE_URL:-http://testsite:8080}/chaos/"],
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/chaos/"
+      ],
       "requestsPerSecond": 5,
       "maxPages": 20,
       "maxDepth": 2,
-      "includePatterns": ["^https?://[^/]+/chaos/"],
-      "excludePatterns": ["^https?://[^/]+/chaos/reset"],
+      "includePatterns": [
+        "^https?://[^/]+/chaos/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/chaos/reset"
+      ],
       "contentSelector": "main",
-      "removeSelectors": ["nav", "footer", "script", "style"],
+      "removeSelectors": [
+        "nav",
+        "footer",
+        "script",
+        "style"
+      ],
       "fields": {}
     }
   ]
