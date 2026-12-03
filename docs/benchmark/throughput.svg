@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif" font-size="13">
+<rect width="640" height="380" fill="#fff"/>
+<text x="320" y="26" text-anchor="middle" font-size="16" font-weight="600">Crawl throughput vs number of workers</text>
+<text x="320" y="42" text-anchor="middle" fill="#555">737 pages, 300 ms per page, bookhaven-catalog</text>
+<line x1="70" x2="610" y1="320" y2="320" stroke="#e5e7eb"/><text x="62" y="324" text-anchor="end" fill="#555">0</text>
+<line x1="70" x2="610" y1="256.76814988290397" y2="256.76814988290397" stroke="#e5e7eb"/><text x="62" y="260.76814988290397" text-anchor="end" fill="#555">600</text>
+<line x1="70" x2="610" y1="182.9976580796253" y2="182.9976580796253" stroke="#e5e7eb"/><text x="62" y="186.9976580796253" text-anchor="end" fill="#555">1300</text>
+<line x1="70" x2="610" y1="119.76580796252927" y2="119.76580796252927" stroke="#e5e7eb"/><text x="62" y="123.76580796252927" text-anchor="end" fill="#555">1900</text>
+<line x1="70" x2="610" y1="45.99531615925059" y2="45.99531615925059" stroke="#e5e7eb"/><text x="62" y="49.99531615925059" text-anchor="end" fill="#555">2600</text>
+<polyline points="137.5,287.85714285714283 205,255.71428571428572 340,191.42857142857142 610,62.85714285714283" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="137.5,287.85714285714283 205,264.14519906323187 340,219.672131147541 610,183.52459016393442" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="137.5" cy="287.85714285714283" r="5" fill="#2563eb"/><text x="137.5" y="277.85714285714283" text-anchor="middle" font-weight="600">305</text><text x="137.5" y="340" text-anchor="middle" fill="#555">1</text>
+<circle cx="205" cy="264.14519906323187" r="5" fill="#2563eb"/><text x="205" y="254.14519906323187" text-anchor="middle" font-weight="600">530</text><text x="205" y="340" text-anchor="middle" fill="#555">2</text>
+<circle cx="340" cy="219.672131147541" r="5" fill="#2563eb"/><text x="340" y="209.672131147541" text-anchor="middle" font-weight="600">952</text><text x="340" y="340" text-anchor="middle" fill="#555">4</text>
+<circle cx="610" cy="183.52459016393442" r="5" fill="#2563eb"/><text x="610" y="173.52459016393442" text-anchor="middle" font-weight="600">1295</text><text x="610" y="340" text-anchor="middle" fill="#555">8</text>
+<text x="340" y="366" text-anchor="middle" fill="#555">workers</text>
+<text x="18" y="185" text-anchor="middle" fill="#555" transform="rotate(-90 18 185)">pages per minute</text>
+<line x1="410" x2="440" y1="62" y2="62" stroke="#2563eb" stroke-width="3"/><text x="446" y="66">measured</text>
+<line x1="410" x2="440" y1="82" y2="82" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/><text x="446" y="86">ideal (linear)</text>
+</svg>

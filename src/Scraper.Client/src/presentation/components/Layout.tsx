@@ -58,6 +58,22 @@ export function Layout() {
       </aside>
       <main className="content">
         <Outlet />
+        <footer className="sources">
+          Job data crawled from{' '}
+          <a href="https://weworkremotely.com" target="_blank" rel="noopener noreferrer">
+            We Work Remotely
+          </a>
+          ,{' '}
+          <a href="https://www.arbeitnow.com" target="_blank" rel="noopener noreferrer">
+            Arbeitnow
+          </a>{' '}
+          and{' '}
+          {/* Remote OK asks for a followed link back wherever its data is shown, so no nofollow here. */}
+          <a href="https://remoteok.com" target="_blank" rel="noopener">
+            Remote OK
+          </a>
+          . Postings remain the property of their publishers.
+        </footer>
       </main>
     </div>
   );

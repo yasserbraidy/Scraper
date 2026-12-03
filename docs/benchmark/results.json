@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "site": "bookhaven-catalog",
+    "latencyMs": 300,
+    "prefetchPerWorker": 2,
+    "date": "2026-12-03T19:41:31.019Z"
+  },
+  "results": [
+    {
+      "workers": 1,
+      "seconds": 145.2,
+      "pages": 737,
+      "failed": 0,
+      "pagesPerMinute": 305,
+      "speedup": 1,
+      "efficiency": 1
+    },
+    {
+      "workers": 2,
+      "seconds": 83.5,
+      "pages": 737,
+      "failed": 0,
+      "pagesPerMinute": 530,
+      "speedup": 1.74,
+      "efficiency": 0.87
+    },
+    {
+      "workers": 4,
+      "seconds": 46.4,
+      "pages": 737,
+      "failed": 0,
+      "pagesPerMinute": 952,
+      "speedup": 3.13,
+      "efficiency": 0.78
+    },
+    {
+      "workers": 8,
+      "seconds": 34.1,
+      "pages": 737,
+      "failed": 0,
+      "pagesPerMinute": 1295,
+      "speedup": 4.26,
+      "efficiency": 0.53
+    }
+  ]
+}
