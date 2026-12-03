@@ -41,9 +41,7 @@ public sealed class PlaywrightHost(IOptions<CrawlerOptions> options, ILogger<Pla
             _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
             {
                 Headless = true,
-                Args = Environment.GetEnvironmentVariable("PLAYWRIGHT_NO_SANDBOX") == "1"
-                    ? ["--disable-dev-shm-usage", "--disable-gpu", "--no-sandbox"]
-                    : ["--disable-dev-shm-usage", "--disable-gpu"]
+                Args = LaunchArgs()
             });
             return _browser;
         }
@@ -51,6 +49,26 @@ public sealed class PlaywrightHost(IOptions<CrawlerOptions> options, ILogger<Pla
         {
             _gate.Release();
         }
+    }
+
+    /// <summary>
+    /// Chromium ignores SSL_CERT_FILE. Behind a TLS-inspecting proxy, CHROMIUM_TRUSTED_SPKI (base64 SHA-256 of the proxy
+    /// root's public key) trusts only certificates chained to that key; every other certificate is still verified.
+    /// </summary>
+    private static string[] LaunchArgs()
+    {
+        var args = new List<string> { "--disable-dev-shm-usage", "--disable-gpu" };
+        if (Environment.GetEnvironmentVariable("PLAYWRIGHT_NO_SANDBOX") == "1")
+        {
+            args.Add("--no-sandbox");
+        }
+
+        if (Environment.GetEnvironmentVariable("CHROMIUM_TRUSTED_SPKI") is { Length: > 0 } spki)
+        {
+            args.Add($"--ignore-certificate-errors-spki-list={spki}");
+        }
+
+        return [.. args];
     }
 
     public async ValueTask DisposeAsync()
