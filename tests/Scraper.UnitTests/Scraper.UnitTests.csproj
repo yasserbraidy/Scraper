@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\sites.json" Link="Fixtures\sites.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

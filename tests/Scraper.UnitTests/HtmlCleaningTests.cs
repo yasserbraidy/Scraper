@@ -132,6 +132,6 @@ public class HtmlCleaningTests
         var text = new string('a', 199) + char.ConvertFromUtf32(0x1F3AF) + "tail";   // emoji occupies chars 199 and 200
         var cut = AngleSharpDocumentParser.Truncate(text, 200);
         Assert.Equal(199, cut.Length);
-        Assert.False(cut.Any(char.IsSurrogate));
+        Assert.DoesNotContain(cut.AsEnumerable(), char.IsSurrogate);
     }
 }
