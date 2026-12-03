@@ -125,4 +125,13 @@ public class HtmlCleaningTests
         site.Fields["sku"] = new() { Selector = ".sku", Required = true };
         Assert.Contains(new DocumentSchemaValidator().Validate(Parse("a-book-detail.html"), site), e => e.Contains("sku"));
     }
+
+    [Fact]
+    public void Truncate_does_not_split_a_surrogate_pair()
+    {
+        var text = new string('a', 199) + char.ConvertFromUtf32(0x1F3AF) + "tail";   // emoji occupies chars 199 and 200
+        var cut = AngleSharpDocumentParser.Truncate(text, 200);
+        Assert.Equal(199, cut.Length);
+        Assert.False(cut.Any(char.IsSurrogate));
+    }
 }

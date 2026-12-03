@@ -282,7 +282,7 @@ public sealed partial class AngleSharpDocumentParser : IDocumentParser
                 text = Normalize(a.QuerySelector("img")?.GetAttribute("alt") ?? a.GetAttribute("title"));
             }
 
-            Add(a.GetAttribute("href"), text.Length > MaxLinkTextLength ? text[..MaxLinkTextLength] : text);
+            Add(a.GetAttribute("href"), Truncate(text, MaxLinkTextLength));
         }
 
         // <link rel="next|prev"> is how paginated listings announce their neighbours.
@@ -292,6 +292,17 @@ public sealed partial class AngleSharpDocumentParser : IDocumentParser
         }
 
         return links;
+    }
+
+    /// <summary>Cuts to at most <paramref name="max"/> chars without splitting a surrogate pair (half an emoji cannot be stored as UTF-8).</summary>
+    public static string Truncate(string text, int max)
+    {
+        if (text.Length <= max)
+        {
+            return text;
+        }
+
+        return char.IsHighSurrogate(text[max - 1]) ? text[..(max - 1)] : text[..max];
     }
 
     private static string Normalize(string? text) =>
