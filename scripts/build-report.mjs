@@ -40,35 +40,37 @@ const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 <rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>`;
 
 // ---------- 1. architecture ----------
-const architecture = svg(900, 470, [
+const architecture = svg(900, 560, [
   box(20, 20, 150, 50, ['Browser (UI)', 'React + TypeScript'], 'violet'),
-  box(20, 110, 150, 50, ['API clients', 'curl / Swagger'], 'violet'),
-  box(260, 55, 200, 70, ['Scraper.Api', 'REST /api/v1, JWT, Swagger', 'serves the React build'], 'blue'),
-  arrow(170, 45, 260, 80, 'HTTPS'),
-  arrow(170, 135, 260, 100),
-  box(560, 20, 160, 60, ['RabbitMQ', 'jobs, retry, DLQ queues'], 'amber'),
-  box(560, 115, 160, 60, ['PostgreSQL', 'documents, versions, jobs'], 'green'),
-  box(560, 210, 160, 60, ['Redis', 'seen set, rate limit, heartbeats'], 'red'),
-  arrow(460, 70, 560, 50, 'publish seed URLs'),
-  arrow(460, 90, 560, 145, 'read / write'),
-  arrow(460, 110, 560, 235, 'health'),
-  box(240, 250, 120, 56, ['Worker 1', 'HttpClient / Playwright'], 'blue'),
-  box(380, 250, 120, 56, ['Worker 2', 'stateless'], 'blue'),
-  box(240, 330, 120, 56, ['Worker 3'], 'grey'),
-  box(380, 330, 120, 56, ['Worker N', 'docker compose --scale'], 'grey'),
-  arrow(500, 270, 560, 55, 'consume, ack', { dx: 25 }),
-  arrow(500, 285, 560, 145, 'upsert', { dx: 30, dy: 14 }),
-  arrow(500, 300, 560, 240, 'check / mark', { dx: 20, dy: 18 }),
-  box(790, 20, 90, 70, ['Migrator', 'one-shot', 'EF migrations'], 'grey'),
-  arrow(790, 70, 720, 140, '', { dash: true }),
-  box(20, 400, 190, 56, ['Target sites (HTTPS)', 'robots.txt, 1 req/s per host'], 'grey'),
-  arrow(240, 300, 210, 420, 'fetch', { dx: -8 }),
-  box(620, 330, 250, 100, ['Autoscaler (optional)', 'reads /health queue length', 'docker compose --scale worker=N'], 'violet'),
-  arrow(745, 330, 360, 126, '', { dash: true }),
+  box(20, 90, 150, 50, ['API clients', 'curl / Swagger'], 'violet'),
+  box(330, 40, 240, 80, ['Scraper.Api', 'REST /api/v1, JWT, Swagger', 'serves the React build'], 'blue'),
+  arrow(170, 45, 330, 65, 'HTTPS'),
+  arrow(170, 115, 330, 100),
+  box(680, 40, 200, 60, ['Migrator (one-shot)', 'EF migrations, seed users'], 'grey'),
+  box(150, 200, 200, 60, ['RabbitMQ', 'jobs, retry (TTL), DLQ'], 'amber'),
+  box(400, 200, 200, 60, ['Redis', 'seen set, rate limit, heartbeats'], 'red'),
+  box(650, 200, 200, 60, ['PostgreSQL', 'documents, versions, jobs'], 'green'),
+  arrow(400, 120, 270, 200, 'seed URLs', { dx: -30 }),
+  arrow(450, 120, 480, 200, 'health'),
+  arrow(500, 120, 740, 200, 'read / write', { dx: 40 }),
+  arrow(780, 100, 780, 200, 'schema', { dash: true, dx: 28, dy: 0 }),
+  '<rect x="200" y="340" width="680" height="120" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="6 4"/>',
+  '<text x="216" y="360" font-size="12.5" font-weight="600">Workers: stateless containers, docker compose --scale worker=N</text>',
+  box(220, 375, 140, 60, ['Worker 1', 'HttpClient / Playwright'], 'blue'),
+  box(380, 375, 140, 60, ['Worker 2'], 'blue'),
+  box(540, 375, 140, 60, ['Worker 3'], 'blue'),
+  box(700, 375, 160, 60, ['Worker N', 'prefetch 2 jobs each'], 'blue'),
+  arrow(250, 340, 250, 260, 'consume, ack', { dx: 52, dy: 0 }),
+  arrow(500, 340, 500, 260, 'seen set, tokens', { dx: 56, dy: 0 }),
+  arrow(750, 340, 750, 260, 'upsert version', { dx: 56, dy: 0 }),
+  box(20, 330, 160, 100, ['Autoscaler (optional)', 'queue length from', '/health, scale N'], 'violet'),
+  arrow(180, 390, 200, 390, '', { dash: true }),
+  box(330, 500, 240, 50, ['Target sites over HTTPS', 'robots.txt, 1 req/s per host'], 'grey'),
+  arrow(500, 460, 450, 500, 'fetch'),
 ].join(''));
 
 // ---------- 2. life of a URL ----------
-const urlLife = svg(900, 640, [
+const urlLife = svg(900, 660, [
   box(330, 10, 240, 40, 'Frontier: URL discovered or seeded', 'blue', { round: true }),
   box(310, 75, 280, 44, ['Normalize URL', 'scope: host, include/exclude'], 'blue'),
   arrow(450, 50, 450, 75),
@@ -88,7 +90,7 @@ const urlLife = svg(900, 640, [
   arrow(450, 435, 450, 465, 'yes'),
   box(330, 535, 240, 44, ['Fetch: HttpClient or Playwright', 'If-None-Match / If-Modified-Since'], 'blue'),
   arrow(450, 509, 450, 535),
-  box(650, 530, 220, 54, ['Failure or 429/5xx/timeout', 'backoff + jitter, Retry-After'], 'red'),
+  box(650, 530, 220, 54, ['Failure, 429, 5xx, timeout', 'backoff + jitter, Retry-After'], 'red'),
   arrow(570, 557, 650, 557, 'error'),
   box(650, 440, 220, 54, ['Retry queue (TTL), then back', 'to crawl.jobs'], 'amber'),
   arrow(760, 530, 760, 494),
@@ -98,9 +100,9 @@ const urlLife = svg(900, 640, [
   arrow(330, 557, 270, 557, '304'),
   box(330, 600, 240, 34, 'Parse (AngleSharp) + clean + validate', 'blue'),
   arrow(450, 579, 450, 600, '200'),
-  box(600, 600, 290, 34, 'Hash content: same -> unchanged, differs -> new version', 'green'),
-  arrow(570, 617, 600, 617),
-  box(40, 595, 250, 40, ['Links -> frontier (depth + 1)', 'back to the top'], 'blue'),
+  box(610, 590, 270, 50, ['Hash the content', 'same: unchanged; differs: new version'], 'green'),
+  arrow(570, 617, 610, 617),
+  box(40, 590, 250, 50, ['New links go to the frontier', '(depth + 1), back to the top'], 'blue'),
   arrow(330, 617, 290, 617, ''),
 ].join(''));
 
@@ -132,24 +134,23 @@ const crash = svg(900, 510, seq.join(''));
 // ---------- 4. data model ----------
 function entity(x, y, name, rows, color = 'blue') {
   const [fill, stroke] = palette[color];
-  const h = 24 + rows.length * 16;
-  return `<rect x="${x}" y="${y}" width="200" height="${h}" rx="6" fill="#fff" stroke="${stroke}" stroke-width="1.5"/><rect x="${x}" y="${y}" width="200" height="24" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/><text x="${x + 100}" y="${y + 17}" text-anchor="middle" font-weight="600" font-size="12.5">${esc(name)}</text>${rows.map((r, i) => `<text x="${x + 8}" y="${y + 40 + i * 16}" font-size="11.5">${esc(r)}</text>`).join('')}`;
+  const h = 34 + rows.length * 16;
+  return `<rect x="${x}" y="${y}" width="220" height="${h}" rx="6" fill="#fff" stroke="${stroke}" stroke-width="1.5"/><rect x="${x}" y="${y}" width="220" height="24" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/><text x="${x + 110}" y="${y + 17}" text-anchor="middle" font-weight="600" font-size="12.5">${esc(name)}</text>${rows.map((r, i) => `<text x="${x + 8}" y="${y + 42 + i * 16}" font-size="11.5">${esc(r)}</text>`).join('')}`;
 }
-const model = svg(900, 470, [
+const model = svg(900, 520, [
   entity(20, 20, 'Crawl', ['id (PK)', 'site_key, mode, status', 'max_pages, max_depth', 'started_at, finished_at', 'limit_reached'], 'blue'),
-  entity(20, 180, 'CrawlUrl (job)', ['id (PK)', 'crawl_id (FK)', 'url, url_hash', 'depth, status, attempts', 'outcome, http_status', 'last_error'], 'amber'),
-  entity(300, 20, 'Page', ['id (PK)', 'site_key, url, url_hash (unique)', 'status: Active/Removed', 'current_version_no', 'content_hash, etag, last_modified', 'first_seen, last_seen, removed_at'], 'green'),
-  entity(300, 180, 'PageVersion', ['id (PK)', 'page_id (FK), version_no', 'title, blocks (jsonb)', 'fields (jsonb)', 'plain_text + tsvector (GIN)', 'content_hash, crawl_id'], 'green'),
-  entity(300, 340, 'PageLink', ['page_version_id (FK)', 'target_url, target_url_hash', 'text'], 'green'),
-  entity(580, 20, 'RawPage', ['id (PK)', 'crawl_id, page_id', 'url, status_code, etag', 'html (verbatim)', 'fetched_at, fetch_ms'], 'grey'),
-  entity(580, 180, 'DeadLetter', ['id (PK)', 'crawl_id, url, depth', 'attempts, last_error', 'status, failed_at, retried_at'], 'red'),
-  entity(580, 320, 'User / RefreshToken', ['email, password_hash, role', 'active', 'token_hash, expires, revoked'], 'violet'),
-  arrow(120, 120, 120, 180, '1..n'),
-  arrow(220, 60, 300, 60, 'last_crawl'),
-  arrow(400, 125, 400, 180, '1..n versions'),
-  arrow(400, 300, 400, 340, '1..n'),
-  arrow(220, 230, 580, 230, 'dead after N attempts', { dy: -6 }),
-  arrow(580, 60, 500, 90, 'page_id', { dx: 20 }),
+  entity(20, 190, 'CrawlUrl (one job per URL)', ['id (PK)', 'crawl_id (FK)', 'url, url_hash, depth', 'status, attempts, outcome', 'http_status, last_error'], 'amber'),
+  entity(300, 20, 'Page', ['id (PK)', 'site_key, url, url_hash (unique)', 'status: Active / Removed', 'current_version_no', 'content_hash, etag, last_modified', 'first_seen, last_seen, removed_at'], 'green'),
+  entity(300, 200, 'PageVersion', ['id (PK)', 'page_id (FK), version_no', 'title, blocks (jsonb), fields (jsonb)', 'plain_text + tsvector (GIN)', 'content_hash, crawl_id, crawled_at'], 'green'),
+  entity(300, 370, 'PageLink', ['page_version_id (FK)', 'target_url, target_url_hash', 'text'], 'green'),
+  entity(580, 20, 'RawPage', ['id (PK)', 'crawl_id, page_id', 'url, status_code, etag', 'html (verbatim)', 'fetched_at, fetch_duration_ms'], 'grey'),
+  entity(580, 190, 'DeadLetter (failed N times)', ['id (PK)', 'crawl_id, url, depth', 'attempts, last_error', 'status, failed_at, retried_at'], 'red'),
+  entity(580, 350, 'User / RefreshToken', ['email, password_hash, role, active', 'token_hash, expires, revoked'], 'violet'),
+  arrow(130, 134, 130, 190, '1 : n', { dx: 22 }),
+  arrow(240, 77, 300, 77, 'last_crawl', { dy: -6 }),
+  arrow(410, 156, 410, 200, '1 : n', { dx: 24 }),
+  arrow(410, 316, 410, 370, '1 : n', { dx: 24 }),
+  arrow(580, 77, 520, 77, 'page_id', { dy: -6 }),
 ].join(''));
 
 // ---------- numbers ----------
