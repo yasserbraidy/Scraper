@@ -106,7 +106,7 @@
         "https://remoteok.com/remote-dev-jobs"
       ],
       "requestsPerSecond": 1,
-      "maxPages": 120,
+      "maxPages": 160,
       "maxDepth": 2,
       "includePatterns": [
         "^https://remoteok\\.com/remote-dev-jobs$",

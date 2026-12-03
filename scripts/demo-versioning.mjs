@@ -61,14 +61,20 @@ await crawl('Incremental');
 
 console.log('4. the changes feed');
 const changes = await call(`/changes?site=${site}&kind=Changed&pageSize=20`, {}, token);
-for (const c of changes.items ?? []) console.log(`  ${c.kind ?? c.changeType} v${c.version ?? c.toVersion} ${c.url}`);
+for (const c of changes.items ?? []) console.log(`  ${c.kind} v${c.previousVersionNo} -> v${c.versionNo} ${c.url}`);
 
-const docs = await call(`/documents?site=${site}&pageSize=100`, {}, token);
-const changed = docs.items.filter((d) => d.version > 1);
+const all = [];
+for (let page = 1; ; page++) {
+  const r = await call(`/documents?site=${site}&pageSize=100&page=${page}`, {}, token);
+  all.push(...r.items);
+  if (page >= r.totalPages) break;
+}
+const changed = all.filter((d) => d.version > 1).sort((a, b) => b.version - a.version);
 console.log(`\n${changed.length} document(s) now have more than one version`);
 if (changed[0]) {
   const d = changed[0];
   console.log(`\nDiff of ${d.url} (v${d.version - 1} -> v${d.version}):`);
   const diff = await call(`/documents/${d.id}/diff`, {}, token);
+  console.log(`(the document with the most versions: ${d.version})`);
   console.log(JSON.stringify(diff, null, 2).slice(0, 2500));
 }
