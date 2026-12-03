@@ -158,7 +158,7 @@ nothing is used to train a model.
 | Site | robots.txt | Terms of use (reviewed) | Rate limit | Scope |
 |---|---|---|---|---|
 | We Work Remotely | allows crawling | `/terms-and-conditions`: no clause on scraping or automated access, no attribution requirement | 1 req/s | job list, categories, company and job pages; `/account`, `/manage-company`, `/admin`, token URLs excluded |
-| Arbeitnow | allows crawling | `/terms`: licence for personal, non-commercial viewing; copying and mirroring are not allowed; no scraping clause. This is a non-commercial academic project and the data is not republished or mirrored. The link-back duty in the terms applies to the API | 1 req/s | 20 listing pages and their job pages, nothing else |
+| Arbeitnow | allows crawling | `/terms`: licence for personal, non-commercial viewing; copying and mirroring are not allowed; no scraping clause. This is a non-commercial academic project and the data is not republished or mirrored. The link-back duty in the terms applies to the API | 0.5 req/s (the site answered 429 at 1 req/s) | 20 listing pages and their job pages, nothing else |
 | Remote OK | `Crawl-delay: 1`; `Disallow` for `?action=get_jobs`, `/l/`, `/@`, `?tags`, `/track-ad`; content signals reserve AI training | the terms page could not be retrieved when reviewed (`/terms` returned 404); the API notice asks for a followed link back and a source mention | 1 req/s | job list and job pages; query-string URLs, `/l/`, `/@` excluded |
 
 **Remote OK attribution.** Remote OK asks every user of its data to link back to the site with a followed link. The UI
@@ -208,3 +208,16 @@ tests), client (lint, tests, build, script tests) and an end-to-end job that bui
 stack and smoke-tests the local test site (never the real sites). Caches: NuGet packages (keyed on the csproj/props
 files), the npm download cache (keyed on `package-lock.json`) and Docker layers through the GitHub Actions cache, one scope
 per image. Superseded runs are cancelled.
+
+## Known limitations
+
+- **One shared job queue.** Jobs of all sites share `crawl.jobs`, so a large crawl delays one started later on another site
+  (a 700-page Arbeitnow crawl at 0.5 req/s keeps the workers busy for about half an hour). Per-site queues or priorities
+  would fix it; for now start the smaller crawls first or scale workers.
+- **Politeness over speed.** Arbeitnow answered 429 at 1 req/s, so it is set to 0.5 req/s. A few We Work Remotely job pages
+  answer 403; they are recorded as rejected and not retried, and no protection is bypassed.
+- **Remote OK terms** could not be retrieved when reviewed (see Compliance); re-check before a large crawl.
+- **Listing pages change constantly**, so incremental crawls of them always produce new versions.
+- **Chromium and corporate proxies** need `CHROMIUM_TRUSTED_SPKI` (see above); the compose override that does it is local-only.
+- The benchmark runs against the local test site; real sites are limited to about 1 request per second, which one worker
+  already saturates.

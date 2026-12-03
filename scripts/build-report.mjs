@@ -172,7 +172,7 @@ const tech = [
 
 const sitesTable = [
   ['We Work Remotely', 'weworkremotely.com', 'Allows crawling (no scraping rules)', 'Terms (/terms-and-conditions): no clause on automated access, no attribution requirement', '1 req/s, Http', 'Listings, categories, job pages'],
-  ['Arbeitnow', 'arbeitnow.com', 'Allows crawling', 'Terms (/terms): personal, non-commercial use licence, no copying/mirroring; no scraping clause. Used for a non-commercial academic project; data is not republished. API link-back applies to the API only', '1 req/s, Http, capped at 20 listing pages', '20 listing pages and their job pages'],
+  ['Arbeitnow', 'arbeitnow.com', 'Allows crawling', 'Terms (/terms): personal, non-commercial use licence, no copying/mirroring; no scraping clause. Used for a non-commercial academic project; data is not republished. API link-back applies to the API only', '0.5 req/s (429 at 1 req/s), Http, capped at 20 listing pages', '20 listing pages and their job pages'],
   ['Remote OK', 'remoteok.com', 'Crawl-delay: 1; disallows ?action=get_jobs, /l/, /@, ?tags; AI-training content signal respected (data is not used for training)', 'Terms page could not be retrieved at review time; API notice asks for a followed link back to Remote OK, which the README and sample data credit', '1 req/s, headless browser', 'Dev job listing and job pages'],
 ];
 
@@ -214,7 +214,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <h2>9. Known limits</h2>
 <ul><li>Remote OK's terms of service could not be retrieved when reviewed (the /terms URL returned 404); only its robots.txt and API notice were available.</li>
 <li>Behind a TLS-inspecting corporate proxy the containers need the proxy root CA (documented in the README, local override only).</li>
-<li>Listing pages of job boards change constantly, so incremental crawls of them always show changes.</li></ul>
+<li>Listing pages of job boards change constantly, so incremental crawls of them always show changes.</li><li>All sites share one job queue, so a large crawl delays one started later on another site; per-site queues would fix it.</li><li>Arbeitnow answered 429 at 1 req/s and is crawled at 0.5 req/s; a few We Work Remotely pages answer 403 and are not retried.</li></ul>
 </body></html>`;
 
 writeFileSync(`${outDir}/report.html`, html);
