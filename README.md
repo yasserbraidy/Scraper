@@ -7,7 +7,7 @@ through an authenticated API and a web UI. Extraction is **selectors only** (no 
 | Site | Kind | Fetch | What is crawled |
 |---|---|---|---|
 | [We Work Remotely](https://weworkremotely.com) (`weworkremotely`) | static, server-rendered | `HttpClient` | job list, categories, company pages, job pages |
-| [Arbeitnow](https://www.arbeitnow.com) (`arbeitnow`) | paginated listing + detail pages | `HttpClient` | 20 listing pages (`?page=N`) and their job pages, about 700 pages |
+| [Arbeitnow](https://www.arbeitnow.com) (`arbeitnow`) | paginated listing + detail pages | `HttpClient` | up to 50 listing pages (`?page=N`) and their job pages, capped at 700 pages per crawl |
 | [Remote OK](https://remoteok.com) (`remoteok`) | JavaScript-rendered job list | Playwright (headless Chromium) | developer job list and job pages |
 
 A local test site (`bookhaven-*`, `chaos-lab`) with the same three site types and a failure-injection lab is bundled for
@@ -96,6 +96,12 @@ certificates chained to those keys (every other certificate is still verified). 
 docker compose up -d --scale worker=4
 ```
 
+**Per-site queues.** Every site has its own queue (`crawl.site.<site>`) and every worker consumes all of them, each with
+its own prefetch window. Any worker can work on any site, and when only one site has jobs all workers work on it. A slow
+or strictly rate-limited site (Arbeitnow at 0.5 req/s) can only occupy its own slots, so it never delays another site's
+crawl. Retries wait in shared delay queues and return to their own site's queue (a headers exchange routes them by the
+job's `site` header). Adding a site to `config/sites.json` creates its queue on the next start.
+
 Workers share only RabbitMQ, PostgreSQL and Redis. The per-domain rate limit lives in Redis, so a site receives at most
 its configured requests per second in total, however many workers run.
 
@@ -158,7 +164,7 @@ nothing is used to train a model.
 | Site | robots.txt | Terms of use (reviewed) | Rate limit | Scope |
 |---|---|---|---|---|
 | We Work Remotely | allows crawling | `/terms-and-conditions`: no clause on scraping or automated access, no attribution requirement | 1 req/s | job list, categories, company and job pages; `/account`, `/manage-company`, `/admin`, token URLs excluded |
-| Arbeitnow | allows crawling | `/terms`: licence for personal, non-commercial viewing; copying and mirroring are not allowed; no scraping clause. This is a non-commercial academic project and the data is not republished or mirrored. The link-back duty in the terms applies to the API | 0.5 req/s (the site answered 429 at 1 req/s) | 20 listing pages and their job pages, nothing else |
+| Arbeitnow | allows crawling | `/terms`: licence for personal, non-commercial viewing; copying and mirroring are not allowed; no scraping clause. This is a non-commercial academic project and the data is not republished or mirrored. The link-back duty in the terms applies to the API | 0.5 req/s (the site answered 429 at 1 req/s) | up to 50 listing pages and their job pages (700 pages per crawl), nothing else |
 | Remote OK | `Crawl-delay: 1`; `Disallow` for `?action=get_jobs`, `/l/`, `/@`, `?tags`, `/track-ad`; content signals reserve AI training | the terms page could not be retrieved when reviewed (`/terms` returned 404); the API notice asks for a followed link back and a source mention | 1 req/s | job list and job pages; query-string URLs, `/l/`, `/@` excluded |
 
 **Remote OK attribution.** Remote OK asks every user of its data to link back to the site with a followed link. The UI
@@ -211,9 +217,6 @@ per image. Superseded runs are cancelled.
 
 ## Known limitations
 
-- **One shared job queue.** Jobs of all sites share `crawl.jobs`, so a large crawl delays one started later on another site
-  (a 700-page Arbeitnow crawl at 0.5 req/s keeps the workers busy for about half an hour). Per-site queues or priorities
-  would fix it; for now start the smaller crawls first or scale workers.
 - **Politeness over speed.** Arbeitnow answered 429 at 1 req/s, so it is set to 0.5 req/s. A few We Work Remotely job pages
   answer 403; they are recorded as rejected and not retried, and no protection is bypassed.
 - **Remote OK terms** could not be retrieved when reviewed (see Compliance); re-check before a large crawl.

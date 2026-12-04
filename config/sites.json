@@ -9,7 +9,7 @@
       "startUrls": [
         "https://weworkremotely.com/remote-jobs"
       ],
-      "requestsPerSecond": 1,
+      "requestsPerSecond": 2,
       "maxPages": 400,
       "maxDepth": 3,
       "includePatterns": [
@@ -68,7 +68,7 @@
       "maxPages": 700,
       "maxDepth": 60,
       "includePatterns": [
-        "^https://www\\.arbeitnow\\.com/jobs/locations/remote(\\?page=([1-9]|1[0-9]|20))?$",
+        "^https://www\\.arbeitnow\\.com/jobs/locations/remote(\\?page=([1-9]|[1-4][0-9]|50))?$",
         "^https://www\\.arbeitnow\\.com/jobs/companies/[a-z0-9-]+/[a-z0-9-]+-\\d+$"
       ],
       "excludePatterns": [

@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # One Dockerfile, one image per component (select with --target):
 #   api | worker | migrator | testsite
 # The API image also serves the built React client from wwwroot (one origin).

@@ -47,7 +47,7 @@ const architecture = svg(900, 560, [
   arrow(170, 45, 330, 65, 'HTTPS'),
   arrow(170, 115, 330, 100),
   box(680, 40, 200, 60, ['Migrator (one-shot)', 'EF migrations, seed users'], 'grey'),
-  box(150, 200, 200, 60, ['RabbitMQ', 'jobs, retry (TTL), DLQ'], 'amber'),
+  box(150, 200, 200, 60, ['RabbitMQ', 'queue per site, retry (TTL), DLQ'], 'amber'),
   box(400, 200, 200, 60, ['Redis', 'seen set, rate limit, heartbeats'], 'red'),
   box(650, 200, 200, 60, ['PostgreSQL', 'documents, versions, jobs'], 'green'),
   arrow(400, 120, 270, 200, 'seed URLs', { dx: -30 }),
@@ -162,7 +162,7 @@ const benchRows = bench.results.map((r) => `<tr><td>${r.workers}</td><td>${r.sec
 
 const tech = [
   ['.NET 11, Clean Architecture, CQRS + MediatR', 'Layers keep fetching, parsing and storage swappable; commands/queries and the Result type keep handlers small and testable.', 'Minimal APIs with logic in endpoints: faster to start, but the crawl rules would end up mixed with HTTP code.'],
-  ['RabbitMQ', 'Acks give at-least-once delivery, so a killed worker\'s job is redelivered. TTL queues give delayed retry, a dead-letter exchange gives the DLQ.', 'Redis lists/streams as the queue: fewer moving parts, but retry delay, dead-lettering and unacked redelivery would be hand-built.'],
+  ['RabbitMQ, one queue per site', 'A queue per site, consumed by every worker, keeps a slow site from delaying the others. Acks give at-least-once delivery, so a killed worker\'s job is redelivered. TTL queues give delayed retry, a dead-letter exchange gives the DLQ.', 'A single shared queue (simpler, but one large crawl blocked the others, seen in practice), or Redis lists/streams: fewer moving parts, but retry delay, dead-lettering and unacked redelivery would be hand-built.'],
   ['PostgreSQL 17 + tsvector/GIN', 'One store for documents, versions and jobs with transactions; jsonb keeps the block structure; built-in full-text search.', 'MongoDB for documents plus Elasticsearch for search: more infrastructure for a corpus this size.'],
   ['Redis (seen set, token bucket, robots cache, heartbeats)', 'Shared fast state across workers: atomic SADD for de-duplication, a Lua token bucket gives one site-wide rate however many workers run.', 'Per-worker in-memory limiters: simple, but N workers would send N times the allowed rate to a site.'],
   ['AngleSharp, selectors only', 'Real HTML5 parser with CSS selectors; extraction is declared in config/sites.json, so adding a site needs no code. The brief forbids AI extraction.', 'HtmlAgilityPack (XPath, lenient but less standards-faithful) or regexes on HTML (brittle).'],
@@ -172,7 +172,7 @@ const tech = [
 
 const sitesTable = [
   ['We Work Remotely', 'weworkremotely.com', 'Allows crawling (no scraping rules)', 'Terms (/terms-and-conditions): no clause on automated access, no attribution requirement', '1 req/s, Http', 'Listings, categories, job pages'],
-  ['Arbeitnow', 'arbeitnow.com', 'Allows crawling', 'Terms (/terms): personal, non-commercial use licence, no copying/mirroring; no scraping clause. Used for a non-commercial academic project; data is not republished. API link-back applies to the API only', '0.5 req/s (429 at 1 req/s), Http, capped at 20 listing pages', '20 listing pages and their job pages'],
+  ['Arbeitnow', 'arbeitnow.com', 'Allows crawling', 'Terms (/terms): personal, non-commercial use licence, no copying/mirroring; no scraping clause. Used for a non-commercial academic project; data is not republished. API link-back applies to the API only', '0.5 req/s (429 at 1 req/s), Http, capped at 50 listing pages', 'Up to 50 listing pages and their job pages (700 pages per crawl)'],
   ['Remote OK', 'remoteok.com', 'Crawl-delay: 1; disallows ?action=get_jobs, /l/, /@, ?tags; AI-training content signal respected (data is not used for training)', 'Terms page could not be retrieved at review time; API notice asks for a followed link back to Remote OK, which the README and sample data credit', '1 req/s, headless browser', 'Dev job listing and job pages'],
 ];
 
@@ -214,7 +214,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <h2>9. Known limits</h2>
 <ul><li>Remote OK's terms of service could not be retrieved when reviewed (the /terms URL returned 404); only its robots.txt and API notice were available.</li>
 <li>Behind a TLS-inspecting corporate proxy the containers need the proxy root CA (documented in the README, local override only).</li>
-<li>Listing pages of job boards change constantly, so incremental crawls of them always show changes.</li><li>All sites share one job queue, so a large crawl delays one started later on another site; per-site queues would fix it.</li><li>Arbeitnow answered 429 at 1 req/s and is crawled at 0.5 req/s; a few We Work Remotely pages answer 403 and are not retried.</li></ul>
+<li>Listing pages of job boards change constantly, so incremental crawls of them always show changes.</li><li>Each site has its own queue and every worker consumes all of them, so a slow site never delays another one.</li><li>Arbeitnow answered 429 at 1 req/s and is crawled at 0.5 req/s; a few We Work Remotely pages answer 403 and are not retried.</li></ul>
 </body></html>`;
 
 writeFileSync(`${outDir}/report.html`, html);
