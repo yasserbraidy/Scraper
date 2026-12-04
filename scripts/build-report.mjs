@@ -202,7 +202,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <table><tr><th>Choice</th><th>Why</th><th>Rejected alternative</th></tr>${tech.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>
 
 <h2>7. Benchmark: scaling workers</h2>
-<p>The same ${bench.results[0]?.pages ?? '700+'} pages of the local test site (<code>${bench.meta.site ?? 'bookhaven-catalog'}</code>) were crawled with different numbers of workers. The test site adds ${bench.meta.latencyMs ?? 300} ms of latency per page to behave like a slow origin; each worker runs 2 jobs at once.</p>
+<p>The same ${bench.results[0]?.pages ?? '700+'} pages of the local test site (<code>${bench.meta.site ?? 'demo-catalog'}</code>) were crawled with different numbers of workers. The test site adds ${bench.meta.latencyMs ?? 300} ms of latency per page to behave like a slow origin; each worker runs 2 jobs at once.</p>
 <table><tr><th>Workers</th><th>Time (s)</th><th>Pages / min</th><th>Speedup</th><th>Efficiency</th></tr>${benchRows}</table>
 <div class="fig">${chart}<div class="cap">Figure 5. Measured throughput against the ideal linear speedup.</div></div>
 <p><b>Where the speedup stops.</b> See the README section "Benchmark" for the analysis: the shared per-site rate limit is a hard ceiling by design (workers must not exceed it together), and before it, the crawl has a serial part (listing pages must be fetched before the items they link to are known) plus fixed costs per job (database writes, queue round trips).</p>

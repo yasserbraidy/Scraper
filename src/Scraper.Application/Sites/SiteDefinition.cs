@@ -3,7 +3,7 @@ using Scraper.Domain.Enums;
 
 namespace Scraper.Application.Sites;
 
-/// <summary>How to read one value out of a page with a CSS selector (a site-specific field such as price or ISBN).</summary>
+/// <summary>How to read one value out of a page with a CSS selector (a site-specific field such as salary or company).</summary>
 public sealed class FieldRule
 {
     public string Selector { get; set; } = string.Empty;

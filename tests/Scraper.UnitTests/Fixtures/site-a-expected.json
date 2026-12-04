@@ -1,14 +1,14 @@
 {
-  "slug": "the-crimson-witness-38",
-  "title": "The Crimson Witness",
-  "price": "$33.54",
-  "isbn": "9784236712968",
-  "author": "Jonas Hartley",
-  "publisher": "Quill & Compass",
-  "pages": "192",
-  "genre": "Science Fiction",
-  "rating": "3.2",
-  "changedPrice": "$35.04",
+  "slug": "junior-data-engineer-search-30",
+  "title": "Junior Data Engineer, Search",
+  "salary": "$97,000",
+  "reference": "JOB-24297158",
+  "company": "Fernhill Labs",
+  "location": "Remote (Asia)",
+  "openings": "1",
+  "category": "Engineering",
+  "rating": "4.3",
+  "changedSalary": "$99,500",
   "specsRows": 4,
-  "themes": 3
+  "skills": 3
 }

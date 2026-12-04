@@ -12,17 +12,17 @@ public class HtmlCleaningTests
 
     private static SiteDefinition Site => new()
     {
-        Key = "bookhaven-static",
+        Key = "demo-static",
         ContentSelector = "main",
         RemoveSelectors = [".ad", ".cookie-banner", "nav", "aside", "footer", "script", "style"],
         Fields = new()
         {
-            ["price"] = new() { Selector = ".price" },
-            ["isbn"] = new() { Selector = "[data-field='isbn']" },
-            ["author"] = new() { Selector = "[data-field='author']" },
-            ["publisher"] = new() { Selector = "[data-field='publisher']" },
-            ["pages"] = new() { Selector = "[data-field='pages']" },
-            ["genre"] = new() { Selector = "[data-field='genre']" },
+            ["salary"] = new() { Selector = ".salary" },
+            ["reference"] = new() { Selector = "[data-field='reference']" },
+            ["company"] = new() { Selector = "[data-field='company']" },
+            ["location"] = new() { Selector = "[data-field='location']" },
+            ["openings"] = new() { Selector = "[data-field='openings']" },
+            ["category"] = new() { Selector = "[data-field='category']" },
             ["rating"] = new() { Selector = "[data-field='rating']" }
         }
     };
@@ -30,18 +30,18 @@ public class HtmlCleaningTests
     private static string Fixture(string name) => File.ReadAllText(Path.Combine("Fixtures", name));
 
     private static ParsedDocument Parse(string fixture) =>
-        Parser.Parse(Fixture(fixture), new Uri("http://testsite:8080/a/book/the-crimson-witness-38"), Site);
+        Parser.Parse(Fixture(fixture), new Uri("http://testsite:8080/a/job/junior-data-engineer-search-30"), Site);
 
     [Fact]
     public void Extracts_title_structure_and_site_fields()
     {
-        var doc = Parse("a-book-detail.html");
+        var doc = Parse("a-job-detail.html");
 
-        Assert.Equal("The Crimson Witness", doc.Title);
-        Assert.Equal("$33.54", doc.Fields["price"]);
-        Assert.Equal("9784236712968", doc.Fields["isbn"]);
-        Assert.Equal("Jonas Hartley", doc.Fields["author"]);
-        Assert.Contains(doc.Blocks, b => b.Type == ContentBlockType.Heading && b.Text == "Specifications");
+        Assert.Equal("Junior Data Engineer, Search", doc.Title);
+        Assert.Equal("$97,000", doc.Fields["salary"]);
+        Assert.Equal("JOB-24297158", doc.Fields["reference"]);
+        Assert.Equal("Fernhill Labs", doc.Fields["company"]);
+        Assert.Contains(doc.Blocks, b => b.Type == ContentBlockType.Heading && b.Text == "Job details");
         Assert.Contains(doc.Blocks, b => b.Type == ContentBlockType.Paragraph);
         Assert.Contains(doc.Blocks, b => b.Type == ContentBlockType.List);
     }
@@ -49,9 +49,9 @@ public class HtmlCleaningTests
     [Fact]
     public void Keeps_tables_as_headers_and_rows()
     {
-        var table = Assert.Single(Parse("a-book-detail.html").Blocks, b => b.Type == ContentBlockType.Table);
+        var table = Assert.Single(Parse("a-job-detail.html").Blocks, b => b.Type == ContentBlockType.Table);
         Assert.NotEmpty(table.Rows!);
-        Assert.Contains(table.Rows!, r => r.Contains("9784236712968"));
+        Assert.Contains(table.Rows!, r => r.Contains("JOB-24297158"));
     }
 
     [Fact]
@@ -69,21 +69,21 @@ public class HtmlCleaningTests
     [Fact]
     public void Collects_links_with_text_from_the_whole_page()
     {
-        var doc = Parse("a-book-detail.html");
-        Assert.Contains(doc.Links, l => l.TargetUrl.Contains("/a/author/jonas-hartley") && l.Text == "Jonas Hartley");
+        var doc = Parse("a-job-detail.html");
+        Assert.Contains(doc.Links, l => l.TargetUrl.Contains("/a/company/fernhill-labs") && l.Text == "Fernhill Labs");
     }
 
     [Fact]
     public void Changed_page_produces_a_different_content_hash_only_when_content_changed()
     {
-        var original = Parse("a-book-detail.html");
-        var again = Parse("a-book-detail.html");
-        var changed = Parse("a-book-detail-changed.html");
+        var original = Parse("a-job-detail.html");
+        var again = Parse("a-job-detail.html");
+        var changed = Parse("a-job-detail-changed.html");
 
         static string Hash(ParsedDocument d) => ContentHasher.Compute(d.Title, d.Blocks, d.Fields);
         Assert.Equal(Hash(original), Hash(again));
         Assert.NotEqual(Hash(original), Hash(changed));
-        Assert.Equal("$35.04", changed.Fields["price"]);
+        Assert.Equal("$99,500", changed.Fields["salary"]);
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public class HtmlCleaningTests
     {
         var site = Site;
         site.ContentSelector = "main.rendered";
-        var doc = Parser.Parse(Fixture("b-book-detail-rendered.html"), new Uri("http://testsite:8080/b/book/x"), site);
+        var doc = Parser.Parse(Fixture("b-job-detail-rendered.html"), new Uri("http://testsite:8080/b/job/x"), site);
         Assert.NotEmpty(doc.Title);
         Assert.NotEmpty(doc.Blocks);
     }
@@ -101,7 +101,7 @@ public class HtmlCleaningTests
     {
         var site = Site;
         site.ContentSelector = "main.rendered";
-        var doc = Parser.Parse(Fixture("b-shell.html"), new Uri("http://testsite:8080/b/book/x"), site);
+        var doc = Parser.Parse(Fixture("b-shell.html"), new Uri("http://testsite:8080/b/job/x"), site);
         Assert.NotEmpty(new DocumentSchemaValidator().Validate(doc, site));
     }
 
@@ -109,7 +109,7 @@ public class HtmlCleaningTests
     public void Schema_accepts_a_good_document_and_rejects_a_bad_one()
     {
         var validator = new DocumentSchemaValidator();
-        Assert.Empty(validator.Validate(Parse("a-book-detail.html"), Site));
+        Assert.Empty(validator.Validate(Parse("a-job-detail.html"), Site));
 
         var bad = new ParsedDocument("not-a-url", "", "", [], new Dictionary<string, string>(), []);
         var errors = validator.Validate(bad, Site);
@@ -123,7 +123,7 @@ public class HtmlCleaningTests
     {
         var site = Site;
         site.Fields["sku"] = new() { Selector = ".sku", Required = true };
-        Assert.Contains(new DocumentSchemaValidator().Validate(Parse("a-book-detail.html"), site), e => e.Contains("sku"));
+        Assert.Contains(new DocumentSchemaValidator().Validate(Parse("a-job-detail.html"), site), e => e.Contains("sku"));
     }
 
     [Fact]

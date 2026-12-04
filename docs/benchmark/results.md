@@ -1,4 +1,4 @@
-Site `bookhaven-catalog`, 737 pages per run, 300 ms artificial latency per page, 2 concurrent jobs per worker.
+Site `demo-catalog`, 737 pages per run, 300 ms artificial latency per page, 2 concurrent jobs per worker.
 
 | Workers | Time (s) | Pages / min | Speedup | Efficiency |
 |---:|---:|---:|---:|---:|

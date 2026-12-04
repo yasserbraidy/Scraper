@@ -6,7 +6,7 @@
 // Environment (all optional):
 //   BENCH_WORKERS     comma list of worker counts            default 1,2,4,8
 //   BENCH_LATENCY_MS  artificial latency per test-site page  default 300 (simulates a slow origin)
-//   BENCH_SITE        configured site key to crawl           default bookhaven-catalog (736 pages)
+//   BENCH_SITE        configured site key to crawl           default demo-catalog (736 pages)
 //   BENCH_OUT         output directory                       default docs/benchmark
 //   API_URL / TESTSITE_ADMIN_URL                             default http://localhost:8080 / http://localhost:8081
 //
@@ -26,7 +26,7 @@ const api = process.env.API_URL ?? 'http://localhost:8080';
 const testsite = process.env.TESTSITE_ADMIN_URL ?? `http://localhost:${process.env.TESTSITE_PORT ?? 8081}`;
 const workerCounts = (process.env.BENCH_WORKERS ?? '1,2,4,8').split(',').map(Number);
 const latency = Number(process.env.BENCH_LATENCY_MS ?? 300);
-const site = process.env.BENCH_SITE ?? 'bookhaven-catalog';
+const site = process.env.BENCH_SITE ?? 'demo-catalog';
 const outDir = process.env.BENCH_OUT ?? 'docs/benchmark';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

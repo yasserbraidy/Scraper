@@ -2,7 +2,7 @@
 //   full crawl -> edit pages on the test site -> incremental re-crawl -> edit again -> incremental re-crawl
 // and prints a block-level diff of one edited document. Run with the compose stack up.
 //
-//   node scripts/demo-versioning.mjs [siteKey=bookhaven-static] [sitePrefix=a]
+//   node scripts/demo-versioning.mjs [siteKey=demo-static] [sitePrefix=a]
 import { readFileSync } from 'node:fs';
 
 try {
@@ -14,7 +14,7 @@ try {
 
 const api = process.env.API_URL ?? 'http://localhost:8080';
 const testsite = process.env.TESTSITE_ADMIN_URL ?? `http://localhost:${process.env.TESTSITE_PORT ?? 8081}`;
-const site = process.argv[2] ?? 'bookhaven-static';
+const site = process.argv[2] ?? 'demo-static';
 const prefix = process.argv[3] ?? 'a';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -51,11 +51,11 @@ console.log('1. pristine test site, full crawl');
 await fetch(`${testsite}/admin/reset`, { method: 'POST' });
 await crawl('Full');
 
-console.log('2. edit 5 books (price, extra paragraph), incremental re-crawl');
+console.log('2. edit 5 jobs (salary, extra paragraph), incremental re-crawl');
 await mutate(5);
 await crawl('Incremental');
 
-console.log('3. edit 5 more books (a second round touches different ones), incremental re-crawl');
+console.log('3. edit 5 more jobs (a second round touches different ones), incremental re-crawl');
 await mutate(5);
 await crawl('Incremental');
 

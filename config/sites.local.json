@@ -1,9 +1,9 @@
 {
   "sites": [
     {
-      "key": "bookhaven-static",
-      "name": "BookHaven Static (site A)",
-      "description": "[local demo/benchmark] Mostly static server-rendered book catalog: genres, authors, book pages with a specifications table. Supports ETag / Last-Modified.",
+      "key": "demo-static",
+      "name": "Demo Jobs Static (site A)",
+      "description": "[local demo/benchmark] Mostly static server-rendered job board: categories, companies and job pages with a details table. Supports ETag / Last-Modified.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/a/",
       "fetchMode": "Http",
       "startUrls": [
@@ -30,37 +30,40 @@
         "style"
       ],
       "fields": {
-        "price": {
-          "selector": ".price"
+        "salary": {
+          "selector": ".salary"
         },
-        "isbn": {
-          "selector": "[data-field='isbn']"
+        "reference": {
+          "selector": "[data-field='reference']"
         },
-        "author": {
-          "selector": "[data-field='author']"
+        "company": {
+          "selector": "[data-field='company']"
         },
-        "publisher": {
-          "selector": "[data-field='publisher']"
+        "location": {
+          "selector": "[data-field='location']"
         },
-        "pages": {
-          "selector": "[data-field='pages']"
+        "openings": {
+          "selector": "[data-field='openings']"
         },
-        "genre": {
-          "selector": "[data-field='genre']"
+        "category": {
+          "selector": "[data-field='category']"
         },
         "rating": {
           "selector": "[data-field='rating']"
+        },
+        "jobType": {
+          "selector": "[data-field='jobType']"
         }
       }
     },
     {
-      "key": "bookhaven-js",
-      "name": "BookHaven Reader (site B)",
-      "description": "[local demo/benchmark] Book catalog rendered entirely by JavaScript: the HTML shell is empty and all content and links are built from JSON in the browser.",
+      "key": "demo-js",
+      "name": "Demo Jobs Reader (site B)",
+      "description": "[local demo/benchmark] Job board rendered entirely by JavaScript: the HTML shell is empty and all content and links are built from JSON in the browser.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/b/",
       "fetchMode": "Browser",
       "startUrls": [
-        "${TESTSITE_URL:-http://testsite:8080}/b/books?page=1"
+        "${TESTSITE_URL:-http://testsite:8080}/b/jobs?page=1"
       ],
       "requestsPerSecond": 4,
       "maxPages": 400,
@@ -87,33 +90,36 @@
       "waitForSelector": "main.rendered[data-ready]",
       "renderTimeoutMs": 15000,
       "fields": {
-        "price": {
-          "selector": ".price"
+        "salary": {
+          "selector": ".salary"
         },
-        "isbn": {
-          "selector": "[data-field='isbn']"
+        "reference": {
+          "selector": "[data-field='reference']"
         },
-        "author": {
-          "selector": "[data-field='author']"
+        "company": {
+          "selector": "[data-field='company']"
         },
-        "publisher": {
-          "selector": "[data-field='publisher']"
+        "location": {
+          "selector": "[data-field='location']"
         },
-        "pages": {
-          "selector": "[data-field='pages']"
+        "openings": {
+          "selector": "[data-field='openings']"
         },
-        "genre": {
-          "selector": "[data-field='genre']"
+        "category": {
+          "selector": "[data-field='category']"
         },
         "rating": {
           "selector": "[data-field='rating']"
+        },
+        "jobType": {
+          "selector": "[data-field='jobType']"
         }
       }
     },
     {
-      "key": "bookhaven-catalog",
-      "name": "BookHaven Marketplace (site C)",
-      "description": "[local demo/benchmark] Paginated marketplace: 35 catalog pages of 20 listings plus 700 item pages (735+ pages). Supports ETag / Last-Modified.",
+      "key": "demo-catalog",
+      "name": "Demo Jobs Board (site C)",
+      "description": "[local demo/benchmark] Paginated job board: 35 listing pages of 20 postings plus 700 job pages (735+ pages). Supports ETag / Last-Modified.",
       "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/c/",
       "fetchMode": "Http",
       "startUrls": [
@@ -140,26 +146,29 @@
         "style"
       ],
       "fields": {
-        "price": {
-          "selector": ".item-price"
+        "salary": {
+          "selector": ".item-salary"
         },
-        "isbn": {
-          "selector": "[data-field='isbn']"
+        "reference": {
+          "selector": "[data-field='reference']"
         },
-        "author": {
-          "selector": "[data-field='author']"
+        "company": {
+          "selector": "[data-field='company']"
         },
-        "publisher": {
-          "selector": "[data-field='publisher']"
+        "location": {
+          "selector": "[data-field='location']"
         },
-        "pages": {
-          "selector": "[data-field='pages']"
+        "openings": {
+          "selector": "[data-field='openings']"
         },
-        "genre": {
-          "selector": "[data-field='genre']"
+        "category": {
+          "selector": "[data-field='category']"
         },
         "rating": {
           "selector": "[data-field='rating']"
+        },
+        "jobType": {
+          "selector": "[data-field='jobType']"
         }
       }
     },

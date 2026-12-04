@@ -17,7 +17,7 @@ try {
 const api = process.env.API_URL ?? 'http://localhost:8080';
 const outDir = process.argv[2] ?? 'docs/sample-data';
 const perSite = Number(process.argv[3] ?? 120);
-const sites = (process.env.EXPORT_SITES ?? 'weworkremotely,arbeitnow,remoteok,bookhaven-static,bookhaven-js,bookhaven-catalog').split(',');
+const sites = (process.env.EXPORT_SITES ?? 'weworkremotely,arbeitnow,remoteok').split(',');
 
 const login = await fetch(`${api}/api/v1/auth/login`, {
   method: 'POST',
@@ -61,8 +61,8 @@ const md = [
   '|---|---:|---:|---:|',
   ...summary.map((r) => `| ${r.site} | ${r.exported} | ${r.multiVersion} | v${r.maxVersion} |`),
   '',
-  'The `bookhaven-*` files come from the project\'s own local test site. The other three are public job postings crawled',
-  'politely for this academic project; they stay the property of their publishers and are included only as a sample.',
+  'These are public job postings crawled politely for this academic project; they stay the property of their publishers',
+  'and are included only as a sample.',
   '',
 ].join('\n');
 writeFileSync(`${outDir}/README.md`, md);

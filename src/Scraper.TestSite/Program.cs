@@ -17,7 +17,7 @@ var throttle = new ConcurrentDictionary<string, int>();
 IResult Html(string html, int status = 200) => Results.Content(html, "text/html; charset=utf-8", null, status);
 
 // 304-aware response for pages that carry ETag / Last-Modified.
-IResult Conditional(HttpContext ctx, Book b, Func<string> render)
+IResult Conditional(HttpContext ctx, Job b, Func<string> render)
 {
     var response = ctx.Response;
     response.Headers.ETag = b.ETag;
@@ -50,7 +50,7 @@ app.Use(async (ctx, next) =>
     await next();
 });
 
-app.MapGet("/", () => Html(Pages.Simple("BookHaven test sites",
+app.MapGet("/", () => Html(Pages.Simple("Demo Jobs test sites",
     "<ul><li><a href=\"/a/\">A: static</a></li><li><a href=\"/b/\">B: JavaScript</a></li><li><a href=\"/c/\">C: paginated</a></li><li><a href=\"/chaos/\">Chaos lab</a></li></ul>")));
 
 app.MapGet("/health", () => Results.Text("ok"));
@@ -70,60 +70,60 @@ app.MapGet("/{site:regex(^[abc]$)}/secret/{**rest}", (string site) => Html(Pages
 
 // ---- Site A: static ----
 app.MapGet("/a/", () => Html(Pages.AHome(CatalogStore.Get('a'))));
-app.MapGet("/a/genre/{slug}", (string slug) =>
+app.MapGet("/a/category/{slug}", (string slug) =>
 {
-    var genre = CatalogStore.Genres.FirstOrDefault(g => Text.Slugify(g) == slug);
-    return genre is null ? NotFoundPage() : Html(Pages.AGenre(CatalogStore.Get('a'), slug, genre));
+    var category = CatalogStore.Categories.FirstOrDefault(g => Text.Slugify(g) == slug);
+    return category is null ? NotFoundPage() : Html(Pages.ACategory(CatalogStore.Get('a'), slug, category));
 });
-app.MapGet("/a/author/{slug}", (string slug) =>
+app.MapGet("/a/company/{slug}", (string slug) =>
 {
     var d = CatalogStore.Get('a');
-    return d.Live.Any(b => b.AuthorSlug == slug) ? Html(Pages.AAuthor(d, slug)) : NotFoundPage();
+    return d.Live.Any(b => b.CompanySlug == slug) ? Html(Pages.ACompany(d, slug)) : NotFoundPage();
 });
-app.MapGet("/a/book/{slug}", (HttpContext ctx, string slug) =>
+app.MapGet("/a/job/{slug}", (HttpContext ctx, string slug) =>
 {
     var d = CatalogStore.Get('a');
     var b = d.Find(slug);
-    return b is null ? NotFoundPage() : Conditional(ctx, b, () => Pages.ABook(d, b));
+    return b is null ? NotFoundPage() : Conditional(ctx, b, () => Pages.AJob(d, b));
 });
 
 // ---- Site B: JavaScript rendered ----
 IResult Shell() => Html(SiteB.Shell);
 app.MapGet("/b/", Shell);
-app.MapGet("/b/books", Shell);
-app.MapGet("/b/book/{slug}", (string slug) => Shell());
+app.MapGet("/b/jobs", Shell);
+app.MapGet("/b/job/{slug}", (string slug) => Shell());
 app.MapGet("/b/app.js", () => Results.Text(SiteB.Script, "application/javascript"));
-app.MapGet("/b/api/books", (int? page) =>
+app.MapGet("/b/api/jobs", (int? page) =>
 {
     var d = CatalogStore.Get('b');
     var p = Math.Max(1, page ?? 1);
     var pages = (int)Math.Ceiling(d.Live.Length / (double)SiteB.PageSize);
     if (p > pages) return Results.NotFound();
     var items = d.Live.Skip((p - 1) * SiteB.PageSize).Take(SiteB.PageSize)
-        .Select(b => new { slug = b.Slug, title = b.Title, author = b.Author, price = b.Price });
+        .Select(b => new { slug = b.Slug, title = b.Title, company = b.Company, salary = b.Salary });
     return Results.Json(new { page = p, pages, total = d.Live.Length, items });
 });
-app.MapGet("/b/api/book/{slug}", (string slug) =>
+app.MapGet("/b/api/job/{slug}", (string slug) =>
 {
     var d = CatalogStore.Get('b');
     var b = d.Find(slug);
     if (b is null) return Results.NotFound();
-    var related = d.Live.Where(x => x.GenreSlug == b.GenreSlug && x.Slug != b.Slug).OrderBy(x => (x.Id * 7919) % 101).Take(3)
+    var related = d.Live.Where(x => x.CategorySlug == b.CategorySlug && x.Slug != b.Slug).OrderBy(x => (x.Id * 7919) % 101).Take(3)
         .Select(x => new { slug = x.Slug, title = x.Title });
     return Results.Json(new
     {
         slug = b.Slug,
         title = b.Title,
-        author = b.Author,
-        genre = b.Genre,
-        isbn = b.Isbn,
-        publisher = b.Publisher,
-        pages = b.Pages,
-        price = b.Price,
+        company = b.Company,
+        category = b.Category,
+        reference = b.Reference,
+        location = b.Location,
+        openings = b.Openings,
+        salary = b.Salary,
         rating = b.Rating,
-        format = b.Format,
+        jobType = b.JobType,
         description = b.Description,
-        themes = b.Themes,
+        skills = b.Skills,
         related
     });
 });
@@ -135,11 +135,11 @@ app.MapGet("/c/catalog", (int? page) =>
     var (html, found) = Pages.CCatalog(CatalogStore.Get('c'), page ?? 1);
     return found ? Html(html) : NotFoundPage();
 });
-app.MapGet("/c/item/{slug}", (HttpContext ctx, string slug) =>
+app.MapGet("/c/job/{slug}", (HttpContext ctx, string slug) =>
 {
     var d = CatalogStore.Get('c');
     var b = d.Find(slug);
-    return b is null ? NotFoundPage() : Conditional(ctx, b, () => Pages.CItem(d, b));
+    return b is null ? NotFoundPage() : Conditional(ctx, b, () => Pages.CJob(d, b));
 });
 
 // ---- Admin: mutate / remove / reset (disallowed by robots.txt) ----

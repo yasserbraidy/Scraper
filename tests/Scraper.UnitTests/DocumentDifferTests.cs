@@ -39,13 +39,13 @@ public class DocumentDifferTests
     [Fact]
     public void Field_diff_lists_only_changed_added_and_removed_fields()
     {
-        var before = new Dictionary<string, string> { ["price"] = "$1", ["isbn"] = "x", ["gone"] = "y" };
-        var after = new Dictionary<string, string> { ["price"] = "$2", ["isbn"] = "x", ["new"] = "z" };
+        var before = new Dictionary<string, string> { ["salary"] = "$1", ["reference"] = "x", ["gone"] = "y" };
+        var after = new Dictionary<string, string> { ["salary"] = "$2", ["reference"] = "x", ["new"] = "z" };
 
         var fields = DocumentDiffer.DiffFields(before, after);
 
-        Assert.Equal(["gone", "new", "price"], fields.Select(f => f.Name));
-        Assert.Equal(("$1", "$2"), (fields.Single(f => f.Name == "price").Before, fields.Single(f => f.Name == "price").After));
+        Assert.Equal(["gone", "new", "salary"], fields.Select(f => f.Name));
+        Assert.Equal(("$1", "$2"), (fields.Single(f => f.Name == "salary").Before, fields.Single(f => f.Name == "salary").After));
         Assert.Null(fields.Single(f => f.Name == "gone").After);
         Assert.Null(fields.Single(f => f.Name == "new").Before);
     }

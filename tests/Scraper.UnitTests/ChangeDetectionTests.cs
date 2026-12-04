@@ -4,7 +4,7 @@ namespace Scraper.UnitTests;
 
 public class ChangeDetectionTests
 {
-    private static readonly IReadOnlyDictionary<string, string> Fields = new Dictionary<string, string> { ["price"] = "$1", ["isbn"] = "x" };
+    private static readonly IReadOnlyDictionary<string, string> Fields = new Dictionary<string, string> { ["salary"] = "$1", ["reference"] = "x" };
     private static readonly IReadOnlyList<ContentBlock> Blocks = [ContentBlock.Heading(2, "H"), ContentBlock.Paragraph("text")];
 
     [Fact]
@@ -16,7 +16,7 @@ public class ChangeDetectionTests
     [Fact]
     public void Field_order_does_not_matter()
     {
-        var reordered = new Dictionary<string, string> { ["isbn"] = "x", ["price"] = "$1" };
+        var reordered = new Dictionary<string, string> { ["reference"] = "x", ["salary"] = "$1" };
         Assert.Equal(ContentHasher.Compute("T", Blocks, Fields), ContentHasher.Compute("T", Blocks, reordered));
     }
 
@@ -24,7 +24,7 @@ public class ChangeDetectionTests
     public void A_changed_field_title_or_block_changes_the_hash()
     {
         var baseline = ContentHasher.Compute("T", Blocks, Fields);
-        Assert.NotEqual(baseline, ContentHasher.Compute("T", Blocks, new Dictionary<string, string> { ["price"] = "$2", ["isbn"] = "x" }));
+        Assert.NotEqual(baseline, ContentHasher.Compute("T", Blocks, new Dictionary<string, string> { ["salary"] = "$2", ["reference"] = "x" }));
         Assert.NotEqual(baseline, ContentHasher.Compute("T2", Blocks, Fields));
         Assert.NotEqual(baseline, ContentHasher.Compute("T", [ContentBlock.Heading(2, "H"), ContentBlock.Paragraph("other")], Fields));
     }

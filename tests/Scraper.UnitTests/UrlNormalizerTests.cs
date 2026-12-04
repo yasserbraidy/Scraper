@@ -31,8 +31,8 @@ public class UrlNormalizerTests
     [Fact]
     public void Resolves_relative_links_against_the_base()
     {
-        Assert.True(UrlNormalizer.TryNormalize("../book/x?page=2", new Uri("http://h/a/genre/y"), out var n));
-        Assert.Equal("http://h/a/book/x?page=2", n);
+        Assert.True(UrlNormalizer.TryNormalize("../job/x?page=2", new Uri("http://h/a/category/y"), out var n));
+        Assert.Equal("http://h/a/job/x?page=2", n);
     }
 
     [Theory]

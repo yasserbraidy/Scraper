@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif" font-size="13">
 <rect width="640" height="380" fill="#fff"/>
 <text x="320" y="26" text-anchor="middle" font-size="16" font-weight="600">Crawl throughput vs number of workers</text>
-<text x="320" y="42" text-anchor="middle" fill="#555">737 pages, 300 ms per page, bookhaven-catalog</text>
+<text x="320" y="42" text-anchor="middle" fill="#555">737 pages, 300 ms per page, demo-catalog</text>
 <line x1="70" x2="610" y1="320" y2="320" stroke="#e5e7eb"/><text x="62" y="324" text-anchor="end" fill="#555">0</text>
 <line x1="70" x2="610" y1="256.76814988290397" y2="256.76814988290397" stroke="#e5e7eb"/><text x="62" y="260.76814988290397" text-anchor="end" fill="#555">600</text>
 <line x1="70" x2="610" y1="182.9976580796253" y2="182.9976580796253" stroke="#e5e7eb"/><text x="62" y="186.9976580796253" text-anchor="end" fill="#555">1300</text>

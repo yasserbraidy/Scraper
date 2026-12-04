@@ -164,7 +164,7 @@ jobs:
       - name: Smoke test against the local test site (never the real sites)
         run: |
           get() { grep "^$1=" .env | cut -d= -f2-; }
-          SITES=bookhaven-static,bookhaven-js,bookhaven-catalog             node scripts/smoke.mjs http://localhost:8080 "$(get SEED_ADMIN_EMAIL)" "$(get SEED_ADMIN_PASSWORD)"
+          SITES=demo-static,demo-js,demo-catalog             node scripts/smoke.mjs http://localhost:8080 "$(get SEED_ADMIN_EMAIL)" "$(get SEED_ADMIN_PASSWORD)"
 
       - name: Logs on failure
         if: failure()

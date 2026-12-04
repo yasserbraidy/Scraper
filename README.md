@@ -10,7 +10,7 @@ through an authenticated API and a web UI. Extraction is **selectors only** (no 
 | [Arbeitnow](https://www.arbeitnow.com) (`arbeitnow`) | paginated listing + detail pages | `HttpClient` | up to 50 listing pages (`?page=N`) and their job pages, capped at 700 pages per crawl |
 | [Remote OK](https://remoteok.com) (`remoteok`) | JavaScript-rendered job list | Playwright (headless Chromium) | developer job list and job pages |
 
-The app lists only these three job sites. A local test site (`bookhaven-*`, `chaos-lab`, in `config/sites.local.json`) with the same
+The app lists only these three job sites. A local test site (`demo-*`, `chaos-lab`, in `config/sites.local.json`; fake remote job postings) with the same
 three site types and a failure-injection lab is bundled for the benchmark, versioning demo and failure scenarios; it is off by
 default. Turn it on with `SITES_EXTRA=config/sites.local.json` (PowerShell: `$env:SITES_EXTRA="config/sites.local.json"; docker compose up -d`),
 see [docs/test-site.md](docs/test-site.md).
@@ -118,11 +118,11 @@ worker on scale-down is safe (see failure scenarios). The policy is a pure funct
 
 ## Benchmark
 
-Start the stack with `SITES_EXTRA=config/sites.local.json` first. `node scripts/benchmark.mjs` crawls the same 736 pages of the local test site (`bookhaven-catalog`) with 1, 2, 4 and 8
+Start the stack with `SITES_EXTRA=config/sites.local.json` first. `node scripts/benchmark.mjs` crawls the same 736 pages of the local test site (`demo-catalog`) with 1, 2, 4 and 8
 workers, with 300 ms of artificial latency per page (a slow origin), after an unmeasured warm-up crawl. It writes
 `docs/benchmark/results.json`, `results.md` and `throughput.svg`.
 
-Site `bookhaven-catalog`, 737 pages per run, 300 ms artificial latency per page, 2 concurrent jobs per worker.
+Site `demo-catalog`, 737 pages per run, 300 ms artificial latency per page, 2 concurrent jobs per worker.
 
 | Workers | Time (s) | Pages / min | Speedup | Efficiency |
 |---:|---:|---:|---:|---:|

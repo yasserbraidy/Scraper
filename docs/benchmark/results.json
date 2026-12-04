@@ -1,6 +1,6 @@
 {
   "meta": {
-    "site": "bookhaven-catalog",
+    "site": "demo-catalog",
     "latencyMs": 300,
     "prefetchPerWorker": 2,
     "date": "2026-12-03T19:41:31.019Z"
