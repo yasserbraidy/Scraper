@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using Scraper.Application.Abstractions;
+using Scraper.Application.Sites;
 
 namespace Scraper.Infrastructure.Messaging;
 
@@ -9,13 +10,13 @@ namespace Scraper.Infrastructure.Messaging;
 /// Publishes jobs with publisher confirms (the broker has persisted the message before the call returns) on a single
 /// shared channel, serialized by a lock because AMQP channels are not safe for concurrent publishing.
 /// </summary>
-public sealed class RabbitMqJobQueue(RabbitMqConnection connection, ILogger<RabbitMqJobQueue> logger) : IJobQueue, IAsyncDisposable
+public sealed class RabbitMqJobQueue(RabbitMqConnection connection, ISiteCatalog sites, ILogger<RabbitMqJobQueue> logger) : IJobQueue, IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly SemaphoreSlim _publishGate = new(1, 1);
     private IChannel? _publisher;
 
-    public Task PublishAsync(CrawlJob job, CancellationToken ct) => PublishCoreAsync(Topology.JobsKey, job, null, ct);
+    public Task PublishAsync(CrawlJob job, CancellationToken ct) => PublishCoreAsync(Topology.SiteKey(job.SiteKey), job, null, ct);
 
     public Task ScheduleAsync(CrawlJob job, TimeSpan delay, CancellationToken ct) =>
         PublishCoreAsync(Topology.RetryKey(Topology.TierFor(delay)), job, null, ct);
@@ -28,7 +29,16 @@ public sealed class RabbitMqJobQueue(RabbitMqConnection connection, ILogger<Rabb
         var conn = await connection.GetAsync(ct);
         await using var channel = await conn.CreateChannelAsync(cancellationToken: ct);
 
-        var jobs = await channel.QueueDeclarePassiveAsync(Topology.JobsQueue, ct);
+        // Each site has its own queue; the totals are the sum, and every worker consumes every queue.
+        long ready = 0;
+        uint consumers = 0;
+        foreach (var site in sites.All)
+        {
+            var queue = await channel.QueueDeclarePassiveAsync(Topology.SiteQueue(site.Key), ct);
+            ready += queue.MessageCount;
+            consumers = Math.Max(consumers, queue.ConsumerCount);
+        }
+
         var dead = await channel.QueueDeclarePassiveAsync(Topology.DeadQueue, ct);
         long retrying = 0;
         foreach (var tier in Topology.RetryTiersSeconds)
@@ -36,7 +46,7 @@ public sealed class RabbitMqJobQueue(RabbitMqConnection connection, ILogger<Rabb
             retrying += (await channel.QueueDeclarePassiveAsync(Topology.RetryQueue(tier), ct)).MessageCount;
         }
 
-        return new QueueStats((int)jobs.MessageCount, (int)retrying, (int)dead.MessageCount, (int)jobs.ConsumerCount);
+        return new QueueStats((int)ready, (int)retrying, (int)dead.MessageCount, (int)consumers);
     }
 
     private async Task PublishCoreAsync(string routingKey, CrawlJob job, string? error, CancellationToken ct)
@@ -47,8 +57,13 @@ public sealed class RabbitMqJobQueue(RabbitMqConnection connection, ILogger<Rabb
             Persistent = true,
             ContentType = "application/json",
             MessageId = $"{job.CrawlId:N}:{job.UrlHash}:{job.Attempt}",
-            Headers = error is null ? null : new Dictionary<string, object?> { ["x-error"] = error }
+            // The site header lets a delay queue's dead-letter exchange route the job back to its own site queue.
+            Headers = new Dictionary<string, object?> { [Topology.SiteHeader] = job.SiteKey }
         };
+        if (error is not null)
+        {
+            props.Headers["x-error"] = error;
+        }
 
         await _publishGate.WaitAsync(ct);
         try

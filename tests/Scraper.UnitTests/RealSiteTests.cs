@@ -104,7 +104,9 @@ public class RealSiteTests
     [Theory]
     [InlineData("https://www.arbeitnow.com/jobs/locations/remote", true)]
     [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=20", true)]
-    [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=21", false)]   // crawl cap
+    [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=21", true)]
+    [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=50", true)]
+    [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=51", false)]   // crawl cap: 50 listing pages
     [InlineData("https://www.arbeitnow.com/jobs/locations/remote?page=107", false)]
     [InlineData("https://www.arbeitnow.com/jobs/companies/engagedmd/remote-accounting-manager-418922", true)]
     [InlineData("https://www.arbeitnow.com/api/job-board-api", false)]

@@ -1,27 +1,41 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
+using Scraper.Application.Sites;
 
 namespace Scraper.Infrastructure.Messaging;
 
-/// <summary>Names of the broker topology. One direct exchange, a main queue, delay queues and a dead-letter queue.</summary>
+/// <summary>
+/// Names of the broker topology: one job queue per site (so a slow or large site never queues behind another), shared
+/// delay queues for retries, and one dead-letter queue.
+/// </summary>
 public static class Topology
 {
     public const string Exchange = "crawl";
-    public const string JobsQueue = "crawl.jobs";
-    public const string JobsKey = "jobs";
+
+    /// <summary>Headers exchange the delay queues dead-letter into: a retried job returns to its own site's queue.</summary>
+    public const string RequeueExchange = "crawl.requeue";
+    public const string SiteHeader = "site";
+
+    /// <summary>Queue and routing key that hold the pending jobs of one site.</summary>
+    public static string SiteQueue(string siteKey) => $"crawl.site.{siteKey}";
+    public static string SiteKey(string siteKey) => $"jobs.{siteKey}";
+
+    /// <summary>Pre-per-site names. Their queues are removed when empty on startup so the new topology can be declared.</summary>
+    public static readonly string[] LegacyQueues = ["crawl.jobs", .. new[] { 1, 2, 3, 5, 8, 13, 20, 30, 45, 60, 90, 120, 180, 300, 600 }.Select(s => $"crawl.retry.{s}s")];
+
     public const string DeadQueue = "crawl.dlq";
     public const string DeadKey = "dead";
 
     /// <summary>
     /// Retry delay tiers in seconds. Each tier is its own queue with a fixed per-queue TTL, so a message that waits in it
     /// expires in order (a single queue with per-message TTLs would let a long delay block shorter ones behind it).
-    /// On expiry the broker dead-letters the message back to the main queue.
+    /// On expiry the broker dead-letters the message to the requeue exchange, which routes it by its "site" header.
     /// </summary>
     public static readonly int[] RetryTiersSeconds = [1, 2, 3, 5, 8, 13, 20, 30, 45, 60, 90, 120, 180, 300, 600];
 
-    public static string RetryQueue(int seconds) => $"crawl.retry.{seconds}s";
-    public static string RetryKey(int seconds) => $"retry.{seconds}";
+    public static string RetryQueue(int seconds) => $"crawl.delay.{seconds}s";
+    public static string RetryKey(int seconds) => $"delay.{seconds}";
 
     /// <summary>Smallest tier that is at least <paramref name="delay"/> (a Retry-After is a floor, so round up).</summary>
     public static int TierFor(TimeSpan delay)
@@ -39,7 +53,7 @@ public static class Topology
 }
 
 /// <summary>One long-lived, auto-recovering connection per process, created lazily and waiting for the broker at startup.</summary>
-public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ILogger<RabbitMqConnection> logger) : IAsyncDisposable
+public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ISiteCatalog sites, ILogger<RabbitMqConnection> logger) : IAsyncDisposable
 {
     private readonly SemaphoreSlim _gate = new(1, 1);
     private IConnection? _connection;
@@ -92,7 +106,7 @@ public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ILogger<
 
             if (!_topologyDeclared)
             {
-                await DeclareTopologyAsync(_connection, ct);
+                await DeclareTopologyAsync(_connection, sites.All.Select(x => x.Key).ToList(), logger, ct);
                 _topologyDeclared = true;
             }
 
@@ -104,13 +118,37 @@ public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ILogger<
         }
     }
 
-    private static async Task DeclareTopologyAsync(IConnection connection, CancellationToken ct)
+    private static async Task DeclareTopologyAsync(IConnection connection, IReadOnlyList<string> siteKeys, ILogger logger, CancellationToken ct)
     {
+        // Queues of the single-queue topology cannot be redeclared with new arguments; drop them when they hold nothing.
+        // A failed delete closes its channel, so each one gets its own.
+        foreach (var legacy in Topology.LegacyQueues)
+        {
+            try
+            {
+                await using var cleanup = await connection.CreateChannelAsync(cancellationToken: ct);
+                await cleanup.QueueDeleteAsync(legacy, ifUnused: false, ifEmpty: true, cancellationToken: ct);
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning("Legacy queue {Queue} was not removed: {Message}", legacy, ex.Message);
+            }
+        }
+
         await using var channel = await connection.CreateChannelAsync(cancellationToken: ct);
         await channel.ExchangeDeclareAsync(Topology.Exchange, ExchangeType.Direct, durable: true, cancellationToken: ct);
 
-        await channel.QueueDeclareAsync(Topology.JobsQueue, durable: true, exclusive: false, autoDelete: false, cancellationToken: ct);
-        await channel.QueueBindAsync(Topology.JobsQueue, Topology.Exchange, Topology.JobsKey, cancellationToken: ct);
+        await channel.ExchangeDeclareAsync(Topology.RequeueExchange, ExchangeType.Headers, durable: true, cancellationToken: ct);
+        foreach (var site in siteKeys)
+        {
+            var queue = Topology.SiteQueue(site);
+            await channel.QueueDeclareAsync(queue, durable: true, exclusive: false, autoDelete: false, cancellationToken: ct);
+            await channel.QueueBindAsync(queue, Topology.Exchange, Topology.SiteKey(site), cancellationToken: ct);
+            await channel.QueueBindAsync(
+                queue, Topology.RequeueExchange, string.Empty,
+                arguments: new Dictionary<string, object?> { ["x-match"] = "all", [Topology.SiteHeader] = site },
+                cancellationToken: ct);
+        }
 
         // Dead-letter queue: parked jobs, kept for a week as an audit trail (the source of truth is the dead_letter_jobs table).
         await channel.QueueDeclareAsync(
@@ -126,8 +164,7 @@ public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ILogger<
                 arguments: new Dictionary<string, object?>
                 {
                     ["x-message-ttl"] = seconds * 1000L,
-                    ["x-dead-letter-exchange"] = Topology.Exchange,
-                    ["x-dead-letter-routing-key"] = Topology.JobsKey
+                    ["x-dead-letter-exchange"] = Topology.RequeueExchange
                 },
                 cancellationToken: ct);
             await channel.QueueBindAsync(Topology.RetryQueue(seconds), Topology.Exchange, Topology.RetryKey(seconds), cancellationToken: ct);
