@@ -155,7 +155,7 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
   const [scope, setScope] = useState<'all' | 'one'>('all');
   const [site, setSite] = useState('');
   const [mode, setMode] = useState<CrawlMode>('Full');
-  const [maxPages, setMaxPages] = useState('');
+  const [maxPages, setMaxPages] = useState('100');
 
   const chosen = site || sites.data?.[0]?.key || '';
   const keys = scope === 'all' ? (sites.data?.map((s) => s.key) ?? []) : chosen ? [chosen] : [];
@@ -201,8 +201,15 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
           </select>
         </label>
         <label>
-          Max pages per site (optional)
-          <input type="number" min={1} value={maxPages} onChange={(e) => setMaxPages(e.target.value)} placeholder="Site default" />
+          Max pages per site
+          <select value={maxPages} onChange={(e) => setMaxPages(e.target.value)}>
+            {[25, 50, 100, 250, 500, 1000].map((n) => (
+              <option key={n} value={String(n)}>
+                {n}
+              </option>
+            ))}
+            <option value="">Site limit</option>
+          </select>
         </label>
         <button type="submit" className="primary" disabled={start.isPending || keys.length === 0}>
           <Icon name="play" />
