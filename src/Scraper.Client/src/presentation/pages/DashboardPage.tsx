@@ -153,14 +153,17 @@ function Stat({ icon, label, value, tone }: { icon: IconName; label: string; val
 function StartCrawlForm({ onStarted }: { onStarted: (id: string, count: number) => void }) {
   const sites = useSites();
   const start = useStartCrawl();
-  // "all" is the primary way to start: one crawl per site, running side by side.
-  const [scope, setScope] = useState<'all' | 'one'>('all');
-  const [site, setSite] = useState('');
+  // null = nothing picked yet, which means every site is selected.
+  const [picked, setPicked] = useState<string[] | null>(null);
   const [mode, setMode] = useState<CrawlMode>('Full');
   const [maxPages, setMaxPages] = useState('100');
 
-  const chosen = site || sites.data?.[0]?.key || '';
-  const keys = scope === 'all' ? (sites.data?.map((s) => s.key) ?? []) : chosen ? [chosen] : [];
+  const all = sites.data?.map((s) => s.key) ?? [];
+  const keys = picked ?? all;
+
+  function toggle(key: string) {
+    setPicked(keys.includes(key) ? keys.filter((k) => k !== key) : all.filter((k) => k === key || keys.includes(k)));
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -174,27 +177,24 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string, count: number) 
   }
 
   return (
-    <Panel title="Start a crawl" subtitle="Full re-reads everything; incremental only versions pages that changed.">
+    <Panel title="Start a crawl" subtitle="Pick any sites; each one gets its own crawl and they run side by side. Full re-reads everything; incremental only versions pages that changed.">
       <form className="inline-form" onSubmit={submit}>
-        <label>
-          Start
-          <select value={scope} onChange={(e) => setScope(e.target.value as 'all' | 'one')}>
-            <option value="all">All sites together</option>
-            <option value="one">One site</option>
-          </select>
-        </label>
-        {scope === 'one' && (
-          <label>
-            Site
-            <select value={chosen} onChange={(e) => setSite(e.target.value)} disabled={!sites.data}>
-              {sites.data?.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.name} ({s.fetchMode})
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        <div>
+          <span className="field-label">Sites</span>
+          <div className="filter-chips" role="group" aria-label="Sites to crawl">
+            {sites.data?.map((s) => (
+              <button key={s.key} type="button" className={keys.includes(s.key) ? 'on' : undefined} aria-pressed={keys.includes(s.key)} onClick={() => toggle(s.key)}>
+                {s.name} ({s.fetchMode})
+              </button>
+            ))}
+            <button type="button" onClick={() => setPicked(all)}>
+              Select all
+            </button>
+            <button type="button" onClick={() => setPicked([])}>
+              Clear
+            </button>
+          </div>
+        </div>
         <label>
           Mode
           <select value={mode} onChange={(e) => setMode(e.target.value as CrawlMode)}>
@@ -215,7 +215,7 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string, count: number) 
         </label>
         <button type="submit" className="primary" disabled={start.isPending || keys.length === 0}>
           <Icon name="play" />
-          {start.isPending ? 'Starting…' : scope === 'all' ? `Start all ${keys.length} sites` : 'Start crawl'}
+          {start.isPending ? 'Starting…' : keys.length === 1 ? 'Start 1 crawl' : `Start ${keys.length} crawls`}
         </button>
       </form>
       {sites.error ? <ErrorBox error={sites.error} /> : null}

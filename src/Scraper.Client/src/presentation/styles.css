@@ -1263,3 +1263,10 @@ pre.raw {
 .theme-toggle + .sidebar-foot {
   margin-top: 0.6rem;
 }
+
+.field-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
