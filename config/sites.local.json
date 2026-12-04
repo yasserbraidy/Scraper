@@ -1,0 +1,194 @@
+{
+  "sites": [
+    {
+      "key": "bookhaven-static",
+      "name": "BookHaven Static (site A)",
+      "description": "[local demo/benchmark] Mostly static server-rendered book catalog: genres, authors, book pages with a specifications table. Supports ETag / Last-Modified.",
+      "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/a/",
+      "fetchMode": "Http",
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/a/"
+      ],
+      "requestsPerSecond": 10,
+      "maxPages": 400,
+      "maxDepth": 8,
+      "includePatterns": [
+        "^https?://[^/]+/a/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/"
+      ],
+      "contentSelector": "main",
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
+      "fields": {
+        "price": {
+          "selector": ".price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
+      }
+    },
+    {
+      "key": "bookhaven-js",
+      "name": "BookHaven Reader (site B)",
+      "description": "[local demo/benchmark] Book catalog rendered entirely by JavaScript: the HTML shell is empty and all content and links are built from JSON in the browser.",
+      "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/b/",
+      "fetchMode": "Browser",
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/b/books?page=1"
+      ],
+      "requestsPerSecond": 4,
+      "maxPages": 400,
+      "maxDepth": 8,
+      "includePatterns": [
+        "^https?://[^/]+/b/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/",
+        "^https?://[^/]+/b/api/",
+        "\\.js$"
+      ],
+      "contentSelector": "main.rendered",
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
+      "waitForSelector": "main.rendered[data-ready]",
+      "renderTimeoutMs": 15000,
+      "fields": {
+        "price": {
+          "selector": ".price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
+      }
+    },
+    {
+      "key": "bookhaven-catalog",
+      "name": "BookHaven Marketplace (site C)",
+      "description": "[local demo/benchmark] Paginated marketplace: 35 catalog pages of 20 listings plus 700 item pages (735+ pages). Supports ETag / Last-Modified.",
+      "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/c/",
+      "fetchMode": "Http",
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/c/"
+      ],
+      "requestsPerSecond": 40,
+      "maxPages": 1000,
+      "maxDepth": 60,
+      "includePatterns": [
+        "^https?://[^/]+/c/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/admin/",
+        "^https?://[^/]+/private/"
+      ],
+      "contentSelector": "main",
+      "removeSelectors": [
+        ".ad",
+        ".cookie-banner",
+        "nav",
+        "aside",
+        "footer",
+        "script",
+        "style"
+      ],
+      "fields": {
+        "price": {
+          "selector": ".item-price"
+        },
+        "isbn": {
+          "selector": "[data-field='isbn']"
+        },
+        "author": {
+          "selector": "[data-field='author']"
+        },
+        "publisher": {
+          "selector": "[data-field='publisher']"
+        },
+        "pages": {
+          "selector": "[data-field='pages']"
+        },
+        "genre": {
+          "selector": "[data-field='genre']"
+        },
+        "rating": {
+          "selector": "[data-field='rating']"
+        }
+      }
+    },
+    {
+      "key": "chaos-lab",
+      "name": "Chaos lab (failure demos)",
+      "description": "Endpoints that time out, fail intermittently, throttle with 429 + Retry-After, always fail or are gone. Used to demo retries and the dead-letter queue.",
+      "baseUrl": "${TESTSITE_URL:-http://testsite:8080}/chaos/",
+      "fetchMode": "Http",
+      "startUrls": [
+        "${TESTSITE_URL:-http://testsite:8080}/chaos/"
+      ],
+      "requestsPerSecond": 5,
+      "maxPages": 20,
+      "maxDepth": 2,
+      "includePatterns": [
+        "^https?://[^/]+/chaos/"
+      ],
+      "excludePatterns": [
+        "^https?://[^/]+/chaos/reset"
+      ],
+      "contentSelector": "main",
+      "removeSelectors": [
+        "nav",
+        "footer",
+        "script",
+        "style"
+      ],
+      "fields": {}
+    }
+  ]
+}

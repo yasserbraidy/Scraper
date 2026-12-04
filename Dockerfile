@@ -20,7 +20,7 @@ COPY src/Scraper.Api/Scraper.Api.csproj src/Scraper.Api/
 COPY src/Scraper.Worker/Scraper.Worker.csproj src/Scraper.Worker/
 COPY src/Scraper.Migrator/Scraper.Migrator.csproj src/Scraper.Migrator/
 COPY src/Scraper.TestSite/Scraper.TestSite.csproj src/Scraper.TestSite/
-RUN mkdir -p /src/config && touch /src/config/sites.json
+RUN mkdir -p /src/config && touch /src/config/sites.json /src/config/sites.local.json
 RUN for p in Api Worker Migrator TestSite; do dotnet restore src/Scraper.$p/Scraper.$p.csproj; done
 COPY src/ src/
 COPY config/ config/

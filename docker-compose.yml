@@ -9,6 +9,8 @@ x-app-env: &app-env
   Jwt__Key: ${JWT_KEY}
   TESTSITE_URL: ${TESTSITE_URL:-http://testsite:8080}
   Crawler__UserAgent: ${CRAWLER_USER_AGENT:-ScraperBot/1.0 (+https://example.org/bot; mailto:crawler@example.org)}
+  # Empty = only the three job sites. SITES_EXTRA=config/sites.local.json adds the local test sites (benchmark, failure demos).
+  Sites__ExtraConfigPath: ${SITES_EXTRA:-}
   Crawler__MaxAttempts: ${CRAWLER_MAX_ATTEMPTS:-5}
 
 services:

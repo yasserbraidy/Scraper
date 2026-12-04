@@ -45,6 +45,7 @@ public sealed partial class AngleSharpDocumentParser : IDocumentParser
         var parser = Context.GetService<IHtmlParser>() ?? throw new InvalidOperationException("No HTML parser available.");
         var dom = parser.ParseDocument(html);
 
+        UseAbsoluteTimes(dom);
         var links = ExtractLinks(dom, url);
         var fields = ExtractFields(dom, site);
 
@@ -234,6 +235,22 @@ public sealed partial class AngleSharpDocumentParser : IDocumentParser
     }
 
     // ---- fields and links ----------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Sites print "2 hours ago" next to a machine-readable date. Left as is, that text changes every hour and every page
+    /// would get a new version on each crawl. The visible text becomes the absolute date, which only changes when the
+    /// source date does.
+    /// </summary>
+    private static void UseAbsoluteTimes(IDocument dom)
+    {
+        foreach (var time in dom.QuerySelectorAll("time[datetime]"))
+        {
+            if (time.GetAttribute("datetime") is { Length: > 0 } absolute)
+            {
+                time.TextContent = absolute.Trim();
+            }
+        }
+    }
 
     private static Dictionary<string, string> ExtractFields(IDocument dom, SiteDefinition site)
     {

@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <Content Include="..\..\config\sites.json" Link="config\sites.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\config\sites.local.json" Link="config\sites.local.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

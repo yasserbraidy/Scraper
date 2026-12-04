@@ -10,8 +10,13 @@ through an authenticated API and a web UI. Extraction is **selectors only** (no 
 | [Arbeitnow](https://www.arbeitnow.com) (`arbeitnow`) | paginated listing + detail pages | `HttpClient` | up to 50 listing pages (`?page=N`) and their job pages, capped at 700 pages per crawl |
 | [Remote OK](https://remoteok.com) (`remoteok`) | JavaScript-rendered job list | Playwright (headless Chromium) | developer job list and job pages |
 
-A local test site (`bookhaven-*`, `chaos-lab`) with the same three site types and a failure-injection lab is bundled for
-demos, versioning, failure scenarios and the benchmark (see [docs/test-site.md](docs/test-site.md)).
+The app lists only these three job sites. A local test site (`bookhaven-*`, `chaos-lab`, in `config/sites.local.json`) with the same
+three site types and a failure-injection lab is bundled for the benchmark, versioning demo and failure scenarios; it is off by
+default. Turn it on with `SITES_EXTRA=config/sites.local.json` (PowerShell: `$env:SITES_EXTRA="config/sites.local.json"; docker compose up -d`),
+see [docs/test-site.md](docs/test-site.md).
+
+Relative times such as "2 hours ago" are never stored: `<time datetime>` elements are replaced by their absolute date and the sites' relative-time
+labels are removed, so a page is versioned only when its real content changes.
 
 | Part | Technology |
 |---|---|
@@ -113,7 +118,7 @@ worker on scale-down is safe (see failure scenarios). The policy is a pure funct
 
 ## Benchmark
 
-`node scripts/benchmark.mjs` crawls the same 736 pages of the local test site (`bookhaven-catalog`) with 1, 2, 4 and 8
+Start the stack with `SITES_EXTRA=config/sites.local.json` first. `node scripts/benchmark.mjs` crawls the same 736 pages of the local test site (`bookhaven-catalog`) with 1, 2, 4 and 8
 workers, with 300 ms of artificial latency per page (a slow origin), after an unmeasured warm-up crawl. It writes
 `docs/benchmark/results.json`, `results.md` and `throughput.svg`.
 

@@ -40,7 +40,8 @@ export function useStartCrawl() {
   const { crawls } = usePorts();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: StartCrawlInput) => crawls.startCrawl(input),
+    // One crawl per site; starting several at once lets the workers share the load.
+    mutationFn: (inputs: StartCrawlInput[]) => Promise.all(inputs.map((input) => crawls.startCrawl(input))),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['crawls'] }),
   });
 }

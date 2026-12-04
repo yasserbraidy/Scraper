@@ -156,6 +156,35 @@ public class RealSiteTests
         Assert.Equal("tr.job:not(.placeholder)", site.WaitForSelector);   // placeholder rows exist before rendering
     }
 
+    // ---- Relative times ("2 hours ago") must never reach the stored document, or every crawl would version every page ----
+
+    [Theory]
+    [InlineData("weworkremotely", "weworkremotely-job.html", "https://weworkremotely.com/remote-jobs/collibra-director-professional-services")]
+    [InlineData("weworkremotely", "weworkremotely-listing.html", "https://weworkremotely.com/remote-jobs")]
+    [InlineData("arbeitnow", "arbeitnow-job.html", "https://www.arbeitnow.com/jobs/companies/engagedmd/remote-accounting-manager-418922")]
+    [InlineData("arbeitnow", "arbeitnow-listing.html", "https://www.arbeitnow.com/jobs/locations/remote?page=2")]
+    [InlineData("remoteok", "remoteok-job-rendered.html", "https://remoteok.com/remote-jobs/remote-manager-of-solutions-architecture-semgrep-1138408")]
+    public void Documents_contain_no_relative_times(string key, string fixture, string url)
+    {
+        var doc = Parse(key, fixture, url);
+        var all = doc.PlainText + " " + string.Join(' ', doc.Fields.Values);
+
+        Assert.DoesNotMatch(@"\b\d+\s*(minutes?|hours?|days?|weeks?|months?)\s+ago\b", all);
+        Assert.DoesNotMatch(@"\bago\b", all);
+    }
+
+    [Fact]
+    public void Arbeitnow_dates_are_absolute()
+    {
+        Assert.Contains("2026-12-03 13:40:16", AnJob().PlainText);
+    }
+
+    [Fact]
+    public void The_default_catalog_holds_only_the_three_job_sites()
+    {
+        Assert.Equal(["arbeitnow", "remoteok", "weworkremotely"], Sites.Select(s => s.Key).Order().ToArray());
+    }
+
     [Fact]
     public void Every_real_site_is_rate_limited_to_at_most_two_requests_per_second()
     {

@@ -154,7 +154,7 @@ jobs:
 
       - name: Start the stack (images were built above, nothing is rebuilt)
         run: |
-          docker compose up -d --no-build --scale worker=2
+          SITES_EXTRA=config/sites.local.json docker compose up -d --no-build --scale worker=2
           for i in $(seq 1 90); do
             curl -fsS http://localhost:8080/health >/dev/null 2>&1 && exit 0
             sleep 2

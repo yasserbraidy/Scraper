@@ -40,4 +40,7 @@ public sealed class SitesOptions
 
     /// <summary>Path of the sites JSON file; relative paths are resolved against the application base directory.</summary>
     public string ConfigPath { get; set; } = "config/sites.json";
+
+    /// <summary>Optional second sites file (the local test sites used for benchmarks and demos); empty by default.</summary>
+    public string ExtraConfigPath { get; set; } = "";
 }

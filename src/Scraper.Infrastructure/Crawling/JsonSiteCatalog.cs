@@ -24,16 +24,32 @@ public sealed partial class JsonSiteCatalog : ISiteCatalog
 
     public JsonSiteCatalog(IOptions<SitesOptions> options)
     {
-        var path = Path.IsPathRooted(options.Value.ConfigPath)
-            ? options.Value.ConfigPath
-            : Path.Combine(AppContext.BaseDirectory, options.Value.ConfigPath);
-        if (!File.Exists(path))
+        var sites = new List<SiteDefinition>(Load(options.Value.ConfigPath, required: true));
+        if (!string.IsNullOrWhiteSpace(options.Value.ExtraConfigPath))
         {
-            throw new FileNotFoundException($"Sites configuration not found at '{path}'. Set Sites__ConfigPath.", path);
+            sites.AddRange(Load(options.Value.ExtraConfigPath, required: true));
         }
 
-        All = Parse(File.ReadAllText(path));
+        if (sites.GroupBy(s => s.Key, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
+        {
+            throw new InvalidOperationException("Invalid sites configuration: site keys must be unique");
+        }
+
+        All = sites;
         _sites = All.ToDictionary(s => s.Key, StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static IReadOnlyList<SiteDefinition> Load(string configPath, bool required)
+    {
+        var path = Path.IsPathRooted(configPath) ? configPath : Path.Combine(AppContext.BaseDirectory, configPath);
+        if (!File.Exists(path))
+        {
+            return required
+                ? throw new FileNotFoundException($"Sites configuration not found at '{path}'. Set Sites__ConfigPath / Sites__ExtraConfigPath.", path)
+                : [];
+        }
+
+        return Parse(File.ReadAllText(path));
     }
 
     public IReadOnlyList<SiteDefinition> All { get; }

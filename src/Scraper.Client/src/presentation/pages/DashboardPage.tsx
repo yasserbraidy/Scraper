@@ -151,19 +151,23 @@ function Stat({ icon, label, value, tone }: { icon: IconName; label: string; val
 function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
   const sites = useSites();
   const start = useStartCrawl();
+  // "all" is the primary way to start: one crawl per site, running side by side.
+  const [scope, setScope] = useState<'all' | 'one'>('all');
   const [site, setSite] = useState('');
   const [mode, setMode] = useState<CrawlMode>('Full');
   const [maxPages, setMaxPages] = useState('');
 
   const chosen = site || sites.data?.[0]?.key || '';
+  const keys = scope === 'all' ? (sites.data?.map((s) => s.key) ?? []) : chosen ? [chosen] : [];
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!chosen) return;
+    if (keys.length === 0) return;
     const pages = Number.parseInt(maxPages, 10);
+    const limit = Number.isFinite(pages) && pages > 0 ? pages : undefined;
     start.mutate(
-      { site: chosen, mode, maxPages: Number.isFinite(pages) && pages > 0 ? pages : undefined },
-      { onSuccess: (crawl) => onStarted(crawl.id) },
+      keys.map((key) => ({ site: key, mode, maxPages: limit })),
+      { onSuccess: (crawls) => onStarted(crawls[0].id) },
     );
   }
 
@@ -171,15 +175,24 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
     <Panel title="Start a crawl" subtitle="Full re-reads everything; incremental only versions pages that changed.">
       <form className="inline-form" onSubmit={submit}>
         <label>
-          Site
-          <select value={chosen} onChange={(e) => setSite(e.target.value)} disabled={!sites.data}>
-            {sites.data?.map((s) => (
-              <option key={s.key} value={s.key}>
-                {s.name} ({s.fetchMode})
-              </option>
-            ))}
+          Start
+          <select value={scope} onChange={(e) => setScope(e.target.value as 'all' | 'one')}>
+            <option value="all">All sites together</option>
+            <option value="one">One site</option>
           </select>
         </label>
+        {scope === 'one' && (
+          <label>
+            Site
+            <select value={chosen} onChange={(e) => setSite(e.target.value)} disabled={!sites.data}>
+              {sites.data?.map((s) => (
+                <option key={s.key} value={s.key}>
+                  {s.name} ({s.fetchMode})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           Mode
           <select value={mode} onChange={(e) => setMode(e.target.value as CrawlMode)}>
@@ -188,12 +201,12 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
           </select>
         </label>
         <label>
-          Max pages (optional)
-          <input type="number" min={1} value={maxPages} onChange={(e) => setMaxPages(e.target.value)} placeholder="No limit" />
+          Max pages per site (optional)
+          <input type="number" min={1} value={maxPages} onChange={(e) => setMaxPages(e.target.value)} placeholder="Site default" />
         </label>
-        <button type="submit" className="primary" disabled={start.isPending || !chosen}>
+        <button type="submit" className="primary" disabled={start.isPending || keys.length === 0}>
           <Icon name="play" />
-          {start.isPending ? 'Starting…' : 'Start crawl'}
+          {start.isPending ? 'Starting…' : scope === 'all' ? `Start all ${keys.length} sites` : 'Start crawl'}
         </button>
       </form>
       {sites.error ? <ErrorBox error={sites.error} /> : null}
