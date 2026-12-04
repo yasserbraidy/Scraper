@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import {
   useCrawlDetail,
@@ -208,7 +209,7 @@ function crawlTone(status: Crawl['status']) {
 function CrawlsPanel({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const { data, error, isLoading } = useCrawls();
   return (
-    <Panel title="Crawls" subtitle="Select a crawl to see its errors." flush>
+    <Panel title="Crawls" subtitle="Click a crawl ID to open its full job log; click a row for its errors." flush>
       {isLoading && <Loading />}
       {error ? <ErrorBox error={error} /> : null}
       {data && data.items.length === 0 && <Empty icon="play">No crawls yet.</Empty>}
@@ -232,9 +233,9 @@ function CrawlsPanel({ selected, onSelect }: { selected: string | null; onSelect
                 return (
                   <tr key={c.id} className={c.id === selected ? 'selected' : undefined} onClick={() => onSelect(c.id)}>
                     <td>
-                      <button type="button" className="link mono" onClick={() => onSelect(c.id)}>
+                      <Link to={`/crawls/${c.id}`} className="link mono" onClick={(e) => e.stopPropagation()}>
                         {shortId(c.id)}
-                      </button>
+                      </Link>
                       <div className="muted" style={{ fontSize: '0.75rem' }}>
                         {c.mode}
                       </div>

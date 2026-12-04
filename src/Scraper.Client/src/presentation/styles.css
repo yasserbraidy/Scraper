@@ -26,7 +26,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #0e1020;
     --surface: #171a2e;
     --surface-2: #1c2038;
@@ -48,7 +48,37 @@
     --neutral-soft: #22263f;
     --mark: #6b5a12;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1020;
+  --surface: #171a2e;
+  --surface-2: #1c2038;
+  --text: #e8eaf6;
+  --muted: #9aa0be;
+  --border: #272b47;
+  --accent: #8083ff;
+  --accent-2: #b08cff;
+  --accent-soft: #23264a;
+  --accent-text: #0e1020;
+  --ok: #4cd18f;
+  --ok-soft: #12302a;
+  --warn: #f0b95a;
+  --warn-soft: #3a2d12;
+  --bad: #ff7b7b;
+  --bad-soft: #3a1b24;
+  --info: #7aa2ff;
+  --info-soft: #1a2547;
+  --neutral-soft: #22263f;
+  --mark: #6b5a12;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
@@ -1211,4 +1241,25 @@ pre.raw {
   border-top: 1px solid var(--border, #e5e7eb);
   font-size: 0.8rem;
   color: var(--muted, #6b7280);
+}
+
+.theme-toggle {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.theme-toggle + .sidebar-foot {
+  margin-top: 0.6rem;
 }

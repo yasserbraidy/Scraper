@@ -1,9 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import { Icon } from './common';
+import { useTheme } from '../theme';
 
 export function Layout() {
   const { user, logout } = useAuth();
+  const { theme, toggle } = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -43,6 +46,10 @@ export function Layout() {
             Documents
           </NavLink>
         </nav>
+        <button type="button" className="theme-toggle" onClick={toggle} aria-label={`Switch to ${next} mode`}>
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        </button>
         {user && (
           <div className="sidebar-foot">
             <span className="avatar">{user.email.charAt(0).toUpperCase()}</span>
