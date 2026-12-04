@@ -25,10 +25,6 @@ export function Layout() {
             <Icon name="dashboard" />
             Dashboard
           </NavLink>
-          <NavLink to="/jobs">
-            <Icon name="queue" />
-            Jobs
-          </NavLink>
           <NavLink to="/activity">
             <Icon name="bolt" />
             Activity

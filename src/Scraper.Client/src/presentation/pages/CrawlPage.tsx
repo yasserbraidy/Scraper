@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCrawlDetail, useJobs } from '../../application/hooks';
 import type { Crawl, CrawlUrlStatus } from '../../domain/models';
@@ -47,10 +48,12 @@ export function CrawlPage() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const status = (params.get('status') ?? '') as CrawlUrlStatus | '';
+  const q = params.get('q') ?? '';
+  const [draft, setDraft] = useState(q);
   const page = Number.parseInt(params.get('page') ?? '1', 10) || 1;
 
   const detail = useCrawlDetail(id);
-  const jobs = useJobs({ crawlId: id, status: status || undefined, page, pageSize: 50 });
+  const jobs = useJobs({ crawlId: id, status: status || undefined, q: q || undefined, page, pageSize: 50 });
   const crawl = detail.data?.crawl;
 
   function update(next: Record<string, string>) {
@@ -60,6 +63,11 @@ export function CrawlPage() {
       else merged.delete(k);
     }
     setParams(merged);
+  }
+
+  function search(e: FormEvent) {
+    e.preventDefault();
+    update({ q: draft.trim(), page: '' });
   }
 
   const finished = crawl ? (crawl.counts.finished ?? crawl.counts.succeeded + crawl.counts.failed + crawl.counts.dead + crawl.counts.skipped) : 0;
@@ -99,6 +107,15 @@ export function CrawlPage() {
       )}
 
       <Panel title="Job log" subtitle="Every URL in this crawl: waiting, running, retrying, done, failed or dead. Refreshes automatically." flush>
+        <form className="toolbar" onSubmit={search}>
+          <label className="grow">
+            URL contains
+            <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter by URL…" />
+          </label>
+          <button type="submit" className="primary">
+            Search
+          </button>
+        </form>
         <div className="toolbar">
           <div className="filter-chips" role="group" aria-label="Status filter">
             <button type="button" className={status === '' ? 'on' : undefined} onClick={() => update({ status: '', page: '' })}>

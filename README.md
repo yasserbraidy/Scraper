@@ -193,7 +193,7 @@ new full crawl; terms and robots.txt change.
 Beyond the required dashboard, the UI tracks the system live (read-only endpoints for viewers, all derived from the database):
 
 - **Dashboard charts:** throughput per minute (`GET /api/v1/metrics/throughput`) and queue length / workers over time.
-- **Jobs** (`GET /api/v1/jobs`): every URL job with status, attempts, HTTP code and error, filterable by crawl, site and status.
+- **Crawl page** (`/crawls/:id`, from the Dashboard; API `GET /api/v1/jobs`): every URL job of a crawl with status, attempts, HTTP code and error, filterable by status and URL.
 - **Activity** (`GET /api/v1/activity`): timeline of crawls, retries, dead letters and page changes.
 - **Changes** (`GET /api/v1/changes`, `GET /api/v1/documents/{id}/diff`): new, changed and removed documents with a block-level diff between versions.
 

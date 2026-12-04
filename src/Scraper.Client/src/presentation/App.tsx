@@ -6,7 +6,6 @@ import { ChangesPage } from './pages/ChangesPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DocumentPage } from './pages/DocumentPage';
 import { DocumentsPage } from './pages/DocumentsPage';
-import { JobsPage } from './pages/JobsPage';
 import { CrawlPage } from './pages/CrawlPage';
 import { LoginPage } from './pages/LoginPage';
 import { SearchPage } from './pages/SearchPage';
@@ -24,7 +23,7 @@ export function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="crawls/:id" element={<CrawlPage />} />
-        <Route path="jobs" element={<JobsPage />} />
+        <Route path="jobs" element={<Navigate to="/" replace />} />
         <Route path="activity" element={<ActivityPage />} />
         <Route path="changes" element={<ChangesPage />} />
         <Route path="search" element={<SearchPage />} />

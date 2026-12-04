@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import {
   useCrawlDetail,
@@ -21,16 +21,18 @@ import { formatDateTime, shortId } from '../components/format';
 export function DashboardPage() {
   const { user } = useAuth();
   const admin = isAdmin(user);
-  const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const crawls = useCrawls();
+  const latest = crawls.data?.items[0]?.id ?? null;
 
   return (
     <>
       <PageHeader title="Dashboard" subtitle="Crawl progress, queue and workers, refreshed automatically." live />
       <SystemPanel />
       <ChartsRow />
-      {admin && <StartCrawlForm onStarted={setSelected} />}
-      <CrawlsPanel selected={selected} onSelect={setSelected} />
-      <CrawlErrors crawlId={selected} />
+      {admin && <StartCrawlForm onStarted={(id, count) => count === 1 && navigate(`/crawls/${id}`)} />}
+      <CrawlsPanel />
+      <CrawlErrors crawlId={latest} />
       {admin && <DeadLetterPanel />}
     </>
   );
@@ -148,7 +150,7 @@ function Stat({ icon, label, value, tone }: { icon: IconName; label: string; val
   );
 }
 
-function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
+function StartCrawlForm({ onStarted }: { onStarted: (id: string, count: number) => void }) {
   const sites = useSites();
   const start = useStartCrawl();
   // "all" is the primary way to start: one crawl per site, running side by side.
@@ -167,7 +169,7 @@ function StartCrawlForm({ onStarted }: { onStarted: (id: string) => void }) {
     const limit = Number.isFinite(pages) && pages > 0 ? pages : undefined;
     start.mutate(
       keys.map((key) => ({ site: key, mode, maxPages: limit })),
-      { onSuccess: (crawls) => onStarted(crawls[0].id) },
+      { onSuccess: (crawls) => onStarted(crawls[0].id, crawls.length) },
     );
   }
 
@@ -226,10 +228,11 @@ function crawlTone(status: Crawl['status']) {
   return status === 'Running' ? 'info' : status === 'Completed' ? 'ok' : 'neutral';
 }
 
-function CrawlsPanel({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
+function CrawlsPanel() {
+  const navigate = useNavigate();
   const { data, error, isLoading } = useCrawls();
   return (
-    <Panel title="Crawls" subtitle="Click a crawl ID to open its full job log; click a row for its errors." flush>
+    <Panel title="Crawls" subtitle="Click a crawl to open its full job log." flush>
       {isLoading && <Loading />}
       {error ? <ErrorBox error={error} /> : null}
       {data && data.items.length === 0 && <Empty icon="play">No crawls yet.</Empty>}
@@ -251,7 +254,7 @@ function CrawlsPanel({ selected, onSelect }: { selected: string | null; onSelect
                 const finished = c.counts.finished ?? c.counts.succeeded + c.counts.failed + c.counts.dead + c.counts.skipped;
                 const pct = c.counts.total > 0 ? Math.round((finished / c.counts.total) * 100) : 0;
                 return (
-                  <tr key={c.id} className={c.id === selected ? 'selected' : undefined} onClick={() => onSelect(c.id)}>
+                  <tr key={c.id} onClick={() => navigate(`/crawls/${c.id}`)}>
                     <td>
                       <Link to={`/crawls/${c.id}`} className="link mono" onClick={(e) => e.stopPropagation()}>
                         {shortId(c.id)}
@@ -311,7 +314,7 @@ function CrawlErrors({ crawlId }: { crawlId: string | null }) {
   const { data, error, isLoading } = useCrawlDetail(crawlId);
   if (!crawlId) return null;
   return (
-    <Panel title={`Errors for crawl ${shortId(crawlId)}`} flush>
+    <Panel title={`Errors in the latest crawl (${shortId(crawlId)})`} flush>
       {isLoading && <Loading />}
       {error ? <ErrorBox error={error} /> : null}
       {data && data.errors.length === 0 && <Empty icon="check">No errors recorded.</Empty>}
