@@ -80,3 +80,43 @@ The url hash rule (sha256 of the URL) was checked against an existing row. The f
 ## State left
 
 Worker stopped. 20 pilot pages imported and chunked (125 chunks, 125 embeddings). Nothing committed from the database. Steps 3 to 5 of the pipeline were **not** run: no `eval-resolve-chunks`, no eval runs, no cost report, no dump.
+
+---
+
+# Run 3: after the four fixes, same 20-page pilot, gate tripped again
+
+Data: Phase 1 sample export (20 pages: 10 weworkremotely, 10 arbeitnow); `page_links` empty, `LINKS_TO` not measured. **Smoke test, not final.**
+
+| # | Command | Observation |
+|---|---|---|
+| 1 | `dotnet test` after the fixes | 221 passed (4 new); `dotnet format` clean; build 0 errors |
+| 2 | throwaway database test with `EnableRetryOnFailure(3)` (the production setting): `ApplyVersionAsync` with one edge, `PruneAsync`, cache write of a cut-off reply | passed; test file deleted, container removed |
+| 3 | `docker compose up -d --build` | all services up, `/health` 200, new worker image |
+| 4 | `node --env-file=.env scripts/reindex.mjs` | `Queued 20 page versions.` |
+| 5 | wait 3 minutes, gate query | below |
+| 6 | `docker compose stop worker` | stopped again (gate tripped) |
+
+## Result after about 3 minutes
+
+| Check | Observed |
+|---|---|
+| chunks / embeddings | 125 / 125 (unchanged; chunks and embeddings were cache hits) |
+| `kg_node` / `kg_edge` / `kg_evidence` | 62 / 73 / 110 (was 0 / 0 / 0): graph writes work |
+| nodes by type | Skill 32, Job 9, Location 7, Category 6, Company 5, Seniority 3 |
+| edges by type | REQUIRES_SKILL 34, LOCATED_IN 16, POSTED_BY 9, HAS_SENIORITY 8, IN_CATEGORY 6 |
+| `ai_dead_letters` | 14: the 13 old ones (the transaction bug, before the fix) plus **1 new**: `ExtractGraph`, "The model request timed out" (5 attempts) |
+| `ai_usage` cost now recorded | $0.0208 in total: chat calls priced correctly (197 paid calls, 136,330 input and 22,560 output tokens = $0.0205), embeddings $0.0003 (155 calls, 125 cache hits) |
+| `kg_extraction_log` | 114 stored, 160 rejected |
+
+Gate: **tripped** by the new dead letter (a timeout, not a code error) and by the rejection count. Cost is far below $2.
+
+## Why so many rejections (read-only)
+
+- 128 of the 160 rejections are on the **Company profile pages** (`/company/...`), 10 of the 20 pilot pages. The page node is a Company there, and the model proposes `PAGE -LOCATED_IN-> Location`, `PAGE -POSTED_BY-> Company` and similar. The approved ontology has no edge that starts at a Company, so the validator correctly rejects them. The prompt only describes edges from a Job.
+- On job pages: 32 rejections, of which 23 are `span_not_in_chunk` (the quoted span is not verbatim in the chunk), 5 `unknown_node_ref`, 4 `endpoint_types_not_allowed`.
+- The "rejected / total" figure mixes units: a "stored" log row is one chunk, a "rejected" row is one rejected edge. It is not a per-call failure rate.
+- Stored results so far come mostly from job pages (46 stored vs 32 rejected log rows) and from company pages (68 stored, 128 rejected).
+
+## State left
+
+Worker stopped. Nothing from steps 3 to 5 of the pipeline was run (no eval, cost report or dump). The full 360-page import has not been run.
