@@ -6,3 +6,4 @@ src/Scraper.Client/build/
 *.user
 .vs/
 TestResults/
+db/dump.sql

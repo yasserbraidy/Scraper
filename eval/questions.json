@@ -7,7 +7,51 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "9d0c0823-ca57-49e7-a1fd-5023127a6f87",
+        "headingPath": "Principal Field Engineer, US Remote > Details",
+        "preview": "company: Exa\nposted: 2026-11-07 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "1298137a-6e7e-4807-ae98-7028a0c1c307",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote",
+        "preview": "Exa\nRemote\n200.000 - 325.000 $\n3 weeks\n200.000 - 325.000 $\nRemote\n3w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "bb4084b9-e9a8-4cec-8b78-07d49d4a0c79",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > About Exa",
+        "preview": "We raised a $250M Series C to build the search engine for AIs.\nLed by a16z, with existing investors Benchmark, Lightspeed, and YC doubling down, the round bring"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "89c337c7-62b4-43b5-90e8-cebcf3af576e",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > About the Role",
+        "preview": "Our Solutions Architects and Forward Deployed Engineers are aligned to accounts, segments and Account Executives.\nThis role isn't.\nAs a Principal Field Engineer"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "87783fa3-b21b-4edd-90f8-373d31fcdfb0",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > In this role, you will:",
+        "preview": "- Build the demos the whole team uses: flagship demos, sample apps, cookbooks and reference architectures that show Exa on real problems, and keep them current "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "dc748c4d-2748-4553-9743-38af3ce82fd9",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > Requirements",
+        "preview": "- Several years of hands-on programming experience. You can build polished demos and sample apps from scratch, fast, and you enjoy it\n- 4+ years in a technical "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "91b95ecd-eff9-4d63-a623-9d73b0f9e74f",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > You might excel if you...",
+        "preview": "- Have spoken at developer conferences, run a meetup, or built a community around a technical product\n- Have built with LLMs, RAG or agents and can talk credibl"
+      }
+    ]
   },
   {
     "id": "q02",
@@ -17,7 +61,57 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "e232e322-744e-4c56-9628-8d8fd0c20a9e",
+        "headingPath": "AI Full Stack Engineer > Details",
+        "preview": "company: Almedia\nposted: 2026-11-19 22:40:29"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "c0344c2e-629a-4cb3-8f0a-f3e0da8bdccc",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer",
+        "preview": "Almedia\nBerlin\n80.000 - 130.000 €\n1 week\n80.000 - 130.000 €\nBerlin\n1w\nOur bar is high, and this is the best place for ambitious builders.\nBootstrapped and profi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "d77ff932-9888-4d03-9597-7e71165addc0",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > About the Role",
+        "preview": "You will build and iterate on internal tools and products, integrating AI capabilities into our systems.\nThe focus is on strong engineering with a clear AI angl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "ad33841b-a2ca-4f88-9072-0c20aa0df5f3",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > What You’ll Do",
+        "preview": "- Develop and maintain full stack applications (front end, back end, databases)\n- Architect durable AI workflows that adapt as the LLM landscape evolves, not br"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "693f38d4-eee8-4aeb-86d2-83f6edbfac59",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Must-Haves",
+        "preview": "- Ability to communicate clearly with non-technical stakeholders\n- Experience building complex agentic systems\n- Experience integrating and working with AI APIs"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "76e3ae6a-cd4b-478a-bc1a-476c990bcd98",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Nice-to-Haves",
+        "preview": "- Experience with TypeScript\n- Familiarity with agentic/system-thinking approaches for AI solutions\n- Experience partnering closely with marketing, UA, or other"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "5c2490b2-45e7-4b80-9ed4-3ade36ace999",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > What We Value",
+        "preview": "- Engineering-first mindset, with the ability to understand business context\n- Proactive approach: going to people, understanding their work, and suggesting imp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "813d521a-4d1f-4d0e-bf1b-849614fb3fd5",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Why Almedia?",
+        "preview": "- Scale With Almedia: Grow alongside a startup that has been profitable from day one.\n- Central Berlin Office: Work from a fully-stocked modern office built for"
+      }
+    ]
   },
   {
     "id": "q03",
@@ -27,7 +121,57 @@
     "source_urls": [
       "https://weworkremotely.com/company/anthropic"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "fbd9e3e1-9db8-4acf-bf31-48c924b9dcc8",
+        "headingPath": "Anthropic",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "7366d034-5a79-45c1-8c52-982ba10abe40",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "b12358ea-ef69-4cea-aaef-e5fa3be4ba0d",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "6661208d-795a-4b9f-a513-a4cabd042d78",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "3b926305-bd87-4f3f-a374-2acf98b31baa",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "c3d7bd2c-5d37-4ae4-96f0-3cffc0bd820e",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "19 active • Latest post about 14 hours ago\n- All\n- DevOps and Sysadmin\n- Full-Stack Programming\n- Product\n- More\n- View Company ProfileIT Systems Engineer, Clie"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "199ede60-a7fd-4b29-80c1-87eff9913b1a",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Power Generation and Microgrids Engineer 2d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, N"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "f576fc49-732c-469b-9fb9-033fa4059472",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Controls Engineer 5d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC Full"
+      }
+    ]
   },
   {
     "id": "q04",
@@ -37,7 +181,63 @@
     "source_urls": [
       "https://weworkremotely.com/company/coinbase"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "645aaddc-e285-4ddb-b78d-223a3b2a2eeb",
+        "headingPath": "Coinbase",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "3d4946d4-077d-47d4-bf78-b146b692113f",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 41\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "d12f3919-f9f6-4397-80b1-8fd2ab5b8b30",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "62eb0764-cadc-4232-bcac-000e4b216a98",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 41\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "ffef5ee8-edf6-4a86-a8ab-2bbec3daa206",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "276e22db-0fd5-4b87-9e48-b0aa979e4622",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "41 active • Latest post about 1 hour ago\n- All\n- Management and Finance\n- All Other Remote\n- Sales and Marketing\n- More\n- View Company ProfileOperations Manager"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "d85cd07b-e478-4f30-9365-38a0d879b2c2",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileMachine Learning Engineer 2d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileInternational Expansion Ope"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "4ed214d1-7e31-4ed3-b275-b9f8c6b81ca1",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileExecutive Assistant 7d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileEnterprise Risk Management Analys"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "57344c3b-bae8-4e23-b242-75ef3317b46a",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileCorporate Accounting Manager 10d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileCompliance, Senior Asso"
+      }
+    ]
   },
   {
     "id": "q05",
@@ -47,7 +247,57 @@
     "source_urls": [
       "https://weworkremotely.com/company/duolingo"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "873eb7aa-e593-44bb-93ac-2189e6f4b728",
+        "headingPath": "Duolingo",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "11dea5e8-066b-4eaf-adc3-ec89a6730145",
+        "headingPath": "Duolingo > Duolingo",
+        "preview": "Pittsburgh, PA | Jobs Posted 1\nduolingo.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "0d0c84be-c585-4e6c-98ca-69e5c9ea7ecf",
+        "headingPath": "Duolingo > Duolingo > About",
+        "preview": "Duolingo is the world’s most popular way to learn a language.\nOur mission is to develop the best education in the world and make it universally available.\nFound"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "23545e4d-9f3d-4bfb-83bf-99d8811cbcaf",
+        "headingPath": "Duolingo > Duolingo > About",
+        "preview": "Duolingo has been named to: Forbes' \"Next Billion Dollar Startups\" (2019), CNBC's Disruptor 50 (2018, 2019), Fortune's \"Change the World\" list (2019), TIME Maga"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "72b7de39-b75a-443b-b256-db6ba10560ae",
+        "headingPath": "Duolingo > Duolingo",
+        "preview": "Pittsburgh, PA | Jobs Posted 1\nduolingo.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "7e20fc08-3b69-4990-85d0-12af1143951f",
+        "headingPath": "Duolingo > Duolingo > About",
+        "preview": "Duolingo is the world’s most popular way to learn a language.\nOur mission is to develop the best education in the world and make it universally available.\nFound"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "265c9dd3-0f9e-4d17-977c-8b117593ef2c",
+        "headingPath": "Duolingo > Duolingo > About",
+        "preview": "Duolingo has been named to: Forbes' \"Next Billion Dollar Startups\" (2019), CNBC's Disruptor 50 (2018, 2019), Fortune's \"Change the World\" list (2019), TIME Maga"
+      },
+      {
+        "url": "https://weworkremotely.com/company/duolingo",
+        "chunkId": "dbc05130-adb8-4e81-a358-af84bd2ea87f",
+        "headingPath": "Duolingo > Duolingo > Active Job Listings",
+        "preview": "1 active • Latest post about 1 hour ago\n- All\n- All Other Remote\n- View Company ProfileLead Strategic Engagement Manager, MexicoNew Duolingo HQ: Pittsburgh, PA "
+      }
+    ]
   },
   {
     "id": "q06",
@@ -57,7 +307,51 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "84735a21-68c6-45d0-ac91-575b673ef0ce",
+        "headingPath": "Senior Account Executive (Enterprise) > Details",
+        "preview": "company: Artemis\nposted: 2026-12-02 19:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "4668a45e-d7ac-46d7-9996-7fc74f4c03c8",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "Artemis\nRemote\n320.000 - 360.000 $\n1 day\n320.000 - 360.000 $\nRemote\n1d\nArtemis is building the future of AI-driven cybersecurity, helping companies defend thems"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "84d2e7a8-b63e-4525-890b-2d61907b9f80",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "Dan Shiebler (CTO) led all AI and machine learning at Abnormal AI, the pioneer of behavior-based detection, spent five years building analytics using machine le"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "5b48cba8-d96c-420b-8bbe-669f4c173fa5",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "- Develop and execute territory plans targeting Fortune 1000 and Global 2000 security organizations. You'll identify and prioritize accounts where Artemis deliv"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "f293ed63-54fd-4ccc-9e68-ea2241042208",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "- Proven experience selling enterprise cybersecurity solutions. 7+ years of enterprise sales experience with consistent over-achievement (120%+ quota attainment"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "299c7dc7-ce5c-4a61-98a5-855809011835",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "- Expert-level use of HubSpot and a disciplined approach to pipeline management. You've built forecasts that executives trust.Preferred:Experience at high-growt"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
+        "chunkId": "5e640f9a-ed25-499f-8372-f6de2f0d8435",
+        "headingPath": "Senior Account Executive (Enterprise) > Senior Account Executive (Enterprise)",
+        "preview": "If you are passionate about building enterprise sales from the ground up and want to help companies defend against AI-powered adversaries, we'd love to hear fro"
+      }
+    ]
   },
   {
     "id": "q07",
@@ -67,7 +361,33 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "7af0e9b4-71d4-4035-80b5-8761e050639d",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Details",
+        "preview": "company: Belmont Lavan Ltd\nposted: 2026-11-12 01:20:13"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "4b0fcc50-ce91-44f9-ac7a-4af1a1bed89e",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d)",
+        "preview": "Belmont Lavan Ltd\nWalldorf\n3 weeks\nWalldorf\n3w\nBelmont Lavan sucht einen Senior SAP Consultant (m/w/d), der Kunden bei der Planung, Einführung und Optimierung v"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "b59e54bc-1c68-4484-a94b-c98a3b4870e5",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d) > Ihr Profil",
+        "preview": "- Abgeschlossenes Studium der Wirtschaftswissenschaften, Wirtschaftsinformatik oder eine vergleichbare Qualifikation\n- Mindestens 6 Jahre Erfahrung in der SAP-B"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "9f86ccc5-9a53-4148-a164-76ae8cfe179b",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d) > Von Vorteil",
+        "preview": "- SAP-Zertifizierung in S/4HANA (z. B. Financial Accounting oder Sales)\n- Erfahrung mit SAP Activate und RISE with SAP\n- Kenntnisse in SAP BTP, Fiori oder SAP A"
+      }
+    ]
   },
   {
     "id": "q08",
@@ -77,7 +397,63 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "04567e01-8fa3-4620-9647-8b5281659c6d",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Details",
+        "preview": "company: AZAV Pilot\nposted: 2026-11-30 12:32:42"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "1b0c7025-31e2-4301-a938-fd97e6def44f",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote",
+        "preview": "AZAV Pilot\nBerlin\n50.000 - 60.000 €\n3 days\n50.000 - 60.000 €\nBerlin\n3d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "0046827b-a485-4bf9-a373-62c466af921b",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Über AZAV Pilot",
+        "preview": "Unsere Vision: Jede(r) sollte lehren und lernen können.\nMit AZAV Pilot können sich Bildungsanbieter in der Erwachsenenbildung auf das konzentrieren, was wirklic"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "b6491523-5de5-453d-8fe1-6271e1a09179",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Deine Aufgaben",
+        "preview": "Bisher kümmert sich unser CPO Jakob neben seinen anderen Aufgaben selbst um das Design der Plattform.\nJetzt suchen wir eine Person, die das ganz übernimmt und d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "f2410331-f484-4e78-b8e0-cf96a0e3b8b8",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Deine Aufgaben > Konkret verantwortest du Folgendes:",
+        "preview": "- Du sprichst mit den Nutzer:innen unseres Produkts und findest heraus, wo es hakt.\n- Du machst aus Research klare Problemstellungen, Personas und Journeys.\n- D"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "cdecdc5a-71a6-4c6b-99cc-45ffe34453a0",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Qualifikation",
+        "preview": "- 3+ Jahre Erfahrung als Frontend Entwickler\n- 3+ Jahre Erfahrung in UX/UI- oder Product Design, idealerweise bei B2B-Software oder SaaS\n- Erfahrung mit dem Dou"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "371afff7-b36c-4eed-b126-b1a2cb38a3e0",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Qualifikation > Schön, aber kein Muss",
+        "preview": "- Erfahrung mit Verwaltungssoftware oder im Bildungs- und Sozialbereich\n- Erfahrung mit Elixir (Phoenix LiveView) und TailwindCSS (DaisyUI)\n- Wissen über Barrie"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "63120e44-8a24-4587-ad7a-b49f4494769c",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Benefits",
+        "preview": "- Du entscheidest dich zwischen 75% oder Vollzeit\n- Eine innovative Software mit echtem Mehrwert für unsere Kunden\n- Direkte Zusammenarbeit mit der Entwicklung "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
+        "chunkId": "633d0c39-5683-466b-b6d2-34f92ffbde36",
+        "headingPath": "Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Design Engineer (m/w/d), Teil- oder Vollzeit, Remote > Bewerbungsunterlagen",
+        "preview": "- Dein Lebenslauf\n- Ein Portfolio, das deinen Weg von Problem und Research zur implementierten Lösung zeigt\nWir freuen uns auf deine Bewerbung!"
+      }
+    ]
   },
   {
     "id": "q09",
@@ -87,7 +463,45 @@
     "source_urls": [
       "https://weworkremotely.com/company/discord"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "8dbeb5d8-7fc5-48d3-9f62-771d5a66c3f2",
+        "headingPath": "Discord",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "03ba4112-fe67-4099-9a53-4b068650a290",
+        "headingPath": "Discord > Discord",
+        "preview": "Remote (U.S.) | Jobs Posted 8"
+      },
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "3c60b7d1-a5f7-4b94-9888-4fde620a23c5",
+        "headingPath": "Discord > Discord > About",
+        "preview": "We're sure there's lots more to know about Discord , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "eedea400-af59-42f8-8519-e91c0021d2b8",
+        "headingPath": "Discord > Discord",
+        "preview": "Remote (U.S.) | Jobs Posted 8"
+      },
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "d244dc39-b8cb-4b9e-ac93-f66e8dbb7ea9",
+        "headingPath": "Discord > Discord > About",
+        "preview": "We're sure there's lots more to know about Discord , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/discord",
+        "chunkId": "afdf7322-e5ec-4f57-bd5d-b01e4e604481",
+        "headingPath": "Discord > Discord > Active Job Listings",
+        "preview": "8 active • Latest post 7 days ago\n- All\n- DevOps and Sysadmin\n- Design\n- All Other Remote\n- More\n- View Company ProfileSenior Software Engineer, Enterprise Plat"
+      }
+    ]
   },
   {
     "id": "q10",
@@ -97,7 +511,63 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "ddb13c22-26c0-4dd4-82c9-390b08afd593",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Details",
+        "preview": "company: Auxilius.ai\nposted: 2026-11-04 13:02:28"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "f3c8dffb-0734-4c70-b7b3-f98c2f607d32",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java)",
+        "preview": "Auxilius.ai\nMunich\n4 weeks\nMunich\n4w\nWe are a high-momentum Munich-based AI startup pairing rapid frontend prototyping and product design with deliberate archit"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "28a94dea-707d-435d-83ca-c0513bb069c8",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Why this role matters",
+        "preview": "We are scaling our engineering team past 6+ developers and need an experienced, versatile full-stack builder who excels at frontend craft and rapid design proto"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "a8095c8c-2adb-47af-a34b-ed972bd9176d",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > What you'll own",
+        "preview": "End-to-end feature delivery, rapid UI prototyping, and full-stack development across our core platform.\n- Rapidly prototype, iterate, and refine UI designs in S"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "b6fd42a4-845d-4650-807f-165d175ae325",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Your first 90 days",
+        "preview": "- Month 1: Ramp up on our product domain, explore our Storybook setup, and deliver your first rapid UI prototypes and production-ready contributions.\n- Month 2-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "25a3f8f3-a48a-47b0-b6ba-7905bddc2bdc",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Who you are",
+        "preview": "- ~7+ years of software engineering experience delivering robust, production-grade applications.\n- Strong product and visual design sensibility with deep hands-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "ef32b02c-a0f0-4b00-b354-3ca858f45412",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > What you'll get",
+        "preview": "- High autonomy to shape product design, iterate rapidly in Storybook, and influence architecture.\n- Direct collaboration and high trust alongside the CTO and s"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "d02b2c45-ef53-441f-9c71-ee6bd98371b8",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > This probably isn't for you if...",
+        "preview": "- You prefer pure backend work and dislike hands-on UI design, prototyping in Storybook, or frontend craft.\n- You are looking for a formal technical lead title "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "e68e1251-67f9-4efd-b031-5acf7f941f36",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Let's talk",
+        "preview": "If you are an experienced builder who thrives on fast-paced UI prototyping, modern frontend craft, and robust backend engineering in a flat team, let's talk.\nAp"
+      }
+    ]
   },
   {
     "id": "q11",
@@ -109,7 +579,189 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
       "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "fbd9e3e1-9db8-4acf-bf31-48c924b9dcc8",
+        "headingPath": "Anthropic",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "7366d034-5a79-45c1-8c52-982ba10abe40",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "b12358ea-ef69-4cea-aaef-e5fa3be4ba0d",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "6661208d-795a-4b9f-a513-a4cabd042d78",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "3b926305-bd87-4f3f-a374-2acf98b31baa",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "c3d7bd2c-5d37-4ae4-96f0-3cffc0bd820e",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "19 active • Latest post about 14 hours ago\n- All\n- DevOps and Sysadmin\n- Full-Stack Programming\n- Product\n- More\n- View Company ProfileIT Systems Engineer, Clie"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "199ede60-a7fd-4b29-80c1-87eff9913b1a",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Power Generation and Microgrids Engineer 2d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, N"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "f576fc49-732c-469b-9fb9-033fa4059472",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Controls Engineer 5d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC Full"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "871e7ed8-1b15-4bf8-b2aa-2fef02021840",
+        "headingPath": "Forward Deployed Engineer > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "4ffb470b-c689-42d2-84db-46ca0b4df124",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "28fa6151-0267-4ec6-ac92-e048e723ac5a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "96b54597-9dab-4f7e-8073-f86ff1f69c2a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "This is a significant responsibility: you’ll play a key role in championing our mission in the enterprise.\nResponsibilities\n- Work within customer systems to bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "8c00463f-e382-43cb-a418-6b96cfaa3b5d",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "- Production experience with LLMs including advanced prompt engineering, agent development, evaluation frameworks, and deployment at scale.\n- Strong programming"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "43fc7e19-5feb-41cd-b142-e4cbc3733d57",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "6cc18e21-0ac1-4336-a092-b95cd2c361e4",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "2143a0c6-67d3-4746-b5d8-d9d9aa568bd6",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "c52106a6-0a82-45b0-badf-270353700d23",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "b8c3b3cf-ae9d-4e97-96a2-b45ee65f2d40",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "571d9799-7db3-4ebd-baad-16fc7fd9aeb7",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "da4e79f1-fa72-4ac5-8154-9481217ab74f",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "399db972-56fc-40ea-9956-0991f8f68a61",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > About the role",
+        "preview": "As an Enterprise Account Executive at Anthropic, you'll join the foundational team at the forefront of introducing our cutting-edge AI productivity SaaS solutio"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "e9e9ed8b-78b4-48d0-be3d-f6bd7601f06c",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Responsibilities:",
+        "preview": "- Win new business and drive revenue for Anthropic within the enterprise sector across DACH. Navigate complex enterprise organizations to reach key decision-mak"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "976a6855-6727-4805-93f2-e191b13ec981",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Responsibilities:",
+        "preview": "- Continuously refine the enterprise sales methodology by incorporating learnings into playbooks, templates, and best practices. Identify process improvements t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "997f8488-daa1-4e48-8677-5a5892b235d5",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > You may be a good fit if you have:",
+        "preview": "- Native German speaker with excellent written and verbal communication skills in German and English\n- 7+ years of B2B sales experience in enterprise technology"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "4c5d8fa6-9dc8-4220-bf59-fde0ba74d907",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > You may be a good fit if you have:",
+        "preview": "- A passion for and/or experience with advanced AI systems and their applications in enterprise environments. You feel strongly about ensuring frontier AI syste"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "a6c97998-75cd-4460-8a99-42ed4f345da1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > What We Offer:",
+        "preview": "- Competitive base salary and commission structure\n- Equity participation in Anthropic's growth\n- Comprehensive benefits package\n- Opportunity to shape the AI i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "db22cdb8-71cb-4d98-9465-3fbc1d805440",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "b453c342-8df0-4ac3-8ba1-46d3b3a336f1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "f2325d02-cb8e-4b30-8e32-e8fe747a2306",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "e1513d7d-e058-4d46-8c79-7e8e6e4671e1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      }
+    ]
   },
   {
     "id": "q12",
@@ -120,7 +772,117 @@
       "https://weworkremotely.com/company/coinbase",
       "https://weworkremotely.com/company/databricks"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "645aaddc-e285-4ddb-b78d-223a3b2a2eeb",
+        "headingPath": "Coinbase",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "3d4946d4-077d-47d4-bf78-b146b692113f",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 41\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "d12f3919-f9f6-4397-80b1-8fd2ab5b8b30",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "62eb0764-cadc-4232-bcac-000e4b216a98",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 41\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "ffef5ee8-edf6-4a86-a8ab-2bbec3daa206",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "276e22db-0fd5-4b87-9e48-b0aa979e4622",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "41 active • Latest post about 1 hour ago\n- All\n- Management and Finance\n- All Other Remote\n- Sales and Marketing\n- More\n- View Company ProfileOperations Manager"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "d85cd07b-e478-4f30-9365-38a0d879b2c2",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileMachine Learning Engineer 2d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileInternational Expansion Ope"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "4ed214d1-7e31-4ed3-b275-b9f8c6b81ca1",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileExecutive Assistant 7d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileEnterprise Risk Management Analys"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "57344c3b-bae8-4e23-b242-75ef3317b46a",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileCorporate Accounting Manager 10d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileCompliance, Senior Asso"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "932d2b02-1074-4a1a-91e7-b57c2ae92a20",
+        "headingPath": "Databricks",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "1c831887-e9e6-4269-af92-085133c21856",
+        "headingPath": "Databricks > Databricks",
+        "preview": "TOP 100\nRemote - Washington | Jobs Posted 35\ndatabricks.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "93279f5e-1678-4ce7-b188-ba3bc15d58b0",
+        "headingPath": "Databricks > Databricks > About",
+        "preview": "We're sure there's lots more to know about Databricks , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and vi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "7d38a2f2-50e5-4ebf-b40a-e8ec05cb5899",
+        "headingPath": "Databricks > Databricks",
+        "preview": "TOP 100\nRemote - Washington | Jobs Posted 35\ndatabricks.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "4b31e79e-88aa-4396-ac32-c63e564701a3",
+        "headingPath": "Databricks > Databricks > About",
+        "preview": "We're sure there's lots more to know about Databricks , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and vi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "c73bcbfe-5b5a-452b-83af-f7eb47338ebb",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "35 active • Latest post about 1 hour ago\n- All\n- Full-Stack Programming\n- Sales and Marketing\n- Customer Support\n- More\n- View Company ProfileSolutions Architec"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "a8a42f62-52cc-468c-876e-2c112f241012",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileSolutions Architect - Digital Native Business (DNB) 3d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- View C"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "2ffcc763-885d-43e1-9485-10dcdfd44a0c",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileManager, Field Engineering - Global Telecommunications 5d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- Vie"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "72d73064-e18f-4cbf-8258-fcc49a63f91c",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileEnterprise Hunter Account Executive, FSI/ DIB 9d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- View Company"
+      }
+    ]
   },
   {
     "id": "q13",
@@ -131,7 +893,117 @@
       "https://weworkremotely.com/company/datadog",
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "c387ae9e-44c4-4b23-b34e-1f51a65ee611",
+        "headingPath": "Datadog",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "ef51d828-46c9-42e1-80ce-6456c90f1fc6",
+        "headingPath": "Datadog > Datadog",
+        "preview": "TOP 100\nCalifornia, USA, Remote; Massachusetts, USA, Remote; New York, USA, Remote; Washington, USA, Remote | Jobs Posted 21\ncareers.datadoghq.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "97eb3af6-1f64-485c-af41-e20dc04bc5fa",
+        "headingPath": "Datadog > Datadog > About",
+        "preview": "We're sure there's lots more to know about Datadog , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "0c0774bb-1a45-4cea-bf90-551cabd16217",
+        "headingPath": "Datadog > Datadog",
+        "preview": "TOP 100\nCalifornia, USA, Remote; Massachusetts, USA, Remote; New York, USA, Remote; Washington, USA, Remote | Jobs Posted 21\ncareers.datadoghq.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "54382356-329b-4935-a510-ec842b412522",
+        "headingPath": "Datadog > Datadog > About",
+        "preview": "We're sure there's lots more to know about Datadog , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "a70dca46-bb27-40c7-9077-8899a08d8757",
+        "headingPath": "Datadog > Datadog > Active Job Listings",
+        "preview": "21 active • Latest post about 1 hour ago\n- All\n- DevOps and Sysadmin\n- Sales and Marketing\n- Full-Stack Programming\n- More\n- View Company ProfileSenior Sales En"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "80a63c71-7457-45ea-a80c-1975b057e671",
+        "headingPath": "Datadog > Datadog > Active Job Listings",
+        "preview": "- View Company ProfileStrategic Account Executive (DACH) 6d Datadog HQ: California, USA, Remote; Massachusetts, USA, Remote; New York, USA, Remote; Washington, "
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "3db79431-4911-40dd-9574-9d91859d156e",
+        "headingPath": "Datadog > Datadog > Active Job Listings",
+        "preview": "- View Company ProfileSenior Sales Engineer - Majors (Central) 9d Datadog HQ: California, USA, Remote; Massachusetts, USA, Remote; New York, USA, Remote; Washin"
+      },
+      {
+        "url": "https://weworkremotely.com/company/datadog",
+        "chunkId": "ecdd303c-cfe9-4039-ab60-6bb2317a7fc9",
+        "headingPath": "Datadog > Datadog > Active Job Listings",
+        "preview": "- View Company ProfileNational Partner Manager 11d Datadog HQ: California, USA, Remote; Massachusetts, USA, Remote; New York, USA, Remote; Washington, USA, Remo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "9fb32f43-e29e-46d0-8b8c-de5f6340abaf",
+        "headingPath": "Senior Site Reliability Engineer > Details",
+        "preview": "company: Camunda\nposted: 2026-11-17 10:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "efea4f2a-71d5-412f-af30-8e7b41ca8115",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "Camunda\nRemote\n2 weeks\nRemote\n2w\nCamunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate AI agents, people, and syste"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "52643898-b118-44e2-b40d-f8601e901636",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "We're looking for a Senior Site Reliability Engineer who's passionate about building reliable, scalable infrastructure that helps developers ship better softwar"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "3182967b-0d0b-481a-81cb-7d28c7c12006",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Own your systems end-to-end – You'll adopt a \"you build it, you run it\" mentality, which means participating in on-call rotations and being the go-to person w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "c02a6894-7fc1-464b-8b89-59752b696e15",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Demonstrated experience in monitoring and observability – You've worked with tools like Prometheus, Grafana, or similar platforms to instrument systems and al"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "e61419bd-c3f6-4c4c-9217-e5d689173fae",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Proficiency in Python, Go, or similar languages – You write scripts and automation tools that solve real problems.\n- Experience with SLOs and alerting framewo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "460a0f44-0d6c-468f-83dc-114a7d7bfeb4",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "We invest in your wellbeing, growth, and ability to connect, along with perks that support you no matter where you’re based.\nOur benefits are globally designed "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "34d369f6-61cc-4784-868f-a30e6ce09de8",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "AI in our hiring process: Camunda may use AI tools to aid the screening of applications and during the interview process.\nYou can learn more here\n”Everyone is w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "22a0b4c4-c007-4c41-bcb8-69bb6937674a",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "Please do not forward resumes to our careers site, employees, or any other Camunda contact unless we have specifically engaged your firm for that search.\nCamund"
+      }
+    ]
   },
   {
     "id": "q14",
@@ -142,7 +1014,99 @@
       "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
       "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "9d0c0823-ca57-49e7-a1fd-5023127a6f87",
+        "headingPath": "Principal Field Engineer, US Remote > Details",
+        "preview": "company: Exa\nposted: 2026-11-07 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "1298137a-6e7e-4807-ae98-7028a0c1c307",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote",
+        "preview": "Exa\nRemote\n200.000 - 325.000 $\n3 weeks\n200.000 - 325.000 $\nRemote\n3w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "bb4084b9-e9a8-4cec-8b78-07d49d4a0c79",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > About Exa",
+        "preview": "We raised a $250M Series C to build the search engine for AIs.\nLed by a16z, with existing investors Benchmark, Lightspeed, and YC doubling down, the round bring"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "89c337c7-62b4-43b5-90e8-cebcf3af576e",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > About the Role",
+        "preview": "Our Solutions Architects and Forward Deployed Engineers are aligned to accounts, segments and Account Executives.\nThis role isn't.\nAs a Principal Field Engineer"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "87783fa3-b21b-4edd-90f8-373d31fcdfb0",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > In this role, you will:",
+        "preview": "- Build the demos the whole team uses: flagship demos, sample apps, cookbooks and reference architectures that show Exa on real problems, and keep them current "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "dc748c4d-2748-4553-9743-38af3ce82fd9",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > Requirements",
+        "preview": "- Several years of hands-on programming experience. You can build polished demos and sample apps from scratch, fast, and you enjoy it\n- 4+ years in a technical "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
+        "chunkId": "91b95ecd-eff9-4d63-a623-9d73b0f9e74f",
+        "headingPath": "Principal Field Engineer, US Remote > Principal Field Engineer, US Remote > You might excel if you...",
+        "preview": "- Have spoken at developer conferences, run a meetup, or built a community around a technical product\n- Have built with LLMs, RAG or agents and can talk credibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "e232e322-744e-4c56-9628-8d8fd0c20a9e",
+        "headingPath": "AI Full Stack Engineer > Details",
+        "preview": "company: Almedia\nposted: 2026-11-19 22:40:29"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "c0344c2e-629a-4cb3-8f0a-f3e0da8bdccc",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer",
+        "preview": "Almedia\nBerlin\n80.000 - 130.000 €\n1 week\n80.000 - 130.000 €\nBerlin\n1w\nOur bar is high, and this is the best place for ambitious builders.\nBootstrapped and profi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "d77ff932-9888-4d03-9597-7e71165addc0",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > About the Role",
+        "preview": "You will build and iterate on internal tools and products, integrating AI capabilities into our systems.\nThe focus is on strong engineering with a clear AI angl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "ad33841b-a2ca-4f88-9072-0c20aa0df5f3",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > What You’ll Do",
+        "preview": "- Develop and maintain full stack applications (front end, back end, databases)\n- Architect durable AI workflows that adapt as the LLM landscape evolves, not br"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "693f38d4-eee8-4aeb-86d2-83f6edbfac59",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Must-Haves",
+        "preview": "- Ability to communicate clearly with non-technical stakeholders\n- Experience building complex agentic systems\n- Experience integrating and working with AI APIs"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "76e3ae6a-cd4b-478a-bc1a-476c990bcd98",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Nice-to-Haves",
+        "preview": "- Experience with TypeScript\n- Familiarity with agentic/system-thinking approaches for AI solutions\n- Experience partnering closely with marketing, UA, or other"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "5c2490b2-45e7-4b80-9ed4-3ade36ace999",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > What We Value",
+        "preview": "- Engineering-first mindset, with the ability to understand business context\n- Proactive approach: going to people, understanding their work, and suggesting imp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
+        "chunkId": "813d521a-4d1f-4d0e-bf1b-849614fb3fd5",
+        "headingPath": "AI Full Stack Engineer > AI Full Stack Engineer > AI Full Stack Engineer > Why Almedia?",
+        "preview": "- Scale With Almedia: Grow alongside a startup that has been profitable from day one.\n- Central Berlin Office: Work from a fully-stocked modern office built for"
+      }
+    ]
   },
   {
     "id": "q15",
@@ -153,7 +1117,99 @@
       "https://weworkremotely.com/company/grafana-labs",
       "https://weworkremotely.com/company/docker"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "b5883c82-b85a-4fbc-8fd2-4dd7ab7a2195",
+        "headingPath": "Grafana Labs",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "bdfe40b2-8821-4aae-869d-c35dbceb17f5",
+        "headingPath": "Grafana Labs > Grafana Labs",
+        "preview": "TOP 100\nNew York, USA | Jobs Posted 28\ngrafana.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "ae8b1a4d-5952-4f68-bec3-46da5ef57b84",
+        "headingPath": "Grafana Labs > Grafana Labs > About",
+        "preview": "Grafana has become the world’s most popular technology used to compose observability dashboards with everything from Prometheus & Graphite metrics, to logs and "
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "492594c1-640f-430a-936c-7c5c20a14f9c",
+        "headingPath": "Grafana Labs > Grafana Labs",
+        "preview": "TOP 100\nNew York, USA | Jobs Posted 28\ngrafana.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "f7977c7f-b21f-41c9-98de-175109323929",
+        "headingPath": "Grafana Labs > Grafana Labs > About",
+        "preview": "Grafana has become the world’s most popular technology used to compose observability dashboards with everything from Prometheus & Graphite metrics, to logs and "
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "7b3699fc-fe5b-433c-9473-f0f68349fdc8",
+        "headingPath": "Grafana Labs > Grafana Labs > Active Job Listings",
+        "preview": "28 active • Latest post about 1 hour ago\n- All\n- Product\n- Management and Finance\n- Sales and Marketing\n- More\n- View Company ProfilePrincipal Technical Marketi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "84ce0990-98b0-43ab-929a-8cd418848bf3",
+        "headingPath": "Grafana Labs > Grafana Labs > Active Job Listings",
+        "preview": "- View Company ProfileManager, Solutions Architecture | East Coast | Remote 3d Grafana Labs HQ: New York, USA Top 100 Full-Time Anywhere in the World\n- View Com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "7e5523b7-9e09-4f57-9c53-8fc4360ccfaf",
+        "headingPath": "Grafana Labs > Grafana Labs > Active Job Listings",
+        "preview": "- View Company ProfileEnterprise Account Executive, Acquisition | DMV | Remote 6d Grafana Labs HQ: New York, USA Top 100 Full-Time Anywhere in the World\n- View "
+      },
+      {
+        "url": "https://weworkremotely.com/company/grafana-labs",
+        "chunkId": "e7d03505-6891-4412-81ff-9a50fd1a5364",
+        "headingPath": "Grafana Labs > Grafana Labs > Active Job Listings",
+        "preview": "- View Company ProfileDirector, Observability Architects (Americas) | USA | Remote 12d Grafana Labs HQ: New York, USA Top 100 Full-Time Anywhere in the World\n- "
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "ef8b9094-056f-4a42-80aa-db16b3934b5b",
+        "headingPath": "Docker",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "eb8b4f4c-d761-4ba5-b87f-1fe15c993403",
+        "headingPath": "Docker > Docker",
+        "preview": "United States | Jobs Posted 6"
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "bbb4ad89-5d1e-4013-a82a-19a927e0c2f7",
+        "headingPath": "Docker > Docker > About",
+        "preview": "We're sure there's lots more to know about Docker , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "caf7010b-2e24-4c0b-82ea-660b182a09cc",
+        "headingPath": "Docker > Docker",
+        "preview": "United States | Jobs Posted 6"
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "70076967-3af5-4575-a860-88fafeda6338",
+        "headingPath": "Docker > Docker > About",
+        "preview": "We're sure there's lots more to know about Docker , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+      },
+      {
+        "url": "https://weworkremotely.com/company/docker",
+        "chunkId": "aa7b7863-4c64-44ba-abb3-ac044c60f179",
+        "headingPath": "Docker > Docker > Active Job Listings",
+        "preview": "6 active • Latest post about 5 hours ago\n- All\n- Full-Stack Programming\n- Product\n- Sales and Marketing\n- View Company ProfileSenior Principal Forward Deployed "
+      }
+    ]
   },
   {
     "id": "q16",
@@ -164,7 +1220,111 @@
       "https://weworkremotely.com/company/anthropic",
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "fbd9e3e1-9db8-4acf-bf31-48c924b9dcc8",
+        "headingPath": "Anthropic",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "7366d034-5a79-45c1-8c52-982ba10abe40",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "b12358ea-ef69-4cea-aaef-e5fa3be4ba0d",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "6661208d-795a-4b9f-a513-a4cabd042d78",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "3b926305-bd87-4f3f-a374-2acf98b31baa",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "c3d7bd2c-5d37-4ae4-96f0-3cffc0bd820e",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "19 active • Latest post about 14 hours ago\n- All\n- DevOps and Sysadmin\n- Full-Stack Programming\n- Product\n- More\n- View Company ProfileIT Systems Engineer, Clie"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "199ede60-a7fd-4b29-80c1-87eff9913b1a",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Power Generation and Microgrids Engineer 2d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, N"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "f576fc49-732c-469b-9fb9-033fa4059472",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Controls Engineer 5d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC Full"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "871e7ed8-1b15-4bf8-b2aa-2fef02021840",
+        "headingPath": "Forward Deployed Engineer > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "4ffb470b-c689-42d2-84db-46ca0b4df124",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "28fa6151-0267-4ec6-ac92-e048e723ac5a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "96b54597-9dab-4f7e-8073-f86ff1f69c2a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "This is a significant responsibility: you’ll play a key role in championing our mission in the enterprise.\nResponsibilities\n- Work within customer systems to bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "8c00463f-e382-43cb-a418-6b96cfaa3b5d",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "- Production experience with LLMs including advanced prompt engineering, agent development, evaluation frameworks, and deployment at scale.\n- Strong programming"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "43fc7e19-5feb-41cd-b142-e4cbc3733d57",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "6cc18e21-0ac1-4336-a092-b95cd2c361e4",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "2143a0c6-67d3-4746-b5d8-d9d9aa568bd6",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "c52106a6-0a82-45b0-badf-270353700d23",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      }
+    ]
   },
   {
     "id": "q17",
@@ -175,7 +1335,87 @@
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "3283d87b-656e-494b-9177-6755a2cd2715",
+        "headingPath": "Detection Engineer > Details",
+        "preview": "company: Artemis\nposted: 2026-12-02 19:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "935805ff-279c-4771-b8d7-e0a82d0e93dd",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "Artemis\nRemote\n18 hours\nRemote\n18h\nArtemis is building the future of AI-driven cybersecurity, helping companies defend themselves effectively in an era where AI"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "60d74268-0437-472d-92b0-f37ae2ca5a35",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "Dan Shiebler (CTO) led all AI and machine learning at Abnormal AI, the pioneer of behavior-based detection, spent five years building analytics using machine le"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "cb05334b-c385-44b0-9473-853e080db913",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "- Build and maintain the detection library - Design, implement, and own high-fidelity detections across cloud (AWS, Azure, GCP), identity (Okta, Entra ID), endp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "856b52ac-c0c1-40c8-88f4-69e911c35758",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "- Build behavioral and anomaly-based detections - Go beyond static signatures: establish behavioral baselines of normal activity per environment (identity, clou"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "8c1492fd-efc3-4c6c-a731-4b9ef7268008",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "- Strong proficiency in detection languages and formats such as Sigma, KQL, SPL, or YARA-L, and comfort writing code (Python preferred) for automation and testi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "738d2f21-9a89-45ea-8f75-c18b4a48ae92",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "- Experience with UEBA platforms or statistical/ML-based detection methods (peer grouping, time-series baselining, outlier scoring)\n- Experience building AI-ass"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
+        "chunkId": "da2f5cc3-a72f-417a-a269-c412ad2a95e8",
+        "headingPath": "Detection Engineer > Detection Engineer",
+        "preview": "If you are passionate about cyber security and want to build and lead the team at the cutting edge of AI-powered defense, we'd love to hear from you.\nCompensati"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910",
+        "chunkId": "19323e57-3e00-44c1-bd6d-149d76f78236",
+        "headingPath": "Security Research Engineer > Details",
+        "preview": "company: Artemis\nposted: 2026-12-02 19:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910",
+        "chunkId": "db819cd9-2930-4aa2-91fd-805d6ea0ab4e",
+        "headingPath": "Security Research Engineer > Security Research Engineer",
+        "preview": "Artemis\nRemote\n18 hours\nRemote\n18h\nArtemis is building the future of AI-driven defense - helping companies detect and defend themselves effectively in an era wh"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910",
+        "chunkId": "8f50634c-cad4-45b3-951e-c499f01f5125",
+        "headingPath": "Security Research Engineer > Security Research Engineer",
+        "preview": "This is a hands-on, high-impact role where your work directly shapes what threats we catch and how we catch them.\nResponsibilities\n- Develop AI-powered detectio"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910",
+        "chunkId": "81f68c2f-90b0-4b81-9838-c7e106590e31",
+        "headingPath": "Security Research Engineer > Security Research Engineer",
+        "preview": "- Hands-on experience in incident response including cloud environments (AWS, Azure, GCP) and identity providers (Okta, Entra ID)\n- Strong knowledge of threat a"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910",
+        "chunkId": "92f7bf9b-d61d-422e-81eb-6d62e5a87129",
+        "headingPath": "Security Research Engineer > Security Research Engineer",
+        "preview": "- Push the boundaries of technology. Work with and build the most advanced AI capabilities in the world of cybersecurity, including cutting-edge analytics and a"
+      }
+    ]
   },
   {
     "id": "q18",
@@ -186,7 +1426,111 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
       "https://weworkremotely.com/company/anthropic"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "871e7ed8-1b15-4bf8-b2aa-2fef02021840",
+        "headingPath": "Forward Deployed Engineer > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "4ffb470b-c689-42d2-84db-46ca0b4df124",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "28fa6151-0267-4ec6-ac92-e048e723ac5a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "96b54597-9dab-4f7e-8073-f86ff1f69c2a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "This is a significant responsibility: you’ll play a key role in championing our mission in the enterprise.\nResponsibilities\n- Work within customer systems to bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "8c00463f-e382-43cb-a418-6b96cfaa3b5d",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "- Production experience with LLMs including advanced prompt engineering, agent development, evaluation frameworks, and deployment at scale.\n- Strong programming"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "43fc7e19-5feb-41cd-b142-e4cbc3733d57",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "6cc18e21-0ac1-4336-a092-b95cd2c361e4",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "2143a0c6-67d3-4746-b5d8-d9d9aa568bd6",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "c52106a6-0a82-45b0-badf-270353700d23",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "fbd9e3e1-9db8-4acf-bf31-48c924b9dcc8",
+        "headingPath": "Anthropic",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "7366d034-5a79-45c1-8c52-982ba10abe40",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "b12358ea-ef69-4cea-aaef-e5fa3be4ba0d",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "6661208d-795a-4b9f-a513-a4cabd042d78",
+        "headingPath": "Anthropic > Anthropic",
+        "preview": "Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC | Jobs Posted 19\nanthropic.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "3b926305-bd87-4f3f-a374-2acf98b31baa",
+        "headingPath": "Anthropic > Anthropic > About",
+        "preview": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "c3d7bd2c-5d37-4ae4-96f0-3cffc0bd820e",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "19 active • Latest post about 14 hours ago\n- All\n- DevOps and Sysadmin\n- Full-Stack Programming\n- Product\n- More\n- View Company ProfileIT Systems Engineer, Clie"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "199ede60-a7fd-4b29-80c1-87eff9913b1a",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Power Generation and Microgrids Engineer 2d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, N"
+      },
+      {
+        "url": "https://weworkremotely.com/company/anthropic",
+        "chunkId": "f576fc49-732c-469b-9fb9-033fa4059472",
+        "headingPath": "Anthropic > Anthropic > Active Job Listings",
+        "preview": "- View Company ProfileData Center Controls Engineer 5d Anthropic HQ: Remote-Friendly, United States; San Francisco, CA | New York City, NY | Washington, DC Full"
+      }
+    ]
   },
   {
     "id": "q19",
@@ -197,7 +1541,117 @@
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "9fb32f43-e29e-46d0-8b8c-de5f6340abaf",
+        "headingPath": "Senior Site Reliability Engineer > Details",
+        "preview": "company: Camunda\nposted: 2026-11-17 10:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "efea4f2a-71d5-412f-af30-8e7b41ca8115",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "Camunda\nRemote\n2 weeks\nRemote\n2w\nCamunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate AI agents, people, and syste"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "52643898-b118-44e2-b40d-f8601e901636",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "We're looking for a Senior Site Reliability Engineer who's passionate about building reliable, scalable infrastructure that helps developers ship better softwar"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "3182967b-0d0b-481a-81cb-7d28c7c12006",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Own your systems end-to-end – You'll adopt a \"you build it, you run it\" mentality, which means participating in on-call rotations and being the go-to person w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "c02a6894-7fc1-464b-8b89-59752b696e15",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Demonstrated experience in monitoring and observability – You've worked with tools like Prometheus, Grafana, or similar platforms to instrument systems and al"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "e61419bd-c3f6-4c4c-9217-e5d689173fae",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "- Proficiency in Python, Go, or similar languages – You write scripts and automation tools that solve real problems.\n- Experience with SLOs and alerting framewo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "460a0f44-0d6c-468f-83dc-114a7d7bfeb4",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "We invest in your wellbeing, growth, and ability to connect, along with perks that support you no matter where you’re based.\nOur benefits are globally designed "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "34d369f6-61cc-4784-868f-a30e6ce09de8",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "AI in our hiring process: Camunda may use AI tools to aid the screening of applications and during the interview process.\nYou can learn more here\n”Everyone is w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+        "chunkId": "22a0b4c4-c007-4c41-bcb8-69bb6937674a",
+        "headingPath": "Senior Site Reliability Engineer > Senior Site Reliability Engineer",
+        "preview": "Please do not forward resumes to our careers site, employees, or any other Camunda contact unless we have specifically engaged your firm for that search.\nCamund"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "1eabdcf7-1fad-4a7f-9fa9-a5b13b0efdad",
+        "headingPath": "Engineering Manager - Infrastructure > Details",
+        "preview": "company: Camunda\nposted: 2026-11-12 07:40:11"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "be491dbf-d30d-4f85-b987-d44d47fd9a24",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "Camunda\nRemote\n3 weeks\nRemote\n3w\nCamunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate AI agents, people, and syste"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "d919a546-2d22-4041-a998-eec12f5c4bd2",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "Our mission is to build a platform that offers a Golden Path, enabling 150+ engineers across 20+ teams to deliver with world-class velocity and uncompromising q"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "a346e0a0-cbaa-4139-985d-a25da0197b1f",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "- Guide the team through massive reduction of manual work through employing an AI-driven engineering approach. You will reach a zero-touch scalable infrastructu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "703d4f79-b69f-40a1-bf62-0bad05ab1507",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "- Senior-level technical depth and competency: Hands-on experience with:Cloud providers (e.g., GCP, AWS or similar)Kubernetes (any distribution)Infrastructure a"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "d4f24205-276e-4be5-966a-48d7a613458d",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "Final offers depend on skills, experience, and location, and we typically hire in the first half of the range to allow room for growth:\n- United States: $172,60"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "d55ca49f-889f-47d1-9daf-181f4156c06c",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "- Health & Wellbeing: Access locally tailored healthcare, Modern Health for global mental wellbeing, and our Live Well Lifestyle Spending Account (LSA), a flexi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "b931cac1-4d27-4db0-8eb6-1455e3be0af8",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "Come join us and be part of Camunda’s incredible journey: Make an impact at a pivotal moment in our story!\nPlease be aware that scammers may impersonate Camunda"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673",
+        "chunkId": "e2ca2418-dc1c-42df-a506-62eb2a75c853",
+        "headingPath": "Engineering Manager - Infrastructure > Engineering Manager - Infrastructure",
+        "preview": "To opt-out, simply select 'No' when prompted during your application.\nYou can also change your preferences at any time by contacting [email protected]."
+      }
+    ]
   },
   {
     "id": "q20",
@@ -208,7 +1662,75 @@
       "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
       "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "7ad383cb-52db-4a33-b1fa-ee83caf9a097",
+        "headingPath": "Fraud Prevention Engineer > Details",
+        "preview": "company: adjoe\nposted: 2026-10-21 19:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "b7b02d1a-5f63-4827-a5a6-0fad4d0edf28",
+        "headingPath": "Fraud Prevention Engineer > Fraud Prevention Engineer",
+        "preview": "adjoe\nHamburg\n1 month\nHamburg\n1mo\nadjoe builds the technologies behind mobile apps growth and monetization.\nWith our core product Playtime Arcade, we’ve become "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "0d85c200-e63a-4c7a-af6c-e3e86ca73b68",
+        "headingPath": "Fraud Prevention Engineer > Fraud Prevention Engineer",
+        "preview": "This infrastructure protects publisher margins and ensures a trustworthy platform for all users."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "e8793350-5cae-44b0-aa7b-a9cc20e20d91",
+        "headingPath": "Fraud Prevention Engineer > Fraud Prevention Engineer > Your Mission & Who We Are Looking For:",
+        "preview": "- AdTech Domain & Anti-Fraud Core RequirementYou bring a solid foundation in the AdTech ecosystem (publishers, advertisers, SDK attribution, monetization) and d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "53e2a4d7-47fa-452a-a522-f0e400175efa",
+        "headingPath": "Fraud Prevention Engineer > Fraud Prevention Engineer > Your Mission & Who We Are Looking For:",
+        "preview": "- Observability, Profiling & Microservice DebuggingYou will monitor platform health and debug system anomalies using Kibana, Grafana, and Go profiling tools lik"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
+        "chunkId": "e88a45c1-ab6c-4379-bb5b-99f1f8fdf523",
+        "headingPath": "Fraud Prevention Engineer > Fraud Prevention Engineer > 🌎 We welcome applications from talent worldwide and provide relocation support to Hamburg, Germany for those ready to join our team.",
+        "preview": "What’s in It for You?\nAt adjoe, you’re not here to just close JIRA tickets, you’re helping build the infrastructure behind one of the most impactful platforms i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927",
+        "chunkId": "6c1d9881-333a-420d-909a-a73bc9cd0f34",
+        "headingPath": "Optimizer (gn.) - 100% Remote - Freelanceship > Details",
+        "preview": "company: ACCELERATED\nposted: 2026-11-17 20:31:00"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927",
+        "chunkId": "cc392570-e8d0-4c63-82c5-895bebdadaaa",
+        "headingPath": "Optimizer (gn.) - 100% Remote - Freelanceship > Optimizer (gn.) - 100% Remote - Freelanceship",
+        "preview": "ACCELERATED\nHamburg\n2 weeks\nHamburg\n2w\nYou are an experienced (Freelance-) Optimizer?Working 100% remote fits your life?\nHow about joining our amazing team of ~"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927",
+        "chunkId": "8a28f45c-247a-4d64-8c9b-4feba151c965",
+        "headingPath": "Optimizer (gn.) - 100% Remote - Freelanceship > Optimizer (gn.) - 100% Remote - Freelanceship > Tasks",
+        "preview": "What's your daily life gonna' look like - your tasks:\n1.\nManaging Capabilities:\n- Manage and work with data findings of data specialist\n- Hold data specialists,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927",
+        "chunkId": "d8b9f5bf-483d-420e-a2af-b9a4098362cf",
+        "headingPath": "Optimizer (gn.) - 100% Remote - Freelanceship > Optimizer (gn.) - 100% Remote - Freelanceship > Requirements",
+        "preview": "Come as you are - the role's requirements:\n- Independent and organised working style\n- Analytical thinking and creativity\n- Strong communication skills / custom"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927",
+        "chunkId": "248b220d-2141-4d84-8654-c234a2dddec7",
+        "headingPath": "Optimizer (gn.) - 100% Remote - Freelanceship > Optimizer (gn.) - 100% Remote - Freelanceship > Benefits",
+        "preview": "What do we bring to the table?\nOur benefits:\n- We are an international team, ambitious and full of power. No formality, but a relaxed, young and fun team cultur"
+      }
+    ]
   },
   {
     "id": "q21",
@@ -219,7 +1741,45 @@
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
+        "chunkId": "e8485658-bf8a-4176-aca6-0af4e5b4a14b",
+        "headingPath": "Agent Security Engineer > Details",
+        "preview": "company: Belmont Lavan Ltd\nposted: 2026-11-05 16:20:17"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
+        "chunkId": "b8407a1b-2ea3-4647-a586-57a95c17cd93",
+        "headingPath": "Agent Security Engineer > Agent Security Engineer",
+        "preview": "Belmont Lavan Ltd\nBerlin\n4 weeks\nBerlin\n4w\nBelmont Lavan is hiring an Agent Security Engineer to secure autonomous AI agents before and after they reach product"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "7af0e9b4-71d4-4035-80b5-8761e050639d",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Details",
+        "preview": "company: Belmont Lavan Ltd\nposted: 2026-11-12 01:20:13"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "4b0fcc50-ce91-44f9-ac7a-4af1a1bed89e",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d)",
+        "preview": "Belmont Lavan Ltd\nWalldorf\n3 weeks\nWalldorf\n3w\nBelmont Lavan sucht einen Senior SAP Consultant (m/w/d), der Kunden bei der Planung, Einführung und Optimierung v"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "b59e54bc-1c68-4484-a94b-c98a3b4870e5",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d) > Ihr Profil",
+        "preview": "- Abgeschlossenes Studium der Wirtschaftswissenschaften, Wirtschaftsinformatik oder eine vergleichbare Qualifikation\n- Mindestens 6 Jahre Erfahrung in der SAP-B"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
+        "chunkId": "9f86ccc5-9a53-4148-a164-76ae8cfe179b",
+        "headingPath": "Senior SAP Consultant (m/w/d) > Senior SAP Consultant (m/w/d) > Von Vorteil",
+        "preview": "- SAP-Zertifizierung in S/4HANA (z. B. Financial Accounting oder Sales)\n- Erfahrung mit SAP Activate und RISE with SAP\n- Kenntnisse in SAP BTP, Fiori oder SAP A"
+      }
+    ]
   },
   {
     "id": "q22",
@@ -230,7 +1790,93 @@
       "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
       "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "87139ef1-8f3e-4440-8e6f-8f215d2452a7",
+        "headingPath": "Head of Sales, France > Details",
+        "preview": "company: Andercore\nposted: 2026-11-28 13:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "e6422efe-3d20-4fb3-95f0-35c06f989515",
+        "headingPath": "Head of Sales, France > Head of Sales, France",
+        "preview": "Andercore\nBerlin\n5 days\nBerlin\n5d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "290e299d-6761-469f-ab7b-064058921d7e",
+        "headingPath": "Head of Sales, France > Head of Sales, France > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "533ddf26-a86e-4cca-b5c4-72953fa63682",
+        "headingPath": "Head of Sales, France > Head of Sales, France > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "3472f4d0-30d8-469b-9340-26c1d71543d9",
+        "headingPath": "Head of Sales, France > Head of Sales, France > About Andercore",
+        "preview": "- Own commercial performance in France — from daily sales activity to monthly and quarterly revenue targets — with full accountability for output, margin, and p"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "9d37cd2c-6610-4e4e-8656-495cee9e9a8d",
+        "headingPath": "Head of Sales, France > Head of Sales, France > About Andercore",
+        "preview": "- Recruit, onboard, and develop high-performing sales talent.\n- Model an office-only, high-energy culture — coaching, supporting, and challenging your team on t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+        "chunkId": "587b4dee-ece3-4f25-9cd5-8300cd8427d7",
+        "headingPath": "Head of Sales, France > Head of Sales, France > About Andercore",
+        "preview": "We are an equal-opportunity employer and welcome applicants from all backgrounds, regardless of race, ethnicity, gender identity or expression, sexual orientati"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "0fa87ffe-78e1-4831-8505-62a8ef3da953",
+        "headingPath": "Head of Sales - Italy > Details",
+        "preview": "company: Andercore\nposted: 2026-11-28 13:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "e130db32-218e-4d3d-9d96-62fdf3aa9f50",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy",
+        "preview": "Andercore\nBerlin\n5 days\nBerlin\n5d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "88a71706-c6d2-4988-9af1-27666bfa4bb7",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "55f7439a-7297-4b09-908a-8beafed971d3",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "4f40b828-22e3-4ee5-a53a-e76c71dceabe",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy > About Andercore",
+        "preview": "- Own commercial performance for Italy — from daily sales activity to monthly and quarterly revenue targets — with full accountability for output, margin, and p"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "1a77b9cd-e0f8-40e6-90d5-acdc8d68718a",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy > About Andercore",
+        "preview": "- Recruit, onboard, and develop high-performing sales talent.\n- Model an office-only, high-energy culture — coaching, supporting, and challenging your team on t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+        "chunkId": "e5a528ef-ae75-4eb3-9937-75ca56b38fd2",
+        "headingPath": "Head of Sales - Italy > Head of Sales - Italy > About Andercore",
+        "preview": "We are an equal-opportunity employer and welcome applicants from all backgrounds, regardless of race, ethnicity, gender identity or expression, sexual orientati"
+      }
+    ]
   },
   {
     "id": "q23",
@@ -241,7 +1887,105 @@
       "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
       "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "ef6c85de-35a2-48e9-a152-be010fb8ba40",
+        "headingPath": "Principal Software Engineer > Details",
+        "preview": "company: Bjak\nposted: 2026-10-18 16:40:20"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "2c90a0d9-13b2-4e9d-a2f9-30dde768fe71",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer",
+        "preview": "Bjak\nGermany\n1 month\nGermany\n1mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "5c7e39ce-4ed4-4409-ae33-b30be2168bfb",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > The Role",
+        "preview": "BJAK builds technology products used by millions of users across Southeast Asia.\nAs our products and systems scale, we need technical leaders who can solve diff"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "57181c51-3298-4ebc-a7dd-f7b21308cacd",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > What You'll Own",
+        "preview": "- Owning technical design and execution for major products, systems and engineering initiatives.\n- Designing scalable, reliable systems across backend, frontend"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "3476d9ff-9245-44d8-934f-73a80c09d6aa",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > Nice to have",
+        "preview": "- Experience scaling engineering teams, systems or development practices through significant growth.\n- Experience operating across multiple products, markets or"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "ba497a3f-14db-4223-832c-577dbeebce64",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > Location",
+        "preview": "This is a remote role.\nWe hire globally and work across multiple countries and time zones.\nCandidates should be comfortable working effectively in a distributed"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "cca06705-49cd-436a-b4d3-07dc2e97647a",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > Language",
+        "preview": "English is our main working language across global teams.\nStrong English communication is required."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
+        "chunkId": "8e7ef579-a092-45df-bf31-ec4ed1ce974a",
+        "headingPath": "Principal Software Engineer > Principal Software Engineer > Interview Process",
+        "preview": "Our process is designed to move fast:\n1. Online assessment or practical task\n2. Technical interview\n3. CEO / final round\nFor strong candidates, we aim to comple"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "6a414369-2f82-4a9d-a8ec-666565a655a6",
+        "headingPath": "Staff Software Engineer > Details",
+        "preview": "company: Bjak\nposted: 2026-10-18 16:40:20"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "30fc251d-c02a-477e-9404-baf292a6b3cd",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer",
+        "preview": "Bjak\nGermany\n1 month\nGermany\n1mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "d1537c0c-49b7-4222-b42e-91a09a315251",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > The Role",
+        "preview": "BJAK builds technology products used by millions of users across Southeast Asia.\nAs our products and systems scale, we need technical leaders who can solve diff"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "f8b85af8-ae13-4997-b414-13c87b7e96f7",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > What You'll Own",
+        "preview": "- Owning technical design and execution for major products, systems and engineering initiatives.\n- Designing scalable, reliable systems across backend, frontend"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "c028a466-e0f3-45f8-a384-434dddcb56c2",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > Nice to have",
+        "preview": "- Experience scaling engineering teams, systems or development practices through significant growth.\n- Experience operating across multiple products, markets or"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "fd2df711-87bf-4323-8a6d-d8f5f48b274d",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > Location",
+        "preview": "This is a remote role.\nWe hire globally and work across multiple countries and time zones.\nCandidates should be comfortable working effectively in a distributed"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "4aca8c77-5ccd-45a0-a4f4-552a48a0cffe",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > Language",
+        "preview": "English is our main working language across global teams.\nStrong English communication is required."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
+        "chunkId": "fc3e55b6-ad72-442e-a540-a30861142074",
+        "headingPath": "Staff Software Engineer > Staff Software Engineer > Interview Process",
+        "preview": "Our process is designed to move fast:\n1. Online assessment or practical task\n2. Technical interview\n3. CEO / final round\nFor strong candidates, we aim to comple"
+      }
+    ]
   },
   {
     "id": "q24",
@@ -252,7 +1996,141 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "b8c3b3cf-ae9d-4e97-96a2-b45ee65f2d40",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "571d9799-7db3-4ebd-baad-16fc7fd9aeb7",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "da4e79f1-fa72-4ac5-8154-9481217ab74f",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "399db972-56fc-40ea-9956-0991f8f68a61",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > About the role",
+        "preview": "As an Enterprise Account Executive at Anthropic, you'll join the foundational team at the forefront of introducing our cutting-edge AI productivity SaaS solutio"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "e9e9ed8b-78b4-48d0-be3d-f6bd7601f06c",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Responsibilities:",
+        "preview": "- Win new business and drive revenue for Anthropic within the enterprise sector across DACH. Navigate complex enterprise organizations to reach key decision-mak"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "976a6855-6727-4805-93f2-e191b13ec981",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Responsibilities:",
+        "preview": "- Continuously refine the enterprise sales methodology by incorporating learnings into playbooks, templates, and best practices. Identify process improvements t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "997f8488-daa1-4e48-8677-5a5892b235d5",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > You may be a good fit if you have:",
+        "preview": "- Native German speaker with excellent written and verbal communication skills in German and English\n- 7+ years of B2B sales experience in enterprise technology"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "4c5d8fa6-9dc8-4220-bf59-fde0ba74d907",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > You may be a good fit if you have:",
+        "preview": "- A passion for and/or experience with advanced AI systems and their applications in enterprise environments. You feel strongly about ensuring frontier AI syste"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "a6c97998-75cd-4460-8a99-42ed4f345da1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > What We Offer:",
+        "preview": "- Competitive base salary and commission structure\n- Equity participation in Anthropic's growth\n- Comprehensive benefits package\n- Opportunity to shape the AI i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "db22cdb8-71cb-4d98-9465-3fbc1d805440",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "b453c342-8df0-4ac3-8ba1-46d3b3a336f1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "f2325d02-cb8e-4b30-8e32-e8fe747a2306",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+        "chunkId": "e1513d7d-e058-4d46-8c79-7e8e6e4671e1",
+        "headingPath": "Enterprise Account Executive, Public Sector, DACH > Enterprise Account Executive, Public Sector, DACH > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "871e7ed8-1b15-4bf8-b2aa-2fef02021840",
+        "headingPath": "Forward Deployed Engineer > Details",
+        "preview": "company: anthropic\nposted: 2026-12-01 04:55:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "4ffb470b-c689-42d2-84db-46ca0b4df124",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer",
+        "preview": "anthropic\nMunich\n2 days\nMunich\n2d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "28fa6151-0267-4ec6-ac92-e048e723ac5a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "Anthropic’s mission is to create reliable, interpretable, and steerable AI systems.\nWe want AI to be safe and beneficial for our users and for society as a whol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "96b54597-9dab-4f7e-8073-f86ff1f69c2a",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "This is a significant responsibility: you’ll play a key role in championing our mission in the enterprise.\nResponsibilities\n- Work within customer systems to bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "8c00463f-e382-43cb-a418-6b96cfaa3b5d",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > About Anthropic",
+        "preview": "- Production experience with LLMs including advanced prompt engineering, agent development, evaluation frameworks, and deployment at scale.\n- Strong programming"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "43fc7e19-5feb-41cd-b142-e4cbc3733d57",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\nRequired field of study: A field relevant to the rol"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "6cc18e21-0ac1-4336-a092-b95cd2c361e4",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Logistics",
+        "preview": "Not all strong candidates will meet every single qualification as listed.\nResearch shows that people who identify as being from underrepresented groups are more"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "2143a0c6-67d3-4746-b5d8-d9d9aa568bd6",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > How we're different",
+        "preview": "We believe that the highest-impact AI research will be big science.\nAt Anthropic we work as a single cohesive team on just a few large-scale research efforts.\nA"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
+        "chunkId": "c52106a6-0a82-45b0-badf-270353700d23",
+        "headingPath": "Forward Deployed Engineer > Forward Deployed Engineer > Come work with us!",
+        "preview": "Anthropic is a public benefit corporation headquartered in San Francisco.\nWe offer competitive compensation and benefits, optional equity donation matching, gen"
+      }
+    ]
   },
   {
     "id": "q25",
@@ -266,7 +2144,117 @@
       "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
       "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
+        "chunkId": "e12957d4-f22d-4554-83f6-163139a173c0",
+        "headingPath": "Account Executive > Details",
+        "preview": "company: Haut Ai\nposted: 2026-12-03 13:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
+        "chunkId": "d5953837-a68a-48c3-8dc2-2d8201227e2f",
+        "headingPath": "Account Executive > Account Executive",
+        "preview": "Haut Ai\nRemote\n1 hour\nRemote\n1h\nHaut.AI is a pioneering BeautyTech startup at the forefront of personalized skincare solutions, that combines scientific researc"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
+        "chunkId": "499c4f97-0796-43bc-b701-c9450a886632",
+        "headingPath": "Account Executive > Account Executive",
+        "preview": "- Bringing competitive intelligence and deal patterns back into product and pricing decisions.\n- Representing Haut.AI at the events where our buyers are, such a"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
+        "chunkId": "c97a9296-2444-411a-ad7e-a540afd5b464",
+        "headingPath": "Account Manager > Details",
+        "preview": "company: Haut Ai\nposted: 2026-12-03 13:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
+        "chunkId": "d97ea946-a4c1-4c78-b91c-3b9ecad5d209",
+        "headingPath": "Account Manager > Account Manager",
+        "preview": "Haut Ai\nRemote\n1 hour\nRemote\n1h\nHaut.AI is a pioneering BeautyTech startup at the forefront of personalized skincare solutions.\nWe combine cutting-edge scientif"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
+        "chunkId": "73b4ca93-e2cc-4d1f-85bd-1ccb6765fbf1",
+        "headingPath": "Account Manager > Account Manager",
+        "preview": "- Monitor customer health, engagement, and performance metrics, and take action to mitigate risks\n- Partner closely with Sales, Product, and Marketing teams to "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
+        "chunkId": "51e14427-4617-40ac-a728-e2d4c532c986",
+        "headingPath": "Account Manager > Account Manager",
+        "preview": "- Collaborative and high-impact environment with direct influence on company growth\n- Strategic role with visibility into company direction and market expansion"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-head-of-customer-success-204320",
+        "chunkId": "9016a9a5-6af5-4131-99b0-73b9ff8d948b",
+        "headingPath": "Head of Customer Success > Details",
+        "preview": "company: Haut Ai\nposted: 2026-12-03 13:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-head-of-customer-success-204320",
+        "chunkId": "de65adc9-0f4f-40dd-ace7-561da9a3af93",
+        "headingPath": "Head of Customer Success > Head of Customer Success",
+        "preview": "Haut Ai\nRemote\n13 minutes\nRemote\n13m\nHaut.AI is a pioneering BeautyTech startup at the forefront of personalized skincare solutions.\nWe combine scientific resea"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-head-of-customer-success-204320",
+        "chunkId": "0cd1e49b-8d68-4510-943f-309284a80adf",
+        "headingPath": "Head of Customer Success > Head of Customer Success",
+        "preview": "- Integrate CRM workflows with product and support systems for seamless customer experiences\nWhat Will Help You Thrive in This Role\n- 6+ years in Customer Succe"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
+        "chunkId": "5eaf2cd9-2743-41a2-a2c3-7aa8db12326d",
+        "headingPath": "Lead Product Manager, Go-to-Market > Details",
+        "preview": "company: Haut Ai\nposted: 2026-12-03 13:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
+        "chunkId": "57d791db-1e46-4b43-8021-0d2faf8cf8e2",
+        "headingPath": "Lead Product Manager, Go-to-Market > Lead Product Manager, Go-to-Market",
+        "preview": "Haut Ai\nRemote\n1 hour\nRemote\n1h\nHaut.AI is a pioneering BeautyTech startup at the forefront of personalized skincare solutions.\nWe combine scientific research w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
+        "chunkId": "cfc8f8da-143a-42eb-9bc2-aca928d89f97",
+        "headingPath": "Lead Product Manager, Go-to-Market > Lead Product Manager, Go-to-Market",
+        "preview": "- Define and defend the product roadmap as explicit bets with hypotheses, timelines, and success metrics tied to company OKRs.\n- Be the product voice in commerc"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
+        "chunkId": "c18a1ea5-c5dd-4c12-a244-baf88205e874",
+        "headingPath": "Lead Product Manager, Go-to-Market > Lead Product Manager, Go-to-Market",
+        "preview": "- A strong command of LLMs and AI agents in your own daily work — you prototype with vibecoding to test an idea before it reaches the backlog, automate the rout"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800",
+        "chunkId": "7671413c-9098-4181-bc22-52bcd3a5aa9c",
+        "headingPath": "Senior Product Designer > Details",
+        "preview": "company: Haut Ai\nposted: 2026-12-03 13:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800",
+        "chunkId": "af6198b8-d74d-440c-89f6-3be597b67457",
+        "headingPath": "Senior Product Designer > Senior Product Designer",
+        "preview": "Haut Ai\nRemote\n1 hour\nRemote\n1h\nHaut.AI is a pioneering BeautyTech startup at the forefront of personalized skincare solutions.\nWe combine scientific research w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800",
+        "chunkId": "aab5a7bc-24aa-48d3-9de8-5cb20276d9e3",
+        "headingPath": "Senior Product Designer > Senior Product Designer",
+        "preview": "- Prototype fast, using AI tools to test ideas with users, clients and engineers before they reach the backlog.\n- Run usability tests and competitive research, "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800",
+        "chunkId": "d06fdc8a-1eed-451c-b918-bfe20b5fbccf",
+        "headingPath": "Senior Product Designer > Senior Product Designer",
+        "preview": "- Be part of a pioneering company revolutionizing the BeautyTech space.\n- Work at the intersection of cutting-edge AI and user-centered design in beauty, with a"
+      }
+    ]
   },
   {
     "id": "q26",
@@ -277,7 +2265,57 @@
       "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
       "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703"
     ],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
+        "chunkId": "ecddeba6-641f-473d-b8d6-9d4738ac2aa6",
+        "headingPath": "Experte (m/w/d) Arbeitssicherheit > Details",
+        "preview": "company: Biomatch GmbH\nposted: 2026-11-29 20:00:52"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
+        "chunkId": "acecfd30-d74d-4509-8c26-2e1dc4c97587",
+        "headingPath": "Experte (m/w/d) Arbeitssicherheit > Experte (m/w/d) Arbeitssicherheit",
+        "preview": "Biomatch GmbH\nWetzlar\n60.000 - 75.000 €\n4 days\n60.000 - 75.000 €\nWetzlar\n4d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
+        "chunkId": "62cdda50-f629-45c6-8483-fc887bc12e6a",
+        "headingPath": "Experte (m/w/d) Arbeitssicherheit > Experte (m/w/d) Arbeitssicherheit > Aufgaben",
+        "preview": "- Ganzheitliche Beratung: Sie stehen allen Mitarbeitenden in sämtlichen Fragen rund um Arbeitssicherheit und Gesundheitsschutz zur Seite und unterstützen aktiv "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
+        "chunkId": "cd2ff871-7033-4649-9f3e-dd556ef98b05",
+        "headingPath": "Experte (m/w/d) Arbeitssicherheit > Experte (m/w/d) Arbeitssicherheit > Qualifikation",
+        "preview": "- Fundierte Ausbildung: Eine abgeschlossene technische Berufsausbildung, eine weiterführende Fachausbildung (z. B. als staatlich geprüfter Techniker m/w/d) sowi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
+        "chunkId": "7bbd4616-7416-48de-87e7-7da0e9af37a9",
+        "headingPath": "Fachkraft (m/w/d) Arbeitssicherheit > Details",
+        "preview": "company: Biomatch GmbH\nposted: 2026-11-29 20:00:52"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
+        "chunkId": "4079f4c2-9891-4ef7-8d12-f0447a8e7e4c",
+        "headingPath": "Fachkraft (m/w/d) Arbeitssicherheit > Fachkraft (m/w/d) Arbeitssicherheit",
+        "preview": "Biomatch GmbH\nWetzlar\n60.000 - 75.000 €\n4 days\n60.000 - 75.000 €\nWetzlar\n4d"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
+        "chunkId": "6a2206fc-3c03-4d46-8792-4e032bde59fb",
+        "headingPath": "Fachkraft (m/w/d) Arbeitssicherheit > Fachkraft (m/w/d) Arbeitssicherheit > Aufgaben",
+        "preview": "- Ganzheitliche Beratung: Sie stehen allen Mitarbeitenden in sämtlichen Fragen rund um Arbeitssicherheit und Gesundheitsschutz zur Seite und unterstützen aktiv "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
+        "chunkId": "69a27c71-bdcf-47df-9802-df604d7f7433",
+        "headingPath": "Fachkraft (m/w/d) Arbeitssicherheit > Fachkraft (m/w/d) Arbeitssicherheit > Qualifikation",
+        "preview": "- Fundierte Ausbildung: Eine abgeschlossene technische Berufsausbildung, eine weiterführende Fachausbildung (z. B. als staatlich geprüfter Techniker m/w/d) sowi"
+      }
+    ]
   },
   {
     "id": "q27",
@@ -285,7 +2323,8 @@
     "question": "What is the company's parental leave policy at Exa?",
     "expected_answer": "The sources do not say.",
     "source_urls": [],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": []
   },
   {
     "id": "q28",
@@ -293,7 +2332,8 @@
     "question": "Who is the CEO of Coinbase?",
     "expected_answer": "The sources do not say.",
     "source_urls": [],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": []
   },
   {
     "id": "q29",
@@ -301,7 +2341,8 @@
     "question": "What is the tuition fee of the Python bootcamp?",
     "expected_answer": "The sources do not cover this.",
     "source_urls": [],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": []
   },
   {
     "id": "q30",
@@ -309,6 +2350,7 @@
     "question": "What is the average rent in Berlin?",
     "expected_answer": "The sources do not cover this.",
     "source_urls": [],
-    "gold_status": "needs human check"
+    "gold_status": "needs human check",
+    "evidence_chunks": []
   }
 ]

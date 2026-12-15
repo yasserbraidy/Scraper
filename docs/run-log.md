@@ -214,3 +214,142 @@ Check of the cached model replies of the last 40 minutes against the stored chun
 ## State left
 
 Worker **stopped**, 375 jobs waiting in `ai.jobs`. Not run: `eval-resolve-chunks.mjs`, `eval.mjs --mode rag --sample 10`, `eval.mjs --mode graph`, `cost-report.mjs`, `dump-db.sh`. `db/dump.sql` in the working tree is stale (taken before indexing) and is not committed. `eval/results.json` and `report/cost.md` were not regenerated.
+
+---
+
+# Run 5: indexing finished and the evals (smoke test, not final)
+
+**Smoke test, not final.** The gold answers are not human-checked. Data: Phase 1 sample export; `page_links` empty, so the `LINKS_TO` bonus was not measured. The rejection-rate gate was informational in this run; the other stop conditions (new dead letter, cost above total + $1.00, zero new edges) never fired.
+
+## Commands
+
+| # | Command | Observation |
+|---|---|---|
+| 1 | `docker compose start worker` (baseline: cost $0.10039, 466 edges, 0 dead letters) | queue grew to 956 jobs (chunk, embed and extract jobs of the imported pages), then drained |
+| 2 | polling every minute | ai.jobs 0 after about 15 minutes; dead letters 0 throughout; cost $0.2607 at the end of indexing |
+| 3 | `node --env-file=.env scripts/eval-resolve-chunks.mjs` | `Resolved chunk ids for 30 questions.` (0.4 s); `eval/questions.json` updated with chunk ids |
+| 4 | `node --env-file=.env scripts/eval.mjs --mode rag --sample 10` | 143 s, results below; `eval/handcheck.rag.md` written |
+| 5 | `node --env-file=.env scripts/eval.mjs --mode graph` | 78 s, results below |
+| 6 | `node --env-file=.env scripts/cost-report.mjs` | `report/cost.md` written |
+| 7 | `bash scripts/dump-db.sh` | 127,685,111 bytes of plain SQL: above GitHub's 100 MB limit, so the script now writes `db/dump.sql.gz` (37,402,503 bytes). The plain file was deleted and `db/dump.sql` is git-ignored |
+
+## Indexing result
+
+- Job pages chunked: arbeitnow 119, weworkremotely 11. Company pages chunked: weworkremotely 99, arbeitnow 0. 11 listing pages are skipped by the indexing policy (no chunks, no log row).
+- `kg_extraction_log`: stored 1034, rejected 422, skipped 99 (all company pages, with reason and URL).
+- Dead letters: 0. Usage rows with an error: 13 (12 "The model request timed out.", 1 "Network error calling the model"); all were retried inside the limit.
+- `ai_usage` total: **$0.2897**.
+
+## Rejection rate (rejected model edge proposals / (rejected + accepted), job pages)
+
+| Scope | Accepted | Rejected | Rate |
+|---|---:|---:|---:|
+| Overall | 1592 | 422 | **20.9 %** |
+| arbeitnow | 1396 | 386 | 21.7 % |
+| weworkremotely | 196 | 36 | 15.5 % |
+
+"Accepted" counts evidence rows (one per accepted proposal); the same edge can have more than one.
+
+### Per edge type
+
+| Edge type | Accepted | Rejected |
+|---|---:|---:|
+| REQUIRES_SKILL | 959 | 222 |
+| LOCATED_IN | 311 | 78 |
+| POSTED_BY | 163 | 17 |
+| HAS_SENIORITY | 88 | 68 |
+| IN_CATEGORY | 70 | 30 |
+| PART_OF | 1 | 0 |
+| (no edge type in the message, invalid JSON) | 0 | 7 |
+
+HAS_SENIORITY: 43.6 % of its proposals rejected; REQUIRES_SKILL: 18.8 %.
+
+### Rejection reasons (all)
+
+| Reason | Count |
+|---|---:|
+| span_not_in_chunk | 345 |
+| endpoint_types_not_allowed | 41 |
+| unknown_node_ref | 29 |
+| invalid_json | 7 |
+
+## Nodes and edges per type (stored)
+
+| Nodes | | Edges | |
+|---|---:|---|---:|
+| Skill | 559 | REQUIRES_SKILL | 874 |
+| Job | 130 | LOCATED_IN | 243 |
+| Company | 74 | POSTED_BY | 160 |
+| Location | 56 | HAS_SENIORITY | 70 |
+| Category | 45 | IN_CATEGORY | 58 |
+| Seniority | 9 | PART_OF | 1 |
+
+## 5 random accepted edges (type, job, target, quote)
+
+1. REQUIRES_SKILL: Senior Sales Engineer - UK -> Consultative Selling: "deep understanding of sales cycles, value-based selling, and stakeholder engagement"
+2. REQUIRES_SKILL: Senior Customer Support Agent (m/w/d) -> CRM-Software: "Erfahrung im Umgang mit CRM-Software und Ticketing-Systemen"
+3. REQUIRES_SKILL: Investment Analyst (m/f/d) -> Equity Bridge: "Bewertungskonzepte wie Equity Bridge"
+4. REQUIRES_SKILL: Fraud Prevention Engineer -> DynamoDB: "DynamoDB"
+5. REQUIRES_SKILL: Product Designer UX/UI (m/w/d), Teil- oder Vollzeit, Remote -> TailwindCSS: "Frontend-Programmierkenntnisse (TailwindCSS mit DaisyUI"
+
+(random sample of one draw; four of five are REQUIRES_SKILL, which is also 61 % of accepted proposals)
+
+## 5 random rejected proposals
+
+`kg_extraction_log` stores the reason and the edge as `type source -> target ref` but **not the quoted span**, so the quote of a rejected proposal cannot be shown.
+
+1. span_not_in_chunk: PAGE -REQUIRES_SKILL-> n6
+2. span_not_in_chunk: PAGE -HAS_SENIORITY-> n2
+3. unknown_node_ref: PAGE -LOCATED_IN-> n1
+4. span_not_in_chunk: PAGE -IN_CATEGORY-> n3
+5. span_not_in_chunk: PAGE -IN_CATEGORY-> n2
+
+## Entity resolution
+
+Merge log: **10 decisions in total** (so the 20 requested do not exist): rule `alias` 8, rule `llm` 2. 906 aliases stored. All 10 (merged name -> canonical node):
+
+| Rule | Merged name | Canonical | Type |
+|---|---|---|---|
+| alias | GCP | Google Cloud | Skill |
+| alias | US | United States | Location |
+| alias | München | Munich | Location |
+| alias | United States of America | United States | Location |
+| alias | USA | United States | Location |
+| alias | Anywhere in the World | Remote | Location |
+| alias | U.S. | United States | Location |
+| alias | Principal | Lead | Seniority |
+| llm | DACH-Raum | DACH | Location |
+| llm | MS PowerPoint | PowerPoint | Skill |
+
+## Cost per job type (`ai_usage`)
+
+| Operation / purpose | Calls | Cache hits | Input tokens | Output tokens | Cost (USD) |
+|---|---:|---:|---:|---:|---:|
+| Chat / Extract | 6154 | 4888 | 5,519,851 | 797,029 | 0.2513 |
+| Chat / Ask | 54 | 0 | 151,474 | 4,276 | 0.0253 |
+| Chat / Judge | 185 | 22 | 39,746 | 6,030 | 0.0084 |
+| Embed / Index | 694 | 314 | 266,285 | 0 | 0.0047 |
+| Embed / Ask | 35 | 5 | 657 | 0 | 0.0000 |
+| **Total** | | | | | **0.2897** |
+
+`report/cost.md` groups the same ledger by purpose and model (its "Ask" row is 89 calls because it merges chat and embedding rows).
+
+## Eval results (smoke test, not final)
+
+| Mode | n | Recall@5 | Correctness (judge) | Groundedness | Refusal on unanswerable | False refusals |
+|---|---:|---:|---:|---:|---:|---:|
+| rag (`--sample 10`, 10 answers for the hand check) | 30 | 86.8 % | 57.7 % | 50.0 % | 100 % | 7.7 % |
+| graph | 30 | 42.9 % | 11.5 % | 46.2 % | 100 % | 50.0 % |
+
+Per category (recall / correct): rag single-fact 100 / 80, multi-source 94.4 / 50, multi-hop 68.8 / 37.5, listing 70 / 50. graph single-fact 40 / 10, multi-source 27.8 / 0, multi-hop 43.8 / 12.5, listing 100 / 50.
+
+## Suspicious (observed)
+
+- **weworkremotely is almost all company pages in this sample**: 99 company pages (skipped by extraction) vs 11 job pages. arbeitnow supplies 119 of the 130 job pages. 8 of the 34 gold source URLs are weworkremotely `/company/...` pages, which have no graph edges from the model; graph mode cannot use their text.
+- **Graph mode is much worse than RAG** (recall 42.9 % vs 86.8 %, 50 % false refusals vs 7.7 %). Cause not investigated in this run.
+- **Odd Seniority nodes**: "Commercial", "Creative Strategist", "Founding" are stored as Seniority nodes. Not seniority levels in the ontology sense; not yet investigated.
+- Only 10 merge decisions exist; 8 are the static alias table, 2 came from the model.
+- Rejected proposals do not keep their quoted span in the log, so the 345 `span_not_in_chunk` rejections cannot be inspected after the fact.
+- `db/dump.sql` was 127 MB (ai_cache 31 MB, chunk_embeddings 26 MB, page_versions 19 MB, kg_node 15 MB); replaced by a gzip file.
+- The RAG groundedness is 50 % and multi-hop groundedness 0 %.
+- `eval/questions.json` changed by about 2,000 lines (chunk ids resolved).
