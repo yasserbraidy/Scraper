@@ -602,7 +602,7 @@ public class GraphTests
         await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
 
         Assert.Equal(ExtractionSchema.Build(), rig.Llm.LastRequest!.JsonSchema);
-        Assert.Equal("extract.v4", rig.Llm.LastRequest.PromptVersion);
+        Assert.Equal("extract.v5", rig.Llm.LastRequest.PromptVersion);
     }
 
     /// <summary>Seniority spellings collapse by alias (Sr and Senior are one level); candidates for the model check are only strict word-subsets.</summary>

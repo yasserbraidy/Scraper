@@ -52,7 +52,7 @@ public sealed class ExtractGraphHandler(
     IOptions<AiOptions> options,
     ILogger<ExtractGraphHandler> logger) : IAiJobHandler
 {
-    public const string PromptVersion = "extract.v4";
+    public const string PromptVersion = "extract.v5";
     private const int MaxChunksPerVersion = 12;
     private static readonly string JsonSchema = ExtractionSchema.Build();
 

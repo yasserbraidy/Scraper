@@ -21,12 +21,26 @@ Create no other edge. Do not count jobs, do not list jobs, do not extract skills
 
 In "props" fill only the properties that apply to the edge type ("kind" for REQUIRES_SKILL, "remote" for LOCATED_IN, "min", "max", "currency", "period" for HAS_SALARY); use null for every other property.
 
+Rules for nodes and refs (the most common mistake):
+- "source" and "target" of an edge are refs, never names or types: either "PAGE" or a ref such as "n1" that you declared in "nodes" with that exact ref.
+- Every ref used by an edge MUST appear in "nodes" with its type and name. If you did not declare the node, do not write the edge. An edge whose target is missing from "nodes" is discarded.
+- Never write a type ("Location", "Company") or a name ("Senior") in "source" or "target".
+- Only HAS_SALARY uses "PAGE" as target; every other edge needs a declared node as target.
+
 Rules:
 1. Every edge needs a "span": an exact, verbatim quote (copy-paste, at most 200 characters) from the text after "Text:" that states it. Only that text counts as evidence: the page title and the section line above it are context, never quote them. If the fact is only in the title or the section line, do not create the edge. A span that is not found verbatim in the text (ignoring only extra spaces and letter case) will be discarded.
 2. Use short canonical names ("Kubernetes", "Berlin", "Back-End Programming", "Senior"), not sentences.
 3. Only extract what the passage states. Do not infer, do not add skills that are not mentioned.
 4. Skills are technologies, tools, languages, methods; not soft skills or generic words.
 5. If the passage has nothing to extract, return empty lists.
+
+Example for a company profile whose text says "Acme is headquartered in Berlin" (note that "n1" is declared in nodes):
+{"nodes": [{"ref": "n1", "type": "Location", "name": "Berlin"}],
+ "edges": [{"type": "LOCATED_IN", "source": "PAGE", "target": "n1", "props": {"kind": null, "remote": null, "min": null, "max": null, "currency": null, "period": null}, "span": "Acme is headquartered in Berlin"}]}
+
+Example for a job text "Salary: 50.000 - 60.000 EUR per year" (a salary needs no node):
+{"nodes": [],
+ "edges": [{"type": "HAS_SALARY", "source": "PAGE", "target": "PAGE", "props": {"kind": null, "remote": null, "min": 50000, "max": 60000, "currency": "EUR", "period": "year"}, "span": "50.000 - 60.000 EUR per year"}]}
 
 Reply with a JSON object matching the required schema, for example:
 {"nodes": [{"ref": "n1", "type": "Skill", "name": "Kubernetes"}],

@@ -72,7 +72,7 @@ have no edge left. Running it twice gives the same graph.
 Company profile pages (`/company/<slug>`) yield **one edge only**, the headquarters (`Company LOCATED_IN Location`) with a verbatim quote. The number of jobs a
 company has posted, its job list and everything else on those pages are **not** extracted (the validator rejects every other edge on a company page as
 `company_page_edge_not_allowed`); they remain searchable by RAG. A company-to-location edge from a job page is rejected as `company_location_only_on_company_pages`.
-(Before prompt `extract.v4` company pages were skipped altogether, because no edge could start at a Company.)
+(Before this change company pages were skipped altogether, because no edge could start at a Company.)
 
 Salary is a property of the Job (one `HAS_SALARY` self-edge per job); there is no salary node. Currency is the 3-letter code the model gives, not a quote.
 

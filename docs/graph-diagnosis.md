@@ -85,3 +85,89 @@ Why they were accepted (code): `graph/ontology.md` and `prompts/extract.v3.md` s
 `OntologyValidator` checks the node type, the edge type, the endpoint types, the node reference and the verbatim span; it never checks a Seniority name against the list.
 The extraction schema leaves `name` a free string, and `EntityResolver` only maps known aliases (`SeniorityAliases`, e.g. `principal` to Lead) and passes any other value through as a new node.
 The quotes are verbatim and in the chunk, so the quote check passes them. Other non-level nodes (Manager 2 edges, Director 1) follow the same path. Not fixed, as requested.
+
+---
+
+# Round 2: ontology changes and re-extraction (smoke test, not final)
+
+**Smoke test, not final**: gold answers are not human-checked, one run per side, model answers are not deterministic. `eval/questions.json` and the gold answers were not touched.
+
+## What changed (ontology only; the quote check is unchanged)
+
+| Change | Where |
+|---|---|
+| (a) Optional salary property on Job: `min`, `max`, `currency`, `period`. Stored as one `HAS_SALARY` self-edge of the Job (so it has evidence and follows the update flow); accepted only if a quote shows the amount: at least one amount, min not above max, and every amount's digits occur in the quote (`200k` shows 200000) | `Ontology.cs`, `OntologyValidator` (`salary_invalid`, `salary_not_in_span`), `ExtractionSchema`, `GraphFacts` (one readable fact "Job X has salary 50000 - 60000 EUR per year") |
+| (b) One edge from company pages: `Company -LOCATED_IN-> Location` (headquarters), verbatim quote required; no job counts, nothing else | validator rejects every other edge on a company page; a company-to-location edge on a job page is rejected (`company_location_only_on_company_pages`) |
+| (c) Closed vocabulary for Seniority: Junior, Mid, Senior, Lead (after the existing alias table) | validator reason `seniority_not_in_vocabulary` |
+| Prompt | `prompts/extract.v5.md` (v4 was the first attempt, see below); `graph/ontology.md` updated; 263 unit tests pass |
+| Eval | every question now stores a judge reason (the judge's own, or why it was not graded), the retrieval path and the source count |
+
+Before state kept: `db/dump.sql.gz` of commit `19bb514` (still in git history), `eval/results.graph.before.json` (first graph run), `eval/results.graph.before-ontology.json` and
+`eval/results.rag.before-ontology.json` (the runs just before this change), `eval/extraction-stats.before.txt`.
+
+## Re-extraction (existing update flow: `reindex.mjs` per site, then ChunkPage, EmbedChunks, ExtractGraph; the version's evidence is deleted, re-extracted, edges without evidence pruned)
+
+Two passes were run, both on all 229 weworkremotely and arbeitnow pages:
+
+1. **`extract.v4`** (cost about $0.37): `unknown_node_ref` rejections rose from 29 to 593. The model wrote edges whose target was missing from `nodes` (`"nodes": []`) or wrote a type ("Location") instead of a ref. 0 of 325 company-page proposals were accepted. Result kept in `eval/extraction-stats.after-v4.txt`. During the pass the edge count first fell to 0 (chunks are replaced, their evidence goes with them) and rebuilt as versions finished.
+2. **`extract.v5`** (cost about $0.47): the prompt states that every ref used by an edge must be declared in `nodes`, never a type or name as ref, with an example for a headquarters and for a salary. Result in `eval/extraction-stats.after.txt`.
+
+Dead letters: 0 in both passes. Cost of this task: $0.8685 (total in `ai_usage` $0.3034 to $1.1719; the cap was $1 more).
+
+### Proposals per page kind and edge type
+
+| Page kind | Edge type | Before: stored / rejected | After (v5): stored / rejected |
+|---|---|---:|---:|
+| job | REQUIRES_SKILL | 959 / 222 | 775 / 199 |
+| job | LOCATED_IN | 311 / 78 | 245 / 73 |
+| job | POSTED_BY | 163 / 17 | 107 / 15 |
+| job | HAS_SENIORITY | 88 / 68 | 56 / 67 |
+| job | IN_CATEGORY | 70 / 30 | 39 / 14 |
+| job | HAS_SALARY | not extracted | 133 / 13 |
+| job | PART_OF | 1 / 0 | 0 / 0 |
+| job | no edge type (invalid JSON) | 0 / 7 | 0 / 20 |
+| company | LOCATED_IN (headquarters) | page skipped | 189 / 149 |
+
+"Stored" counts evidence rows of model edges, "rejected" counts rejected log rows. Stored proposals on job pages are lower than before for every type; the reason was not investigated (Seniority is now closed, which explains only that row).
+
+Stored graph after v5: nodes Skill 485, Company 145, Job 130, Location 94, Category 24, Seniority 4; edges REQUIRES_SKILL 724, LOCATED_IN 292 (109 of them Company to Location), POSTED_BY 139, HAS_SALARY 63, HAS_SENIORITY 54, IN_CATEGORY 30 (1,302 in total; before: 1,406). Seniority nodes now: Senior 29, Mid 14, Lead 6, Junior 5 (before: also Entry, Manager, Founding, Creative Strategist, Director, Commercial). 88 of the 99 weworkremotely company pages have at least one stored edge.
+
+Rejections after v5: job pages `span_not_in_chunk` 265, `unknown_node_ref` 64, `endpoint_types_not_allowed` 34, `invalid_json` 20, `salary_invalid` 7, `company_location_only_on_company_pages` 6, `salary_not_in_span` 3, `seniority_not_in_vocabulary` 2; company pages `unknown_node_ref` 137 and `span_not_in_chunk` 12. The `unknown_node_ref` problem is smaller than with v4 (201 against 593) but still there, mostly on company pages.
+
+## Eval, before and after (graph and RAG, each run once)
+
+| Metric | Graph before | Graph after | RAG before | RAG after |
+|---|---:|---:|---:|---:|
+| Recall@5 | 56.4 % | **82.7 %** | 86.8 % | 86.8 % |
+| Correctness (judge) | 23.1 % | **46.2 %** | 57.7 % | 65.4 % |
+| Groundedness | 46.2 % | 57.9 % | 50.0 % | 44.0 % |
+| Refusal on unanswerable | 100 % | 100 % | 100 % | 100 % |
+| False refusals | 50.0 % | **26.9 %** | 7.7 % | 3.8 % |
+| single-fact recall / correct | 60 / 20 | 100 / 60 | 100 / 80 | 100 / 90 |
+| multi-source recall / correct | 36.1 / 0 | 91.7 / 16.7 | 94.4 / 50 | 94.4 / 66.7 |
+| multi-hop recall / correct | 56.3 / 25 | 50 / 50 | 68.8 / 37.5 | 68.8 / 37.5 |
+| listing recall / correct | 100 / 100 | 100 / 50 | 70 / 50 | 70 / 50 |
+
+Graph still trails RAG (46.2 % against 65.4 % correct). Per-question traces: `eval/graph-diagnosis.after-ontology.json`; per-question results with judge reasons: `eval/results.graph.json`, `eval/results.rag.json`.
+
+Caveats observed:
+- **Recall@5 for graph counts a page as found when one of its facts is retrieved.** q03, q04, q09, q11, q12 and q15 now have recall 1 (the company pages are now in the facts, presumably through their headquarters edge; not checked per question) but are still wrong or refused, because the job counts they ask for are deliberately not extracted.
+- RAG code, prompts and settings were not changed, yet its correctness moved from 57.7 % to 65.4 % (q06 and q13 became correct, q11 became answered but stayed wrong). Cause not investigated; the reindex re-chunked and re-embedded the pages, and the model is not deterministic. Treat differences of one question as noise.
+- Graph groundedness (57.9 %) is judged on the cited fact texts.
+
+## What changed per graph question (before to after)
+
+Became correct: q01, q02, q06, q08, q14 (salary), q17, q22, q23. Became answered but still wrong: q05, q09, q13. Became wrong: q24 (answered before, refused now), q26 (judged correct before, wrong now). Unchanged wrong or refused: q03, q04, q11, q12, q15, q16, q18, q19, q20.
+
+## Still unexplained: q17, q20, q23 (now with the judge's reason)
+
+- **q17** (Detection Engineer, other roles of the company): wrong before, now correct. The answer lists Security Research Engineer and Senior Account Executive; judge: "accurately states the company and other roles". Recall is 0.5 (one gold page in the first five sources). The old failure is not explained by anything stored; the new facts were enough.
+- **q23** (Principal Software Engineer in Germany, other technical product roles): wrong before, now correct; judge: "includes the correct company and lists roles consistent with the expected answer". Recall 0.5.
+- **q20** (Fraud Prevention Engineer in Hamburg, "other Hamburg roles ... for that kind of company"): still wrong. Judge: "incorrectly states that other roles include the same Fraud Prevention Engineer position instead of listing the specified roles". Both gold pages (adjoe and the ACCELERATED Hamburg roles) are in the first five sources (recall 1), so the facts were there; the model answered about adjoe only and repeated the same role. The question is ambiguous ("that kind of company"); the expected answer names another employer (ACCELERATED). Cause on the model side, not diagnosed further.
+
+## Still not fixed
+
+- Job counts and "how many jobs" questions (q03, q04, q09, q11, q12, q15, q18, q16): not extracted by design (you ruled it out).
+- q05 and q09 are answered but wrong (they ask for the headquarters and the job count together).
+- q19, q24 (refused now), q26: not diagnosed.
+- `span_not_in_chunk` is still the biggest rejection reason (265 on job pages); the quote check was not loosened.
