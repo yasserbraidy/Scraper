@@ -97,6 +97,30 @@ docker compose up --build
 Set `CRAWLER_USER_AGENT` in `.env` to a descriptive User-Agent with a contact address, for example
 `ScraperBot/1.0 (+https://github.com/<you>/Scraper; mailto:you@example.com)`.
 
+## Run on a new machine
+
+Restores the indexed data (crawled pages, chunks, embeddings, knowledge graph, cost ledger) from `db/dump.sql.gz` so the final eval runs without crawling or paying for indexing again. Needs Docker with Compose, Node 20 or newer, and the repository checked out.
+
+1. **Create `.env` in the repository root** (next to `docker-compose.yml`; it is git-ignored, never commit it): `cp .env.example .env`, then replace every `CHANGE_ME`. Variable names:
+   `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `JWT_KEY`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_VIEWER_EMAIL`, `SEED_VIEWER_PASSWORD`,
+   and optional `API_PORT`, `TESTSITE_PORT`, `RABBITMQ_UI_PORT`, `TESTSITE_LATENCY_MS`, `TESTSITE_URL`, `CRAWLER_USER_AGENT`, `CRAWLER_MAX_ATTEMPTS`.
+   The model key is **not** in `.env`: export `OPENAI_API_KEY` in the shell that runs `docker compose` (the eval asks and judges through the api container, which reads it from the environment).
+   The eval scripts read `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (or `EVAL_EMAIL` / `EVAL_PASSWORD` if you prefer a separate account), and optionally `API_URL`.
+2. **Start the stack:** `docker compose up -d --build`. The migrator creates the empty schema and the two seed accounts.
+3. **Restore the data:** `bash scripts/restore-db.sh`. It stops api and worker, recreates the database named by `POSTGRES_DB`, loads `db/dump.sql.gz`, prints row counts (`page_chunks`, `chunk_embeddings`, `kg_node`, `kg_edge`, `kg_evidence`, ...), runs the migrator once more to re-create the seed accounts (the dump contains no users or tokens), and starts api and worker again.
+   The database user and name are read inside the postgres container; the script never prints a credential. To try a restore without touching the stack: `bash scripts/restore-db.sh --database restore_test --drop-after`.
+4. **Check:** `curl http://localhost:8080/health` returns 200. To keep the restored data from being re-indexed or changed, you can stop the worker: `docker compose stop worker`.
+5. **Run the final eval** (the credentials and `API_URL` come from `.env` through `--env-file`; `OPENAI_API_KEY` from your shell; each run calls the model for the answers and the judge, about $0.05 per mode):
+
+```bash
+node --env-file=.env scripts/eval-resolve-chunks.mjs      # chunk ids of the gold evidence (writes eval/questions.json; skip if unchanged)
+node --env-file=.env scripts/eval.mjs --mode rag
+node --env-file=.env scripts/eval.mjs --mode graph
+node --env-file=.env scripts/cost-report.mjs              # report/cost.md
+```
+
+Results are written to `eval/results.rag.json`, `eval/results.graph.json` and `eval/results.json`. Gold answers are not human-checked yet, so treat the numbers as a smoke test. The dump was taken with `bash scripts/dump-db.sh`.
+
 ### Start a crawl
 
 From the UI (the dashboard has a start-crawl form for admins) or the API:
