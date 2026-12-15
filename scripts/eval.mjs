@@ -42,15 +42,21 @@ const results = [];
 for (const q of questions) {
   const asked = await post('/ask', { question: q.question, mode });
   const expected = q.category !== 'unanswerable';
-  const r = { id: q.id, category: q.category, question: q.question, expectedAnswer: q.expected_answer, verified: q.verified, expected };
+  const r = { id: q.id, category: q.category, question: q.question, expectedAnswer: q.expected_answer, goldStatus: q.gold_status, expected };
   if (!asked.ok) {
-    Object.assign(r, { error: asked.message, answered: false, answer: '', recall: expected ? 0 : null, correct: expected ? false : null });
+    Object.assign(r, { error: asked.message, answered: false, answer: '', recall: expected ? 0 : null, correct: expected ? false : null, grounded: null });
   } else {
     const a = asked.payload;
     Object.assign(r, {
       answered: a.answered, answer: a.answer, citations: a.citations.map((c) => c.url),
       retrievedTop5: a.sources.slice(0, 5).map((s) => s.url), recall: recallAtK(q.source_urls, a.sources.map((s) => s.url), 5),
     });
+    // Groundedness applies to every answer the system gave, answerable question or not.
+    if (a.answered && judgeOn && a.citations.length > 0) {
+      const g = await post('/eval/grounded', { answer: a.answer, snippets: a.citations.map((c) => c.snippet) });
+      r.grounded = g.ok ? g.payload.grounded : null;
+      r.groundedReason = g.ok ? g.payload.reason : g.message;
+    } else r.grounded = a.answered ? false : null; // an answer with no citation at all is not grounded
     if (!expected) r.correct = null;
     else if (!a.answered) r.correct = false;
     else if (judgeOn) {
@@ -60,7 +66,7 @@ for (const q of questions) {
     } else r.correct = null;
   }
   results.push(r);
-  console.log(`${q.id} ${q.category.padEnd(13)} answered=${r.answered} recall=${r.recall ?? '-'} correct=${r.correct ?? '-'}`);
+  console.log(`${q.id} ${q.category.padEnd(13)} answered=${r.answered} recall=${r.recall ?? '-'} correct=${r.correct ?? '-'} grounded=${r.grounded ?? '-'}`);
 }
 
 const summary = summarize(results);
@@ -68,10 +74,11 @@ writeFileSync(new URL(`../eval/results.${mode}.json`, import.meta.url), JSON.str
 console.log(`\nMode ${mode}: ${summary.n} questions`);
 console.log(`Recall@5          ${pct(summary.recallAt5)}`);
 console.log(`Correctness       ${pct(summary.correctness)} (judge)`);
+console.log(`Groundedness     ${pct(summary.groundedness)} of answers fully supported by their citations`);
 console.log(`Refusal rate      ${pct(summary.refusalRate)} on unanswerable`);
 console.log(`False refusals    ${pct(summary.falseRefusalRate)} on answerable`);
 for (const [c, s] of Object.entries(summary.byCategory)) {
-  console.log(`  ${c.padEnd(13)} n=${s.n} recall=${pct(s.recallAt5)} correct=${pct(s.correctness)} refusal=${pct(s.refusalRate)}`);
+  console.log(`  ${c.padEnd(13)} n=${s.n} recall=${pct(s.recallAt5)} correct=${pct(s.correctness)} grounded=${pct(s.groundedness)} refusal=${pct(s.refusalRate)}`);
 }
 
 if (handN > 0) {

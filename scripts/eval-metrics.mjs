@@ -32,6 +32,7 @@ export function mean(values) {
  * Aggregates per-question results. A result: { category, expected (bool: answerable), answered (bool), recall (number|null), correct (bool|null) }.
  * - recallAt5: mean over questions that have expected sources
  * - correctness: share of answerable questions judged correct (an unanswered answerable question counts as incorrect)
+ * - groundedness: share of answered (non-refused) answers whose claims are all supported by their cited snippets (result.grounded)
  * - refusalRate: share of unanswerable questions the system refused (higher is better)
  * - falseRefusalRate: share of answerable questions the system refused
  */
@@ -47,6 +48,7 @@ export function summarize(results) {
       recallAt5: mean(items.map((r) => r.recall)),
       correctness: rate(items.filter((r) => r.expected), (r) => r.correct === true),
       refusalRate: rate(items.filter((r) => !r.expected), (r) => !r.answered),
+      groundedness: rate(items.filter((r) => r.answered && r.grounded !== null && r.grounded !== undefined), (r) => r.grounded === true),
     };
   }
   return {
@@ -54,6 +56,7 @@ export function summarize(results) {
     recallAt5: mean(results.map((r) => r.recall)),
     correctness: rate(answerable, (r) => r.correct === true),
     refusalRate: rate(unanswerable, (r) => !r.answered),
+    groundedness: rate(results.filter((r) => r.answered && r.grounded !== null && r.grounded !== undefined), (r) => r.grounded === true),
     falseRefusalRate: rate(answerable, (r) => !r.answered),
     byCategory,
   };

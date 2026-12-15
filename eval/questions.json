@@ -7,7 +7,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q02",
@@ -17,7 +17,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q03",
@@ -27,7 +27,7 @@
     "source_urls": [
       "https://weworkremotely.com/company/anthropic"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q04",
@@ -37,7 +37,7 @@
     "source_urls": [
       "https://weworkremotely.com/company/coinbase"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q05",
@@ -47,7 +47,7 @@
     "source_urls": [
       "https://weworkremotely.com/company/duolingo"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q06",
@@ -57,7 +57,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q07",
@@ -67,7 +67,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q08",
@@ -77,7 +77,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q09",
@@ -87,7 +87,7 @@
     "source_urls": [
       "https://weworkremotely.com/company/discord"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q10",
@@ -97,7 +97,7 @@
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q11",
@@ -109,7 +109,7 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
       "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q12",
@@ -120,7 +120,7 @@
       "https://weworkremotely.com/company/coinbase",
       "https://weworkremotely.com/company/databricks"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q13",
@@ -131,7 +131,7 @@
       "https://weworkremotely.com/company/datadog",
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q14",
@@ -142,7 +142,7 @@
       "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
       "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q15",
@@ -153,7 +153,7 @@
       "https://weworkremotely.com/company/grafana-labs",
       "https://weworkremotely.com/company/docker"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q16",
@@ -164,7 +164,7 @@
       "https://weworkremotely.com/company/anthropic",
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q17",
@@ -175,7 +175,7 @@
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
       "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q18",
@@ -186,7 +186,7 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
       "https://weworkremotely.com/company/anthropic"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q19",
@@ -197,7 +197,7 @@
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-engineering-manager-infrastructure-86673"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q20",
@@ -208,7 +208,7 @@
       "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
       "https://www.arbeitnow.com/jobs/companies/accelerated/optimizer-gn-100-remote-freelanceship-hamburg-310927"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q21",
@@ -219,7 +219,7 @@
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
       "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q22",
@@ -230,7 +230,7 @@
       "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
       "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q23",
@@ -241,7 +241,7 @@
       "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
       "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q24",
@@ -252,7 +252,7 @@
       "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
       "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q25",
@@ -266,7 +266,7 @@
       "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
       "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q26",
@@ -277,7 +277,7 @@
       "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
       "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703"
     ],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q27",
@@ -285,7 +285,7 @@
     "question": "What is the company's parental leave policy at Exa?",
     "expected_answer": "The sources do not say.",
     "source_urls": [],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q28",
@@ -293,7 +293,7 @@
     "question": "Who is the CEO of Coinbase?",
     "expected_answer": "The sources do not say.",
     "source_urls": [],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q29",
@@ -301,7 +301,7 @@
     "question": "What is the tuition fee of the Python bootcamp?",
     "expected_answer": "The sources do not cover this.",
     "source_urls": [],
-    "verified": false
+    "gold_status": "needs human check"
   },
   {
     "id": "q30",
@@ -309,6 +309,6 @@
     "question": "What is the average rent in Berlin?",
     "expected_answer": "The sources do not cover this.",
     "source_urls": [],
-    "verified": false
+    "gold_status": "needs human check"
   }
 ]

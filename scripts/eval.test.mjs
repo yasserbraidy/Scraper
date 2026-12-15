@@ -35,6 +35,15 @@ test('summarize computes correctness over answerable and refusal rate over unans
   assert.equal(s.byCategory.unanswerable.refusalRate, 0.5);
 });
 
+test('summarize computes groundedness over answers that were given', () => {
+  const s = summarize([
+    { category: 'a', expected: true, answered: true, recall: 1, correct: true, grounded: true },
+    { category: 'a', expected: true, answered: true, recall: 1, correct: true, grounded: false },
+    { category: 'a', expected: true, answered: false, recall: 1, correct: false, grounded: null },
+  ]);
+  assert.equal(s.groundedness, 0.5);
+});
+
 test('sample is deterministic and has the requested size', () => {
   const items = Array.from({ length: 30 }, (_, i) => i);
   assert.deepEqual(sample(items, 10), sample(items, 10));
@@ -51,6 +60,7 @@ test('eval/questions.json has the required mix of 30 questions', () => {
   );
   for (const q of qs) {
     assert.ok(q.id && q.question && q.expected_answer, q.id);
+    assert.equal(q.gold_status, 'needs human check', `${q.id} gold answer must be marked`);
     assert.ok(q.category === 'unanswerable' || q.source_urls.length > 0, `${q.id} needs source urls`);
   }
 });
