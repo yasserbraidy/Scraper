@@ -18,7 +18,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215175221_AddKnowledgeGraph";
+    public override string LastMigrationId => "20261215181038_AddKgNodeEmbedding";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -627,6 +627,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("timestamptz")
                     .HasColumnName("created_at");
 
+                b.Property<Vector>("Embedding")
+                    .HasColumnType("vector(1536)")
+                    .HasColumnName("embedding");
+
                 b.Property<string>("Key")
                     .IsRequired()
                     .HasMaxLength(500)
@@ -647,6 +651,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id")
                     .HasName("pk_kg_node");
+
+                var index = b.HasIndex("Embedding")
+                    .HasDatabaseName("ix_kg_node_embedding");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "hnsw");
+                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "vector_cosine_ops" });
 
                 b.HasIndex("Type", "Key")
                     .IsUnique()

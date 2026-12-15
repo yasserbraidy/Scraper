@@ -92,6 +92,11 @@ public sealed class ExtractGraphHandler(
             }
         }
 
+        if (options.Value.GraphLinkEdges && source.Links is { Count: > 0 })
+        {
+            edges.AddRange(LinkEdges.Build(source, pageType, page, rows[0]));
+        }
+
         var system = PromptTemplates.Load(PromptVersion);
         foreach (var chunk in rows.Take(MaxChunksPerVersion))
         {
@@ -131,6 +136,71 @@ public sealed class ExtractGraphHandler(
 
         await graph.ApplyVersionAsync(job.PageVersionId, edges, logs, ct);
         logger.LogInformation("Extracted {Edges} edges from {Url} v{Version}", edges.Count, source.Url, source.VersionNo);
+
+        await EmbedNewNodesAsync(job, ct);
+    }
+
+    /// <summary>Gives new nodes an embedding, so a question that names none of them can still be linked by meaning. Idempotent: only nodes without one are selected.</summary>
+    private async Task EmbedNewNodesAsync(AiJob job, CancellationToken ct)
+    {
+        if (options.Value.GraphLinkMaxDistance <= 0)
+        {
+            return;
+        }
+
+        var pending = await graph.GetNodesWithoutEmbeddingAsync(200, ct);
+        if (pending.Count == 0)
+        {
+            return;
+        }
+
+        var vectors = await gateway.EmbedAsync(pending.Select(n => $"{n.Type}: {n.Name}").ToList(), AiPurpose.Index, job.JobId, ct);
+        if (vectors.Any(v => v.Length != ChunkEmbedding.Dimensions))
+        {
+            throw new AiProviderException($"The embedding model returned vectors that are not {ChunkEmbedding.Dimensions} long.", transient: false);
+        }
+
+        await graph.SetNodeEmbeddingsAsync(pending.Select((n, i) => (n.Id, vectors[i])).ToList(), ct);
+    }
+}
+
+/// <summary>
+/// LINKS_TO edges from the crawler's link table (no model): a posting links to the company profile it points to, and a
+/// profile links to the postings it lists. The evidence is the link itself (its URL), attached to the page's first chunk.
+/// </summary>
+public static class LinkEdges
+{
+    public const int MaxPerPage = 30;
+
+    public static IEnumerable<GraphEdgeWrite> Build(ChunkSource source, string pageType, ResolvedEntity page, PageChunk evidenceChunk)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var link in source.Links ?? [])
+        {
+            var targetType = GraphPageKind.NodeTypeOf(link.TargetUrl);
+            var valid = (pageType, targetType) is (NodeTypes.Job, NodeTypes.Company) or (NodeTypes.Company, NodeTypes.Job);
+            if (!valid || !seen.Add(link.TargetUrl) || seen.Count > MaxPerPage)
+            {
+                continue;
+            }
+
+            var target = targetType == NodeTypes.Company
+                ? EntityResolver.Resolve(NodeTypes.Company, SlugToName(link.TargetUrl))
+                : new ResolvedEntity(NodeTypes.Job, link.TargetUrl.ToLowerInvariant().TrimEnd('/'), string.IsNullOrWhiteSpace(link.Text) ? SlugToName(link.TargetUrl) : link.Text.Trim(), EntityResolver.RuleExact);
+            if (target.Key.Length == 0 || target.Key == page.Key)
+            {
+                continue;
+            }
+
+            yield return new GraphEdgeWrite(page, target, EdgeTypes.LinksTo, "{}", evidenceChunk.Id, source.Url, $"link: {link.TargetUrl}");
+        }
+    }
+
+    private static string SlugToName(string url)
+    {
+        var segments = new Uri(url).AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        var slug = segments.Length >= 2 && segments[0].Equals("jobs", StringComparison.OrdinalIgnoreCase) && segments.Length >= 3 ? segments[2] : segments[^1];
+        return slug.Replace('-', ' ');
     }
 }
 

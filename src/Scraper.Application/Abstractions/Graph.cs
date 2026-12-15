@@ -23,8 +23,18 @@ public sealed record GraphStats(long Nodes, long Edges, long Evidence, IReadOnly
 
 public sealed record GraphMergeSample(string Type, string Node, string Merged, string Rule);
 
+public sealed record GraphNodeToEmbed(Guid Id, string Type, string Name);
+
 public interface IGraphRepository
 {
+    /// <summary>Nodes that have no embedding yet (new nodes), oldest first.</summary>
+    Task<IReadOnlyList<GraphNodeToEmbed>> GetNodesWithoutEmbeddingAsync(int take, CancellationToken ct);
+
+    Task SetNodeEmbeddingsAsync(IReadOnlyList<(Guid NodeId, float[] Vector)> embeddings, CancellationToken ct);
+
+    /// <summary>Nodes whose embedding is within <paramref name="maxDistance"/> (cosine) of the vector, closest first: entity linking when no name matches.</summary>
+    Task<IReadOnlyList<GraphNodeHit>> LinkByVectorAsync(float[] vector, double maxDistance, int take, CancellationToken ct);
+
     /// <summary>
     /// Stores what was extracted from one page version, atomically and idempotently: the version's previous evidence is
     /// replaced, nodes are found or created by (type, key), then evidence of superseded chunks is dropped and edges and

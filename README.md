@@ -53,12 +53,17 @@ content signals reserve AI use) lists sites whose content is never sent to a mod
 | `GET /graph/search?q=&type=` | find graph nodes by name |
 | `GET /graph/nodes/{id}/neighbors?depth=` | subgraph within N hops with the evidence (URL + span) of every edge |
 | `GET /graph/stats`, `GET /graph/merges?take=` (Admin) | graph size; random sample of entity merges for the hand check |
+| `POST /ai/reindex?site=` (Admin) | queue chunking (then embedding and extraction) of every current page version; enqueue only |
+| `GET /chunks?url=` | current chunks (ids, heading paths) of a page: the evidence ids for gold answers |
+| `POST /eval/grounded` (Admin) | groundedness judge used by `scripts/eval.mjs` |
 | `GET /ai/usage?days=` | model cost by purpose, model and day; cache hit ratio |
 | `POST /eval/judge` (Admin) | LLM judge used by `scripts/eval.mjs` |
 
 UI: **Ask** (RAG / GraphRAG toggle, numbered citations), **Graph** (neighbourhood explorer, click an edge for its evidence) and
 **AI cost**. Evaluation: [eval/README.md](eval/README.md). Ontology: [graph/ontology.md](graph/ontology.md). Prompts: `prompts/`.
-`scripts/dump-db.sh` writes a database dump; `node scripts/export-merges.mjs` exports 20 entity merges for the hand check.
+Optional: `Ai:AskMaxDistance` (refuse when the closest chunk is too far), `Ai:RerankTop` (model re-ranking of the top N chunks, 0 = off),
+`Ai:GraphLinkEdges` (LINKS_TO edges from the link table), `Ai:GraphLinkMaxDistance` (link questions to nodes by embedding).
+`scripts/eval-resolve-chunks.mjs` adds chunk ids to the gold evidence once the pages are indexed. `scripts/dump-db.sh` writes a database dump; `node scripts/export-merges.mjs` exports 20 entity merges for the hand check.
 
 ## Layout
 

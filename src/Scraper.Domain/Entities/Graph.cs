@@ -11,6 +11,9 @@ public sealed class KgNode : Entity
     public string Key { get; private set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
     public DateTimeOffset CreatedAt { get; private set; }
+
+    /// <summary>Embedding of "Type: Name", set by the extraction job; used to link questions to nodes by meaning. Null until embedded.</summary>
+    public float[]? Embedding { get; private set; }
 }
 
 /// <summary>A spelling of a node seen in a page. <see cref="Normalized"/> is what entity linking matches questions against.</summary>

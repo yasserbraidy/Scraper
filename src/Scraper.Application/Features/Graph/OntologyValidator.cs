@@ -78,7 +78,11 @@ public static class OntologyValidator
                     var span = Str(e, "span");
                     var label = $"{source} -{type}-> {target}";
 
-                    if (!Ontology.IsEdgeType(type))
+                    if (type == EdgeTypes.LinksTo)
+                    {
+                        rejections.Add(new Rejection("link_edges_are_not_model_output", label));
+                    }
+                    else if (!Ontology.IsEdgeType(type))
                     {
                         rejections.Add(new Rejection("unknown_edge_type", label));
                     }

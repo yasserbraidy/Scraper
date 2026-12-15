@@ -25,7 +25,9 @@ public class GraphTests
         Assert.False(Ontology.IsAllowed(EdgeTypes.RequiresSkill, NodeTypes.Skill, NodeTypes.Job));
         Assert.False(Ontology.IsAllowed(EdgeTypes.PostedBy, NodeTypes.Job, NodeTypes.Skill));
         Assert.False(Ontology.IsAllowed("KNOWS", NodeTypes.Job, NodeTypes.Company));
-        Assert.Equal(6, Ontology.EdgeTypeNames.Count);
+        Assert.Equal(7, Ontology.EdgeTypeNames.Count); // six extracted types plus LINKS_TO from the link table
+        Assert.True(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Company, NodeTypes.Job));
+        Assert.False(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Skill, NodeTypes.Job));
         Assert.Equal(5, NodeTypes.All.Count);
     }
 
@@ -200,8 +202,9 @@ public class GraphTests
         public PageChunk Body { get; }
         public PageChunk Details { get; }
         public FakeLlmClientBase Llm { get; }
+        public FakeEmbeddingClient Embeddings { get; } = new() { VectorLength = 1536 };
 
-        public Rig(string llmReply, string url = JobUrl)
+        public Rig(string llmReply, string url = JobUrl, bool linkEdges = true, double linkDistance = 0)
         {
             Llm = new CannedLlm(llmReply);
             var options = Microsoft.Extensions.Options.Options.Create(new AiOptions
@@ -211,9 +214,11 @@ public class GraphTests
                 ChunkSetting = "structure",
                 EmbeddingModel = "e",
                 ExcludedSites = ["remoteok"],
-                Prices = { ["x"] = new ModelPrice() }
+                Prices = { ["x"] = new ModelPrice(), ["e"] = new ModelPrice() },
+                GraphLinkEdges = linkEdges,
+                GraphLinkMaxDistance = linkDistance
             });
-            var gateway = new AiGateway(Llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
+            var gateway = new AiGateway(Llm, Embeddings, new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
             Chunks.Sources[Version] = new ChunkSource(PageId, Version, 1, "arbeitnow", url, "Rust dev", [],
                 new Dictionary<string, string> { ["company"] = "Acme GmbH" }, true);
             Details = PageChunk.Create(PageId, Version, 1, 0, "arbeitnow", url, "Rust dev > Details", "company: Acme GmbH", 5, "h0", "structure", DateTimeOffset.UtcNow);
@@ -355,14 +360,14 @@ public class GraphTests
         Assert.All(dtos, d => Assert.Equal("https://a.test/job", d.Url));
     }
 
-    private (AskHandler Handler, FakeGraph Graph, FakeLlmClientBase Llm) GraphAsk(string reply, int maxDepth = 2)
+    private (AskHandler Handler, FakeGraph Graph, FakeLlmClientBase Llm) GraphAsk(string reply, int maxDepth = 2, double linkDistance = 0)
     {
         var graph = new FakeGraph();
         var llm = new CannedLlm(reply);
-        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure", GraphMaxDepth = maxDepth, GraphMaxFacts = 30 });
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure", GraphLinkMaxDistance = linkDistance, GraphMaxDepth = maxDepth, GraphMaxFacts = 30 });
         var gateway = new AiGateway(llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
         var search = new Scraper.Application.Features.Search.HybridSearchService(new FakeChunkSearch(), gateway, options, NullLogger<Scraper.Application.Features.Search.HybridSearchService>.Instance);
-        return (new AskHandler(search, graph, options, gateway, NullLogger<AskHandler>.Instance), graph, llm);
+        return (new AskHandler(search, new Scraper.Application.Features.Search.Reranker(gateway, NullLogger<Scraper.Application.Features.Search.Reranker>.Instance), graph, options, gateway, NullLogger<AskHandler>.Instance), graph, llm);
     }
 
     /// <summary>Graph mode links the question to nodes, walks the configured number of hops, cites the evidence pages and returns the subgraph.</summary>
@@ -426,5 +431,103 @@ public class GraphTests
         Assert.True(validator.Validate(new AskCommand("What is it?", "graph", null, 2)).IsValid);
         Assert.False(validator.Validate(new AskCommand("What is it?", "hybrid", null)).IsValid);
         Assert.False(validator.Validate(new AskCommand("What is it?", "graph", null, 9)).IsValid);
+    }
+
+    // --- link edges (bonus) ---
+
+    /// <summary>The model may not create LINKS_TO edges: they come only from the crawler's link table.</summary>
+    [Fact]
+    public void The_model_cannot_produce_link_edges()
+    {
+        var json = Output(new[] { new { @ref = "n1", type = "Company", name = "Acme" } },
+            new[] { new { type = "LINKS_TO", source = "PAGE", target = "n1", span = "five years of Rust" } });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("link_edges_are_not_model_output", Assert.Single(result.Rejections).Reason);
+    }
+
+    private static ChunkSource LinkSource(string url, params (string Url, string Text)[] links) =>
+        new(PageId, Guid.NewGuid(), 1, "weworkremotely", url, "Title", [], new Dictionary<string, string>(), true,
+            links.Select(l => new ExtractedLink(l.Url, l.Text)).ToList());
+
+    /// <summary>A posting gets LINKS_TO edges to the company profiles it links to; links to other kinds of pages are ignored; duplicates count once.</summary>
+    [Fact]
+    public void A_job_links_to_company_profiles_only()
+    {
+        var chunk = PageChunk.Create(PageId, Guid.NewGuid(), 1, 0, "weworkremotely", "u", "p", "t", 1, "h", "structure", DateTimeOffset.UtcNow);
+        var source = LinkSource("https://weworkremotely.com/remote-jobs/acme-rust-dev",
+            ("https://weworkremotely.com/company/acme-inc", "Acme"), ("https://weworkremotely.com/company/acme-inc", "Acme again"),
+            ("https://weworkremotely.com/categories/remote-back-end-programming-jobs", "Back-End"), ("https://weworkremotely.com/remote-jobs/other-job", "Other"));
+        var page = new ResolvedEntity(NodeTypes.Job, "https://weworkremotely.com/remote-jobs/acme-rust-dev", "Rust dev", "exact");
+
+        var edges = LinkEdges.Build(source, NodeTypes.Job, page, chunk).ToList();
+
+        var edge = Assert.Single(edges);
+        Assert.Equal((EdgeTypes.LinksTo, NodeTypes.Company, "acme"), (edge.EdgeType, edge.Target.Type, edge.Target.Key));
+        Assert.Equal(chunk.Id, edge.ChunkId);
+        Assert.Equal("link: https://weworkremotely.com/company/acme-inc", edge.Span);
+    }
+
+    /// <summary>A company profile gets LINKS_TO edges to the postings it lists, and not to itself.</summary>
+    [Fact]
+    public void A_company_links_to_its_postings()
+    {
+        var chunk = PageChunk.Create(PageId, Guid.NewGuid(), 1, 0, "weworkremotely", "u", "p", "t", 1, "h", "structure", DateTimeOffset.UtcNow);
+        var source = LinkSource("https://weworkremotely.com/company/acme",
+            ("https://weworkremotely.com/remote-jobs/acme-rust-dev", "Rust dev"), ("https://weworkremotely.com/company/acme", "self"));
+        var page = EntityResolver.Resolve(NodeTypes.Company, "Acme");
+
+        var edge = Assert.Single(LinkEdges.Build(source, NodeTypes.Company, page, chunk));
+
+        Assert.Equal((NodeTypes.Job, "Rust dev"), (edge.Target.Type, edge.Target.Display));
+    }
+
+    /// <summary>The link edges are part of what extraction stores when the option is on, and absent when it is off (for the with/without comparison).</summary>
+    [Theory]
+    [InlineData(true, 1)]
+    [InlineData(false, 0)]
+    public async Task Extraction_stores_link_edges_only_when_enabled(bool enabled, int expected)
+    {
+        var rig = new Rig(GoodOutput, "https://weworkremotely.com/remote-jobs/acme-rust-dev", enabled);
+        rig.Chunks.Sources[rig.Version] = rig.Chunks.Sources[rig.Version] with { Links = [new ExtractedLink("https://weworkremotely.com/company/acme", "Acme")] };
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        Assert.Equal(expected, rig.Graph.Applied[0].Edges.Count(e => e.EdgeType == EdgeTypes.LinksTo));
+    }
+
+    // --- node embeddings ---
+
+    /// <summary>New nodes are embedded after extraction (once), through the gateway, so questions can be linked by meaning.</summary>
+    [Fact]
+    public async Task New_graph_nodes_are_embedded_after_extraction()
+    {
+        var rig = new Rig(GoodOutput, linkDistance: 0.4);
+        var node = Guid.NewGuid();
+        rig.Graph.NodesToEmbed.Add(new GraphNodeToEmbed(node, "Skill", "Kubernetes"));
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        var stored = Assert.Single(rig.Graph.StoredEmbeddings);
+        Assert.Equal(node, stored.NodeId);
+        Assert.Equal(1536, stored.Vector.Length);
+        Assert.Equal(["Skill: Kubernetes"], Assert.Single(rig.Embeddings.Calls));
+    }
+
+    /// <summary>When no node name occurs in the question, graph mode links it by embedding distance and says so.</summary>
+    [Fact]
+    public async Task Graph_mode_falls_back_to_embedding_linking()
+    {
+        var (sub, _, skill, _) = Fixture();
+        var (handler, graph, _) = GraphAsk("{\"answerable\":false,\"answer\":\"\",\"citations\":[]}", linkDistance: 0.4);
+        graph.VectorLinked.Add(new GraphNodeHit(skill, "Skill", "Rust", 3));
+        graph.Subgraph = sub;
+
+        var result = await handler.Handle(new AskCommand("Which postings want a systems language?", "graph", null), CancellationToken.None);
+
+        Assert.NotNull(graph.LinkedVector);
+        Assert.Equal("graph:1-embedding", result.Value.Stats.Retrieval);
     }
 }

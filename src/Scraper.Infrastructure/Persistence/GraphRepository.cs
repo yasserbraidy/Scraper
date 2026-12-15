@@ -197,6 +197,36 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     private async Task<List<NodeInfoRow>> NodesAsync(Guid[] ids, CancellationToken ct) =>
         await db.Database.SqlQuery<NodeInfoRow>($"SELECT n.id AS \"Id\", n.type AS \"Type\", n.name AS \"Name\" FROM kg_node n WHERE n.id = ANY({ids})").ToListAsync(ct);
 
+    private sealed record EmbedRow(Guid Id, string Type, string Name);
+
+    public async Task<IReadOnlyList<GraphNodeToEmbed>> GetNodesWithoutEmbeddingAsync(int take, CancellationToken ct) =>
+        (await db.Database.SqlQuery<EmbedRow>(
+            $"SELECT n.id AS \"Id\", n.type AS \"Type\", n.name AS \"Name\" FROM kg_node n WHERE n.embedding IS NULL ORDER BY n.created_at LIMIT {take}").ToListAsync(ct))
+        .Select(r => new GraphNodeToEmbed(r.Id, r.Type, r.Name)).ToList();
+
+    public async Task SetNodeEmbeddingsAsync(IReadOnlyList<(Guid NodeId, float[] Vector)> embeddings, CancellationToken ct)
+    {
+        foreach (var (id, vector) in embeddings)
+        {
+            var v = new Pgvector.Vector(vector);
+            await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE kg_node SET embedding = {v} WHERE id = {id}", ct);
+        }
+    }
+
+    public async Task<IReadOnlyList<GraphNodeHit>> LinkByVectorAsync(float[] vector, double maxDistance, int take, CancellationToken ct)
+    {
+        var v = new Pgvector.Vector(vector);
+        return (await db.Database.SqlQuery<HitRow>(
+            $"""
+             SELECT n.id AS "Id", n.type AS "Type", n.name AS "Name",
+                    (SELECT count(*) FROM kg_edge e WHERE e.source_id = n.id OR e.target_id = n.id)::int AS "Degree"
+             FROM kg_node n
+             WHERE n.embedding IS NOT NULL AND n.embedding <=> {v} <= {maxDistance}
+             ORDER BY n.embedding <=> {v}
+             LIMIT {take}
+             """).ToListAsync(ct)).Select(r => new GraphNodeHit(r.Id, r.Type, r.Name, r.Degree)).ToList();
+    }
+
     public async Task<IReadOnlyList<GraphNodeHit>> SearchNodesAsync(string text, string? type, int take, CancellationToken ct)
     {
         var normalized = EntityResolver.NormalizeText(text);

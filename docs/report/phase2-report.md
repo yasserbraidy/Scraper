@@ -22,6 +22,9 @@ also runs Qdrant from another project, not used): one database, transactional re
 Hybrid = `tsvector` + vector, fused by RRF (k=60), site filter, per-site supplement for multi-source questions. Citations to
 non-retrieved chunks are removed, uncited sentences are dropped, an answer with nothing left is a refusal.
 
+Bonus re-ranking (`Ai:RerankTop`): a model re-orders the top retrieved chunks; compare Recall@5 and correctness with it on and off:
+TODO(measure). Bonus link edges (`Ai:GraphLinkEdges`): with vs without on multi-hop questions: TODO(measure).
+
 ## 5. Models, cost and caching
 Embedding model TODO(config), chat/extraction/judge TODO(config), one alternative each and why not chosen: TODO.
 Total cost of indexing TODO(measure, `GET /ai/usage`), cache hit ratio on re-index TODO(measure), cost per 1000 chunks TODO(measure).

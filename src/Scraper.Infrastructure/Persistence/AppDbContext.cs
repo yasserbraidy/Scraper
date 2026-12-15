@@ -193,6 +193,13 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             b.Property(n => n.Key).HasMaxLength(500);
             b.Property(n => n.Name).HasMaxLength(500);
             b.HasIndex(n => new { n.Type, n.Key }).IsUnique();
+            b.Property(n => n.Embedding)
+                .HasColumnType($"vector({ChunkEmbedding.Dimensions})")
+                .HasConversion(
+                    v => v == null ? null : new Vector(v),
+                    v => v == null ? null : v.ToArray(),
+                    new ValueComparer<float[]?>((a, c) => a == null ? c == null : c != null && a.SequenceEqual(c), v => v == null ? 0 : v.Length, v => v == null ? null : v.ToArray()));
+            b.HasIndex(n => n.Embedding).HasMethod("hnsw").HasOperators("vector_cosine_ops");
         });
 
         modelBuilder.Entity<KgAlias>(b =>

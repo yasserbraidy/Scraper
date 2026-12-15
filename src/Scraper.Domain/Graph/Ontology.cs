@@ -21,6 +21,9 @@ public static class EdgeTypes
     public const string InCategory = "IN_CATEGORY";
     public const string HqIn = "HQ_IN";
     public const string RelatedSkill = "RELATED_SKILL";
+
+    /// <summary>Built from the crawler's link table, never from model output: a posting links to its company profile and back.</summary>
+    public const string LinksTo = "LINKS_TO";
 }
 
 /// <summary>The ontology: which edge types exist and between which node types they are allowed. Mirrors graph/ontology.md.</summary>
@@ -36,15 +39,20 @@ public static class Ontology
         [EdgeTypes.RelatedSkill] = (NodeTypes.Skill, NodeTypes.Skill)
     };
 
-    public static IReadOnlyCollection<string> EdgeTypeNames => Edges.Keys;
+    // LINKS_TO has two allowed directions, so it is checked separately from the one-direction table above.
+    private static bool IsLink(string edgeType, string sourceType, string targetType) =>
+        edgeType == EdgeTypes.LinksTo
+        && ((sourceType == NodeTypes.Job && targetType == NodeTypes.Company) || (sourceType == NodeTypes.Company && targetType == NodeTypes.Job));
+
+    public static IReadOnlyCollection<string> EdgeTypeNames => [.. Edges.Keys, EdgeTypes.LinksTo];
 
     public static bool IsNodeType(string type) => NodeTypes.All.Contains(type, StringComparer.Ordinal);
 
-    public static bool IsEdgeType(string type) => Edges.ContainsKey(type);
+    public static bool IsEdgeType(string type) => Edges.ContainsKey(type) || type == EdgeTypes.LinksTo;
 
     /// <summary>True when <paramref name="edgeType"/> exists and may connect these two node types, in this direction.</summary>
     public static bool IsAllowed(string edgeType, string sourceType, string targetType) =>
-        Edges.TryGetValue(edgeType, out var e) && e.Source == sourceType && e.Target == targetType;
+        IsLink(edgeType, sourceType, targetType) || (Edges.TryGetValue(edgeType, out var e) && e.Source == sourceType && e.Target == targetType);
 
     /// <summary>Property names an edge type may carry (anything else is dropped).</summary>
     public static IReadOnlyList<string> PropertyNames(string edgeType) => edgeType switch

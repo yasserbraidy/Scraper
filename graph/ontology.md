@@ -15,7 +15,7 @@ The same table is encoded in `Scraper.Domain/Graph/Ontology.cs` (the code is wha
 | `Location` | A city, region or country | same normalized name after the alias table (`münchen` = `munich`, `usa` = `united states`, ...) |
 | `Category` | A job category (for example "Back-End Programming") | same normalized name |
 
-## Edge types (6)
+## Edge types (6 extracted + 1 from links)
 
 | Edge | From -> To | Properties | Meaning |
 |---|---|---|---|
@@ -25,6 +25,8 @@ The same table is encoded in `Scraper.Domain/Graph/Ontology.cs` (the code is wha
 | `IN_CATEGORY` | Job -> Category | | the posting's category |
 | `HQ_IN` | Company -> Location | | the company's headquarters |
 | `RELATED_SKILL` | Skill -> Skill | | the text itself pairs two skills ("React/Next.js"); never inferred |
+
+| `LINKS_TO` (bonus) | Job -> Company, Company -> Job | | built from the crawler's link table, never by the model: a posting links to the company profile it points to and back. Evidence is the link URL. Switch off with `Ai:GraphLinkEdges=false` and re-index to compare |
 
 Every edge carries at least one **evidence** row: the chunk it came from, the source URL and a verbatim `span` of the chunk
 (checked to be a substring). An edge without evidence is deleted.
@@ -41,6 +43,12 @@ the original spelling stays in `kg_alias`, so every merge can be audited (`scrip
 
 Rules deliberately **not** applied: fuzzy or embedding similarity between names (too many false merges such as `Go`/`Golang
 Inc`), and merging a skill with a company of the same name (different types never merge).
+
+## Linking questions to nodes
+
+A question is linked to every node one of whose spellings occurs in it (alias match). When none does, and `Ai:GraphLinkMaxDistance`
+is above 0, the question is embedded and linked to nodes whose "Type: Name" embedding is within that cosine distance
+(`kg_node.embedding`, HNSW). Node embeddings are written by the extraction job.
 
 ## Updates
 

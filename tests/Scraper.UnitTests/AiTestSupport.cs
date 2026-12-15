@@ -152,6 +152,15 @@ internal sealed class InMemoryChunks : IChunkRepository
         return Task.CompletedTask;
     }
 
+    public Task<IReadOnlyList<UnindexedVersion>> ListCurrentVersionsAsync(string? site, int take, Func<UnindexedVersion, bool> accept, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<UnindexedVersion>>(Sources.Values
+            .Where(s => s.IsCurrentVersion && (site is null || s.SiteKey == site))
+            .Select(s => new UnindexedVersion(s.PageVersionId, s.SiteKey, s.Url)).Where(accept).Take(take).ToList());
+
+    public Task<IReadOnlyList<ChunkInfo>> GetCurrentChunksByUrlAsync(string url, string setting, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<ChunkInfo>>(Chunks.Where(c => c.SourceUrl == url && c.IsCurrent && c.ChunkSetting == setting)
+            .OrderBy(c => c.ChunkIndex).Select(c => new ChunkInfo(c.Id, c.ChunkIndex, c.HeadingPath, c.TokenCount, c.Text)).ToList());
+
     public Task<IReadOnlyList<PageChunk>> GetChunksAsync(Guid pageVersionId, string setting, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<PageChunk>>(Chunks.Where(c => c.PageVersionId == pageVersionId && c.ChunkSetting == setting).OrderBy(c => c.ChunkIndex).ToList());
 
@@ -221,6 +230,25 @@ internal sealed class FakeGraph : IGraphRepository
     {
         Applied.Add((pageVersionId, edges, logs));
         return Task.CompletedTask;
+    }
+
+    public List<GraphNodeToEmbed> NodesToEmbed { get; } = [];
+    public List<(Guid NodeId, float[] Vector)> StoredEmbeddings { get; } = [];
+    public List<GraphNodeHit> VectorLinked { get; } = [];
+    public float[]? LinkedVector { get; private set; }
+
+    public Task<IReadOnlyList<GraphNodeToEmbed>> GetNodesWithoutEmbeddingAsync(int take, CancellationToken ct) => Task.FromResult<IReadOnlyList<GraphNodeToEmbed>>(NodesToEmbed);
+
+    public Task SetNodeEmbeddingsAsync(IReadOnlyList<(Guid NodeId, float[] Vector)> embeddings, CancellationToken ct)
+    {
+        StoredEmbeddings.AddRange(embeddings);
+        return Task.CompletedTask;
+    }
+
+    public Task<IReadOnlyList<GraphNodeHit>> LinkByVectorAsync(float[] vector, double maxDistance, int take, CancellationToken ct)
+    {
+        LinkedVector = vector;
+        return Task.FromResult<IReadOnlyList<GraphNodeHit>>(VectorLinked);
     }
 
     public Task PruneAsync(CancellationToken ct)

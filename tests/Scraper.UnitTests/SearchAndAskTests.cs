@@ -3,8 +3,10 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Scraper.Application.Abstractions;
 using Scraper.Application.Common;
+using Scraper.Application.Features.Ai;
 using Scraper.Application.Features.Ask;
 using Scraper.Application.Features.Search;
+using Scraper.Domain.Enums;
 
 namespace Scraper.UnitTests;
 
@@ -232,7 +234,7 @@ public class SearchAndAskTests
         var llm = new RecordingLlm(modelReply);
         var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure", AskMaxDistance = maxDistance });
         var gateway = new AiGateway(llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
-        return new AskRig(new AskHandler(search, new FakeGraph(), options, gateway, NullLogger<AskHandler>.Instance), chunks, llm);
+        return new AskRig(new AskHandler(search, new Reranker(gateway, NullLogger<Reranker>.Instance), new FakeGraph(), options, gateway, NullLogger<AskHandler>.Instance), chunks, llm);
     }
 
     private sealed class RecordingLlm(string reply) : FakeLlmClientBase
@@ -370,5 +372,70 @@ public class SearchAndAskTests
         Assert.Contains("ONLY the numbered sources", PromptTemplates.Load(PromptTemplates.AskVersion));
         Assert.Contains("\"correct\"", PromptTemplates.Load(PromptTemplates.JudgeVersion));
         Assert.Contains("\"grounded\"", PromptTemplates.Load(PromptTemplates.GroundedVersion));
+    }
+
+    // --- re-ranking (bonus) ---
+
+    private static List<HybridHit> Hits(params string[] texts) =>
+        texts.Select(t => new HybridHit(FakeChunkSearch.Chunk("a", t), 0.01, 1, 1, null, null)).ToList();
+
+    private static Reranker ReRanker(string reply)
+    {
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", Prices = { ["c"] = new ModelPrice() } });
+        return new Reranker(new AiGateway(new RecordingLlm(reply), new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance), NullLogger<Reranker>.Instance);
+    }
+
+    /// <summary>The model's order is applied to the top candidates; the rest keep their place after them.</summary>
+    [Fact]
+    public async Task Reranking_reorders_the_top_candidates()
+    {
+        var hits = Hits("first", "second", "third", "fourth");
+
+        var result = await ReRanker("{\"order\":[3,1,2]}").RerankAsync("q?", hits, 3, CancellationToken.None);
+
+        Assert.Equal(["third", "first", "second", "fourth"], result.Select(h => h.Chunk.Text));
+    }
+
+    /// <summary>A reply with repeated, unknown or missing numbers is repaired; one that is not JSON keeps the original order. The model can never add a chunk.</summary>
+    [Fact]
+    public async Task Reranking_ignores_bad_numbers_and_survives_bad_replies()
+    {
+        var hits = Hits("a", "b", "c");
+
+        var repaired = await ReRanker("{\"order\":[2,2,9]}").RerankAsync("q?", hits, 3, CancellationToken.None);
+        var unchanged = await ReRanker("garbage").RerankAsync("q?", hits, 3, CancellationToken.None);
+
+        Assert.Equal(["b", "a", "c"], repaired.Select(h => h.Chunk.Text));
+        Assert.Equal(["a", "b", "c"], unchanged.Select(h => h.Chunk.Text));
+        Assert.Null(Reranker.ParseOrder("{\"order\":[]}", 3));
+    }
+
+    // --- reindex ---
+
+    private sealed class ReindexCatalog(IReadOnlyList<Scraper.Application.Sites.SiteDefinition> all) : Scraper.Application.Sites.ISiteCatalog
+    {
+        public IReadOnlyList<Scraper.Application.Sites.SiteDefinition> All => all;
+        public Scraper.Application.Sites.SiteDefinition? Find(string key) => all.FirstOrDefault(s => s.Key == key);
+    }
+
+    /// <summary>Re-indexing queues a chunking job for every indexable current version (not listing pages) and does no model work itself.</summary>
+    [Fact]
+    public async Task Reindex_queues_chunking_for_indexable_versions_only()
+    {
+        var chunks = new InMemoryChunks();
+        var queue = new RecordingAiQueue();
+        var good = Guid.NewGuid();
+        chunks.Sources[good] = new ChunkSource(Guid.NewGuid(), good, 1, "arbeitnow", "https://www.arbeitnow.com/jobs/companies/acme/rust-dev-berlin-123", "T", [], new Dictionary<string, string>(), true);
+        var listing = Guid.NewGuid();
+        chunks.Sources[listing] = new ChunkSource(Guid.NewGuid(), listing, 1, "arbeitnow", "https://www.arbeitnow.com/jobs/locations/remote?page=2", "T", [], new Dictionary<string, string>(), true);
+        var opts = Microsoft.Extensions.Options.Options.Create(new AiOptions { ExcludedSites = ["remoteok"] });
+        var catalog = new ReindexCatalog(Scraper.Infrastructure.Crawling.JsonSiteCatalog.Parse(File.ReadAllText(Path.Combine("Fixtures", "sites.json"))));
+        var handler = new ReindexHandler(chunks, queue, catalog, new AiIndexingPolicy(opts));
+
+        var result = await handler.Handle(new ReindexCommand(null), CancellationToken.None);
+
+        Assert.Equal(1, result.Value);
+        Assert.Equal([(AiJobType.ChunkPage, good)], queue.Published.Select(j => (j.Type, j.PageVersionId)));
+        Assert.Equal("ai.unknown_site", (await handler.Handle(new ReindexCommand("nope"), CancellationToken.None)).Error.Code);
     }
 }

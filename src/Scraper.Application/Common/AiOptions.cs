@@ -69,6 +69,15 @@ public sealed class AiOptions
     /// </summary>
     public double AskMaxDistance { get; set; }
 
+    /// <summary>Retrieved chunks the answer model sees are first re-ordered by a model (bonus). The number of top candidates to re-rank; 0 disables it.</summary>
+    public int RerankTop { get; set; }
+
+    /// <summary>Build LINKS_TO edges from the crawler's link table (bonus). Turn off and re-index to compare retrieval without them.</summary>
+    public bool GraphLinkEdges { get; set; } = true;
+
+    /// <summary>When no node name occurs in a graph question, nodes whose embedding is within this cosine distance are used. 0 disables.</summary>
+    public double GraphLinkMaxDistance { get; set; }
+
     /// <summary>Hops walked from the entities a question mentions in graph mode (at least 2 for multi-hop questions).</summary>
     public int GraphMaxDepth { get; set; } = 2;
 
