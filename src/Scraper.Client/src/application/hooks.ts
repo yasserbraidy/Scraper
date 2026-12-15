@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { useEffect, useRef, useState } from 'react';
 import type { DocumentQuery } from './ports';
 import { usePorts } from './PortsContext';
-import type { ChangeKind, Health, JobQuery, StartCrawlInput } from '../domain/models';
+import type { AskMode, ChangeKind, Health, JobQuery, StartCrawlInput } from '../domain/models';
 
 /** Live views poll this often (the spec allows polling). */
 export const POLL_MS = 3000;
@@ -180,4 +180,26 @@ export function useDocumentDiff(id: string, from: number | undefined, to: number
     queryFn: () => tracking.diff(id, from, to),
     enabled,
   });
+}
+
+export function useAsk() {
+  const { ai } = usePorts();
+  return useMutation({
+    mutationFn: (v: { question: string; mode: AskMode; site?: string; depth?: number }) => ai.ask(v.question, v.mode, v.site, v.depth),
+  });
+}
+
+export function useAiUsage(days: number) {
+  const { ai } = usePorts();
+  return useQuery({ queryKey: ['ai-usage', days], queryFn: () => ai.usage(days), refetchInterval: POLL_MS * 5 });
+}
+
+export function useGraphSearch(q: string) {
+  const { ai } = usePorts();
+  return useQuery({ queryKey: ['graph-search', q], queryFn: () => ai.searchGraph(q), enabled: q.trim().length > 0 });
+}
+
+export function useNeighbors(id: string | null, depth: number) {
+  const { ai } = usePorts();
+  return useQuery({ queryKey: ['graph-neighbors', id, depth], queryFn: () => ai.neighbors(id as string, depth), enabled: !!id });
 }

@@ -37,6 +37,18 @@ export function Layout() {
             <Icon name="search" />
             Search
           </NavLink>
+          <NavLink to="/ask">
+            <Icon name="bolt" />
+            Ask
+          </NavLink>
+          <NavLink to="/graph">
+            <Icon name="link" />
+            Graph
+          </NavLink>
+          <NavLink to="/ai-cost">
+            <Icon name="shield" />
+            AI cost
+          </NavLink>
           <NavLink to="/documents">
             <Icon name="docs" />
             Documents

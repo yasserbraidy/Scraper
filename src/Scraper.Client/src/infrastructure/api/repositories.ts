@@ -1,4 +1,5 @@
 import type {
+  AiPort,
   AuthPort,
   CrawlPort,
   DocumentPort,
@@ -7,6 +8,10 @@ import type {
   TrackingPort,
 } from '../../application/ports';
 import type {
+  AiUsageReport,
+  AskResponse,
+  GraphNodeHit,
+  Subgraph,
   ActivityEvent,
   Change,
   Crawl,
@@ -105,9 +110,18 @@ class ApiTracking implements TrackingPort {
   diff: TrackingPort['diff'] = (id, from, to) => this.http.get<DocumentDiff>(`/documents/${id}/diff`, { from, to });
 }
 
+class ApiAi implements AiPort {
+  constructor(private readonly http: HttpClient) {}
+  ask: AiPort['ask'] = (question, mode, site, depth) => this.http.post<AskResponse>('/ask', { question, mode, site, depth });
+  usage = (days: number) => this.http.get<AiUsageReport>('/ai/usage', { days });
+  searchGraph = (q: string, type?: string) => this.http.get<GraphNodeHit[]>('/graph/search', { q, type, take: 20 });
+  neighbors = (id: string, depth: number) => this.http.get<Subgraph>(`/graph/nodes/${id}/neighbors`, { depth });
+}
+
 export function createPorts(baseUrl: string = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'): Ports {
   const http = new HttpClient(baseUrl);
   return {
+    ai: new ApiAi(http),
     auth: new ApiAuth(http),
     crawls: new ApiCrawls(http),
     documents: new ApiDocuments(http),

@@ -1270,3 +1270,33 @@ pre.raw {
   font-size: 0.78rem;
   color: var(--muted);
 }
+
+/* Phase 2: Ask, Graph, AI cost */
+.ask-options { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.segmented button { border: 0; background: transparent; color: var(--muted); padding: 0.4rem 0.9rem; font: inherit; cursor: pointer; }
+.segmented button.on { background: var(--accent, #3b82f6); color: #fff; }
+.ask-result { margin-top: 1rem; display: grid; gap: 0.8rem; }
+.ask-head { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.answer { font-size: 1.05rem; line-height: 1.6; white-space: pre-wrap; }
+.answer.refusal { color: var(--muted); font-style: italic; }
+.cite { font-size: 0.75rem; vertical-align: super; text-decoration: none; margin: 0 0.1rem; }
+.citations { display: grid; gap: 0.5rem; padding-left: 1.2rem; }
+.citations q, .citations small { display: block; color: var(--muted); font-size: 0.85rem; }
+.graph-view svg { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.graph-edge line { stroke: var(--muted); stroke-width: 1.2; }
+.graph-edge line.hit { stroke: transparent; stroke-width: 12; cursor: pointer; }
+.graph-edge.active line { stroke: var(--accent, #3b82f6); stroke-width: 2.4; }
+.graph-edge text, .graph-node text { font-size: 10px; fill: var(--text); pointer-events: none; }
+.graph-edge text { fill: var(--muted); font-size: 8px; }
+.graph-node { cursor: pointer; }
+.graph-legend { display: flex; gap: 1rem; margin: 0.5rem 0; font-size: 0.8rem; color: var(--muted); }
+.graph-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; }
+.graph-evidence { display: grid; gap: 0.3rem; font-size: 0.9rem; }
+.node-hits { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.8rem 0; }
+.node-hits button { border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); padding: 0.3rem 0.8rem; cursor: pointer; font: inherit; }
+.node-hits button.on { border-color: var(--accent, #3b82f6); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.stat { border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 1rem; display: grid; }
+.stat strong { font-size: 1.5rem; }
+.stat span, .stat small { color: var(--muted); }

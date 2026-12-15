@@ -1,4 +1,9 @@
 import type {
+  AiUsageReport,
+  AskMode,
+  AskResponse,
+  GraphNodeHit,
+  Subgraph,
   ActivityEvent,
   Change,
   ChangeKind,
@@ -72,7 +77,15 @@ export interface TrackingPort {
   diff(id: string, from?: number, to?: number): Promise<DocumentDiff>;
 }
 
+export interface AiPort {
+  ask(question: string, mode: AskMode, site?: string, depth?: number): Promise<AskResponse>;
+  usage(days: number): Promise<AiUsageReport>;
+  searchGraph(q: string, type?: string): Promise<GraphNodeHit[]>;
+  neighbors(id: string, depth: number): Promise<Subgraph>;
+}
+
 export interface Ports {
+  ai: AiPort;
   auth: AuthPort;
   crawls: CrawlPort;
   documents: DocumentPort;

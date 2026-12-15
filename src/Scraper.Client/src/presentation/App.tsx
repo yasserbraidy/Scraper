@@ -1,6 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { RequireRole } from './components/RequireRole';
+import { AiCostPage } from './pages/AiCostPage';
+import { AskPage } from './pages/AskPage';
+import { GraphPage } from './pages/GraphPage';
 import { ActivityPage } from './pages/ActivityPage';
 import { ChangesPage } from './pages/ChangesPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -27,6 +30,9 @@ export function App() {
         <Route path="activity" element={<ActivityPage />} />
         <Route path="changes" element={<ChangesPage />} />
         <Route path="search" element={<SearchPage />} />
+        <Route path="ask" element={<AskPage />} />
+        <Route path="graph" element={<GraphPage />} />
+        <Route path="ai-cost" element={<AiCostPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="documents/:id" element={<DocumentPage />} />
       </Route>

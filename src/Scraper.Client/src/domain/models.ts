@@ -324,3 +324,93 @@ export interface DocumentDiff {
   fields: FieldDiff[];
   blocks: BlockDiff[];
 }
+
+// ---- Phase 2: RAG and GraphRAG ----
+export type AskMode = 'rag' | 'graph';
+
+export interface Citation {
+  number: number;
+  url: string;
+  site: string;
+  snippet: string;
+  headingPath: string;
+  sourceId: string;
+}
+
+export interface AskSource {
+  id: string;
+  rank: number;
+  url: string;
+  site: string;
+  headingPath: string;
+  score: number;
+}
+
+export interface GraphNode {
+  id: string;
+  type: string;
+  name: string;
+  depth: number;
+}
+
+export interface GraphEvidence {
+  chunkId: string;
+  url: string;
+  span: string;
+}
+
+export interface GraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  type: string;
+  properties: string;
+  depth: number;
+  evidence: GraphEvidence[];
+}
+
+export interface Subgraph {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  seeds: string[];
+}
+
+export interface AskResponse {
+  mode: AskMode;
+  question: string;
+  answered: boolean;
+  answer: string;
+  citations: Citation[];
+  sources: AskSource[];
+  stats: { retrieval: string; removedCitations: number; removedClaims: number; cacheHit: boolean; model: string };
+  subgraph: Subgraph | null;
+}
+
+export interface GraphNodeHit {
+  id: string;
+  type: string;
+  name: string;
+  degree: number;
+}
+
+export interface AiTotals {
+  costUsd: number;
+  calls: number;
+  cacheHits: number;
+  inputTokens: number;
+  outputTokens: number;
+}
+
+export interface AiUsageGroup {
+  key: string;
+  totals: AiTotals;
+}
+
+export interface AiUsageReport {
+  total: AiTotals;
+  real: AiTotals;
+  cached: AiTotals;
+  byPurpose: AiUsageGroup[];
+  byModel: AiUsageGroup[];
+  byDay: AiUsageGroup[];
+}
