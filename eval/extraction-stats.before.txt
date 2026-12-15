@@ -1,0 +1,64 @@
+## proposals per page kind and edge type (accepted = evidence rows of model edges, rejected = rejected log rows)
+   kind   |   edge_type    | accepted | rejected 
+----------+----------------+----------+----------
+ job page | REQUIRES_SKILL |      959 |      222
+ job page | LOCATED_IN     |      311 |       78
+ job page | POSTED_BY      |      163 |       17
+ job page | HAS_SENIORITY  |       88 |       68
+ job page | IN_CATEGORY    |       70 |       30
+ job page | PART_OF        |        1 |        0
+ job page | (no edge type) |        0 |        7
+
+## rejection reasons
+           reason           | count 
+----------------------------+-------
+ span_not_in_chunk          |   345
+ endpoint_types_not_allowed |    41
+ unknown_node_ref           |    29
+ invalid_json               |     7
+
+## extraction log status
+  status  | count 
+----------+-------
+ stored   |  1034
+ rejected |   422
+ skipped  |    99
+
+## nodes per type
+   type    | count 
+-----------+-------
+ Skill     |   559
+ Job       |   130
+ Company   |    74
+ Location  |    56
+ Category  |    45
+ Seniority |     9
+
+## edges per type
+      type      | count 
+----------------+-------
+ REQUIRES_SKILL |   874
+ LOCATED_IN     |   243
+ POSTED_BY      |   160
+ HAS_SENIORITY  |    70
+ IN_CATEGORY    |    58
+ PART_OF        |     1
+
+## seniority nodes
+        name         | edges 
+---------------------+-------
+ Senior              |    45
+ Mid                 |    11
+ Lead                |     4
+ Entry               |     4
+ Manager             |     2
+ Founding            |     1
+ Creative Strategist |     1
+ Director            |     1
+ Commercial          |     1
+
+## totals
+ dead_letters | cost_usd_total 
+--------------+----------------
+            0 |         0.3034
+

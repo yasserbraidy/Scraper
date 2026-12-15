@@ -50,6 +50,7 @@ for (const q of questions) {
     Object.assign(r, {
       answered: a.answered, answer: a.answer, citations: a.citations.map((c) => c.url),
       retrievedTop5: a.sources.slice(0, 5).map((s) => s.url), recall: recallAtK(q.source_urls, a.sources.map((s) => s.url), 5),
+      retrieval: a.stats.retrieval, topDistance: a.stats.topDistance ?? null, sourceCount: a.sources.length,
     });
     // Groundedness applies to every answer the system gave, answerable question or not.
     if (a.answered && judgeOn && a.citations.length > 0) {
@@ -57,13 +58,18 @@ for (const q of questions) {
       r.grounded = g.ok ? g.payload.grounded : null;
       r.groundedReason = g.ok ? g.payload.reason : g.message;
     } else r.grounded = a.answered ? false : null; // an answer with no citation at all is not grounded
-    if (!expected) r.correct = null;
-    else if (!a.answered) r.correct = false;
-    else if (judgeOn) {
+    // Every question gets a judge reason: the judge's own when it graded the answer, otherwise why it was not graded.
+    if (!expected) {
+      r.correct = null;
+      r.judgeReason = a.answered ? 'Unanswerable question, but the system answered (not graded by the judge).' : 'Unanswerable question, the system refused as expected (not graded by the judge).';
+    } else if (!a.answered) {
+      r.correct = false;
+      r.judgeReason = `Not graded: the system refused (retrieval: ${a.stats.retrieval}).`;
+    } else if (judgeOn) {
       const j = await post('/eval/judge', { question: q.question, expected: q.expected_answer, actual: a.answer });
       r.correct = j.ok ? j.payload.correct : null;
       r.judgeReason = j.ok ? j.payload.reason : j.message;
-    } else r.correct = null;
+    } else { r.correct = null; r.judgeReason = 'Not graded (--no-judge).'; }
   }
   results.push(r);
   console.log(`${q.id} ${q.category.padEnd(13)} answered=${r.answered} recall=${r.recall ?? '-'} correct=${r.correct ?? '-'} grounded=${r.grounded ?? '-'}`);
