@@ -1,0 +1,156 @@
+using System.Text.Json;
+using Scraper.Domain.Graph;
+
+namespace Scraper.Application.Features.Graph;
+
+/// <summary>A node the model proposed (type and name as written; resolved to a key later).</summary>
+public sealed record ProposedNode(string Type, string Name);
+
+public sealed record ValidatedEdge(ProposedNode Source, ProposedNode Target, string EdgeType, string PropertiesJson, string Span);
+
+public sealed record Rejection(string Reason, string Detail);
+
+public sealed record ValidatedGraph(IReadOnlyList<ValidatedEdge> Edges, IReadOnlyList<Rejection> Rejections);
+
+/// <summary>
+/// Checks the model's JSON against the ontology before anything is stored. Rejected: unknown node or edge types, an edge type
+/// between the wrong endpoint types, a Job proposed by the model (Jobs are pages, identified by URL), an edge whose span is
+/// not a verbatim part of the chunk, a node with no usable name. Invalid output is rejected and reported, never stored.
+/// </summary>
+public static class OntologyValidator
+{
+    public const string PageRef = "PAGE";
+    private const int MaxNameLength = 100;
+
+    public static ValidatedGraph Validate(string modelJson, ProposedNode page, string chunkText)
+    {
+        var rejections = new List<Rejection>();
+        var edges = new List<ValidatedEdge>();
+
+        JsonDocument doc;
+        try
+        {
+            doc = JsonDocument.Parse(StripFence(modelJson));
+        }
+        catch (JsonException ex)
+        {
+            return new ValidatedGraph([], [new Rejection("invalid_json", ex.Message)]);
+        }
+
+        using (doc)
+        {
+            var root = doc.RootElement;
+            var nodes = new Dictionary<string, ProposedNode>(StringComparer.Ordinal) { [PageRef] = page };
+            if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("nodes", out var nodeList) && nodeList.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var n in nodeList.EnumerateArray())
+                {
+                    var key = Str(n, "ref");
+                    var type = Str(n, "type");
+                    var name = Str(n, "name");
+                    if (key.Length == 0 || key == PageRef)
+                    {
+                        rejections.Add(new Rejection("bad_ref", key));
+                    }
+                    else if (!Ontology.IsNodeType(type) || type == NodeTypes.Job)
+                    {
+                        rejections.Add(new Rejection("unknown_node_type", $"{key}: {type}"));
+                    }
+                    else if (name.Length is 0 or > MaxNameLength)
+                    {
+                        rejections.Add(new Rejection("bad_node_name", $"{key}: '{name}'"));
+                    }
+                    else
+                    {
+                        nodes[key] = new ProposedNode(type, name);
+                    }
+                }
+            }
+
+            if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("edges", out var edgeList) && edgeList.ValueKind == JsonValueKind.Array)
+            {
+                var normalizedChunk = Squash(chunkText);
+                foreach (var e in edgeList.EnumerateArray())
+                {
+                    var type = Str(e, "type");
+                    var source = Str(e, "source");
+                    var target = Str(e, "target");
+                    var span = Str(e, "span");
+                    var label = $"{source} -{type}-> {target}";
+
+                    if (!Ontology.IsEdgeType(type))
+                    {
+                        rejections.Add(new Rejection("unknown_edge_type", label));
+                    }
+                    else if (!nodes.TryGetValue(source, out var s) || !nodes.TryGetValue(target, out var t))
+                    {
+                        rejections.Add(new Rejection("unknown_node_ref", label));
+                    }
+                    else if (!Ontology.IsAllowed(type, s.Type, t.Type))
+                    {
+                        rejections.Add(new Rejection("endpoint_types_not_allowed", $"{label} ({s.Type} -> {t.Type})"));
+                    }
+                    else if (span.Length < 3 || !normalizedChunk.Contains(Squash(span), StringComparison.Ordinal))
+                    {
+                        rejections.Add(new Rejection("span_not_in_chunk", label));
+                    }
+                    else
+                    {
+                        edges.Add(new ValidatedEdge(s, t, type, Properties(type, e), span.Trim()));
+                    }
+                }
+            }
+        }
+
+        return new ValidatedGraph(edges, rejections);
+    }
+
+    private static string Properties(string edgeType, JsonElement edge)
+    {
+        var props = new SortedDictionary<string, object>(StringComparer.Ordinal);
+        if (edge.TryGetProperty("props", out var p) && p.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var name in Ontology.PropertyNames(edgeType))
+            {
+                if (!p.TryGetProperty(name, out var v))
+                {
+                    continue;
+                }
+
+                if (name == "kind" && v.ValueKind == JsonValueKind.String && v.GetString() is "required" or "preferred")
+                {
+                    props[name] = v.GetString()!;
+                }
+                else if (name == "remote" && v.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                {
+                    props[name] = v.GetBoolean();
+                }
+            }
+        }
+
+        return JsonSerializer.Serialize(props);
+    }
+
+    private static string Str(JsonElement e, string name) =>
+        e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? (v.GetString() ?? string.Empty).Trim() : string.Empty;
+
+    /// <summary>Whitespace-insensitive, case-insensitive form used to check that a span really occurs in the chunk.</summary>
+    private static string Squash(string text) =>
+        string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
+
+    private static string StripFence(string text)
+    {
+        var t = text.Trim();
+        if (t.StartsWith("```", StringComparison.Ordinal))
+        {
+            var first = t.IndexOf('\n');
+            var last = t.LastIndexOf("```", StringComparison.Ordinal);
+            if (first >= 0 && last > first)
+            {
+                t = t[(first + 1)..last].Trim();
+            }
+        }
+
+        return t;
+    }
+}
