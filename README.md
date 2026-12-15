@@ -63,7 +63,7 @@ UI: **Ask** (RAG / GraphRAG toggle, numbered citations), **Graph** (neighbourhoo
 **AI cost**. Evaluation: [eval/README.md](eval/README.md). Ontology: [graph/ontology.md](graph/ontology.md). Prompts: `prompts/`.
 Optional: `Ai:AskMaxDistance` (refuse when the closest chunk is too far), `Ai:RerankTop` (model re-ranking of the top N chunks, 0 = off),
 `Ai:GraphLinkEdges` (LINKS_TO edges from the link table), `Ai:GraphLinkMaxDistance` (link questions to nodes by embedding).
-`scripts/eval-resolve-chunks.mjs` adds chunk ids to the gold evidence once the pages are indexed. `scripts/dump-db.sh` writes a database dump; `node scripts/export-merges.mjs` exports 20 entity merges for the hand check.
+`scripts/eval-resolve-chunks.mjs` adds chunk ids to the gold evidence once the pages are indexed. `scripts/dump-db.sh` writes `db/dump.sql` (no user or token rows); `node scripts/cost-report.mjs` writes `report/cost.md` from the ledger; the report skeleton is `report/report.md`; `node scripts/export-merges.mjs` exports 20 entity merges for the hand check.
 
 ## Layout
 
