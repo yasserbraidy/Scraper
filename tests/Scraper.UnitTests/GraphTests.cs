@@ -25,7 +25,7 @@ public class GraphTests
         Assert.False(Ontology.IsAllowed(EdgeTypes.RequiresSkill, NodeTypes.Skill, NodeTypes.Job));
         Assert.False(Ontology.IsAllowed(EdgeTypes.PostedBy, NodeTypes.Job, NodeTypes.Skill));
         Assert.False(Ontology.IsAllowed("KNOWS", NodeTypes.Job, NodeTypes.Company));
-        Assert.Equal(7, Ontology.EdgeTypeNames.Count); // six extracted types plus LINKS_TO from the link table
+        Assert.Equal(8, Ontology.EdgeTypeNames.Count); // seven extracted types (with HAS_SALARY) plus LINKS_TO from the link table
         Assert.True(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Company, NodeTypes.Job));
         Assert.False(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Skill, NodeTypes.Job));
         Assert.Equal(6, NodeTypes.All.Count); // Job, Company, Skill, Location, Category, Seniority
@@ -585,7 +585,7 @@ public class GraphTests
         var edgeTypes = edge.GetProperty("properties").GetProperty("type").GetProperty("enum").EnumerateArray().Select(e => e.GetString()).ToList();
 
         Assert.Equal(["Company", "Skill", "Location", "Category", "Seniority"], nodeTypes);
-        Assert.Equal(["POSTED_BY", "REQUIRES_SKILL", "LOCATED_IN", "IN_CATEGORY", "HAS_SENIORITY", "PART_OF"], edgeTypes);
+        Assert.Equal(["POSTED_BY", "REQUIRES_SKILL", "LOCATED_IN", "IN_CATEGORY", "HAS_SENIORITY", "PART_OF", "HAS_SALARY"], edgeTypes);
         Assert.DoesNotContain("LINKS_TO", edgeTypes);
         Assert.False(root.GetProperty("additionalProperties").GetBoolean());
         Assert.False(edge.GetProperty("additionalProperties").GetBoolean());
@@ -602,7 +602,7 @@ public class GraphTests
         await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
 
         Assert.Equal(ExtractionSchema.Build(), rig.Llm.LastRequest!.JsonSchema);
-        Assert.Equal("extract.v3", rig.Llm.LastRequest.PromptVersion);
+        Assert.Equal("extract.v4", rig.Llm.LastRequest.PromptVersion);
     }
 
     /// <summary>Seniority spellings collapse by alias (Sr and Senior are one level); candidates for the model check are only strict word-subsets.</summary>
@@ -665,22 +665,182 @@ public class GraphTests
 
     // --- company pages skipped; span comparison ---
 
-    /// <summary>A company profile page is not sent to the model: it is logged as skipped with the reason and its URL, and no edge from the model is stored.</summary>
+    private const string CompanyUrl = "https://weworkremotely.com/company/acme";
+    private static readonly ProposedNode CompanyPage = new(NodeTypes.Company, "Acme");
+    private const string HqText = "Acme is headquartered in Berlin. We have 41 open jobs. Pay: 50.000 - 60.000 EUR per year.";
+
+    private static string HqEdge(string source = "PAGE", string target = "n1", string span = "headquartered in Berlin", string type = "LOCATED_IN") =>
+        Output(new[] { new { @ref = "n1", type = "Location", name = "Berlin" } }, new[] { new { type, source, target, props = new { remote = (bool?)null }, span } });
+
+    /// <summary>A company profile page may yield exactly one edge: Company -LOCATED_IN-> Location (headquarters), with a verbatim quote.</summary>
     [Fact]
-    public async Task A_company_profile_is_skipped_without_a_model_call_and_logged_with_its_url()
+    public void A_company_page_yields_its_headquarters_with_a_verbatim_quote()
     {
-        const string url = "https://weworkremotely.com/company/acme";
-        var rig = new Rig(GoodOutput, url);
+        var result = OntologyValidator.Validate(HqEdge(), CompanyPage, HqText);
+
+        Assert.Empty(result.Rejections);
+        var edge = Assert.Single(result.Edges);
+        Assert.Equal((NodeTypes.Company, "Location", "LOCATED_IN"), (edge.Source.Type, edge.Target.Type, edge.EdgeType));
+    }
+
+    /// <summary>On a company page everything else is rejected: job counts, skills, categories, a location edge from another node, and a headquarters quote that is not in the text.</summary>
+    [Fact]
+    public void A_company_page_yields_nothing_but_the_headquarters()
+    {
+        var other = Output(
+            new[] { new { @ref = "n1", type = "Skill", name = "Rust" }, new { @ref = "n2", type = "Location", name = "Berlin" }, new { @ref = "n3", type = "Company", name = "Other Inc" } },
+            new[]
+            {
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { remote = (bool?)null }, span = "We have 41 open jobs" },
+                new { type = "LOCATED_IN", source = "n3", target = "n2", props = new { remote = (bool?)null }, span = "headquartered in Berlin" },
+                new { type = "LOCATED_IN", source = "PAGE", target = "n2", props = new { remote = (bool?)null }, span = "headquartered in Paris" }
+            });
+
+        var result = OntologyValidator.Validate(other, CompanyPage, HqText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal(3, result.Rejections.Count);
+        Assert.Contains(result.Rejections, r => r.Reason == "company_page_edge_not_allowed");
+    }
+
+    /// <summary>A company-to-location edge is only for company pages: on a job page the model may not state a company's location.</summary>
+    [Fact]
+    public void A_job_page_cannot_state_a_company_location()
+    {
+        var json = Output(
+            new[] { new { @ref = "n1", type = "Company", name = "Acme" }, new { @ref = "n2", type = "Location", name = "Berlin" } },
+            new[] { new { type = "LOCATED_IN", source = "n1", target = "n2", props = new { remote = (bool?)null }, span = "Based in Berlin" } });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("company_location_only_on_company_pages", Assert.Single(result.Rejections).Reason);
+    }
+
+    private const string SalaryText = "Salary: 50.000 - 60.000 EUR per year. Or $200k - $325k.";
+
+    private static string SalaryEdge(object props, string span) =>
+        Output(Array.Empty<object>(), new[] { new { type = "HAS_SALARY", source = "PAGE", target = "PAGE", props, span } });
+
+    /// <summary>A salary is stored as a property of the Job (min, max, currency, period) when its quote contains the amounts; "200k" shows 200000.</summary>
+    [Theory]
+    [InlineData("50.000 - 60.000 EUR per year", 50000, 60000, "eur", "year", "{\"currency\":\"EUR\",\"max\":60000,\"min\":50000,\"period\":\"year\"}")]
+    [InlineData("$200k - $325k", 200000, 325000, "USD", null, "{\"currency\":\"USD\",\"max\":325000,\"min\":200000}")]
+    public void A_salary_with_a_matching_quote_is_stored(string span, int min, int max, string currency, string? period, string expected)
+    {
+        var result = OntologyValidator.Validate(SalaryEdge(new { min, max, currency, period }, span), Page, SalaryText);
+
+        Assert.Empty(result.Rejections);
+        Assert.Equal(expected, Assert.Single(result.Edges).PropertiesJson);
+    }
+
+    /// <summary>A salary is rejected when the amount is not in the quote, the quote is not in the text, min is above max, no amount is given, or the amount is absurd.</summary>
+    [Theory]
+    [InlineData(70000, 80000, "50.000 - 60.000 EUR per year", "salary_not_in_span")]
+    [InlineData(50000, 60000, "50.000 - 60.000 EUR per month", "span_not_in_chunk")]
+    [InlineData(60000, 50000, "50.000 - 60.000 EUR per year", "salary_invalid")]
+    [InlineData(0, 0, "50.000 - 60.000 EUR per year", "salary_invalid")]
+    [InlineData(50000, 99999999, "50.000 - 60.000 EUR per year", "salary_invalid")]
+    public void A_salary_without_proof_is_rejected(int min, int max, string span, string reason)
+    {
+        var result = OntologyValidator.Validate(SalaryEdge(new { min, max, currency = "EUR", period = "year" }, span), Page, SalaryText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal(reason, Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>A salary needs at least one amount.</summary>
+    [Fact]
+    public void A_salary_without_any_amount_is_rejected()
+    {
+        var result = OntologyValidator.Validate(SalaryEdge(new { min = (int?)null, max = (int?)null, currency = "EUR", period = "year" }, "50.000 - 60.000 EUR per year"), Page, SalaryText);
+
+        Assert.Equal("salary_invalid", Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>A salary belongs to the page itself: from or to any other node it is rejected.</summary>
+    [Fact]
+    public void A_salary_edge_must_run_from_the_page_to_the_page()
+    {
+        var json = Output(
+            new[] { new { @ref = "n1", type = "Skill", name = "Rust" } },
+            new[] { new { type = "HAS_SALARY", source = "PAGE", target = "n1", props = new { min = 50000, max = 60000, currency = "EUR", period = "year" }, span = "50.000 - 60.000 EUR per year" } });
+
+        var result = OntologyValidator.Validate(json, Page, SalaryText);
+
+        Assert.Equal("endpoint_types_not_allowed", Assert.Single(result.Rejections).Reason);
+    }
+
+    private static string SeniorityEdge(string name) =>
+        Output(new[] { new { @ref = "n1", type = "Seniority", name } }, new[] { new { type = "HAS_SENIORITY", source = "PAGE", target = "n1", span = "five years of Rust" } });
+
+    /// <summary>The seniority vocabulary is closed: Junior, Mid, Senior, Lead, and the alias table's spellings of them (sr, entry level, principal) are accepted.</summary>
+    [Theory]
+    [InlineData("Junior")]
+    [InlineData("Mid")]
+    [InlineData("Senior")]
+    [InlineData("LEAD")]
+    [InlineData("Sr")]
+    [InlineData("Entry level")]
+    [InlineData("Principal")]
+    public void Seniority_names_of_the_closed_vocabulary_are_accepted(string name) =>
+        Assert.Single(OntologyValidator.Validate(SeniorityEdge(name), Page, ChunkText).Edges);
+
+    /// <summary>Anything else is not a level and is rejected with its own reason: job titles, departments, "Manager", "Director", "Founding".</summary>
+    [Theory]
+    [InlineData("Manager")]
+    [InlineData("Director")]
+    [InlineData("Founding")]
+    [InlineData("Creative Strategist")]
+    [InlineData("Commercial")]
+    public void Seniority_names_outside_the_vocabulary_are_rejected(string name)
+    {
+        var result = OntologyValidator.Validate(SeniorityEdge(name), Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("seniority_not_in_vocabulary", Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>A company profile is read by the model for its headquarters only: a Location edge is stored, a skill edge is rejected, and the page is no longer skipped.</summary>
+    [Fact]
+    public async Task A_company_profile_is_extracted_for_its_headquarters_only()
+    {
+        var reply = Output(
+            new[] { new { @ref = "n1", type = "Location", name = "Berlin" }, new { @ref = "n2", type = "Skill", name = "Rust" } },
+            new[]
+            {
+                new { type = "LOCATED_IN", source = "PAGE", target = "n1", props = new { remote = (bool?)null }, span = "Based in Berlin" },
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n2", props = new { remote = (bool?)null }, span = "five years of Rust" }
+            });
+        var rig = new Rig(reply, CompanyUrl);
 
         await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
 
         var (_, edges, logs) = Assert.Single(rig.Graph.Applied);
-        Assert.Equal(0, rig.Llm.Calls);
-        Assert.DoesNotContain(edges, e => e.EdgeType != EdgeTypes.LinksTo);
-        var log = Assert.Single(logs);
-        Assert.Equal("skipped", log.Status);
-        Assert.Contains("company profile", log.Error);
-        Assert.Contains(url, log.Error);
+        Assert.True(rig.Llm.Calls > 0);
+        var hq = Assert.Single(edges, e => e.EdgeType == EdgeTypes.LocatedIn);
+        Assert.Equal((NodeTypes.Company, NodeTypes.Location), (hq.Source.Type, hq.Target.Type));
+        Assert.DoesNotContain(edges, e => e.EdgeType == EdgeTypes.RequiresSkill);
+        Assert.Contains(logs, l => l.Status == "rejected" && l.Error!.StartsWith("endpoint_types_not_allowed", StringComparison.Ordinal));
+        Assert.DoesNotContain(logs, l => l.Status == "skipped");
+    }
+
+    /// <summary>The graph's facts show a salary as one readable fact with its quote, not as a Job-to-Job link.</summary>
+    [Fact]
+    public void A_salary_edge_becomes_a_readable_fact()
+    {
+        var job = Guid.NewGuid();
+        var chunk = Guid.NewGuid();
+        var sub = new SubgraphDto(
+            [new GraphNodeDto(job, "Job", "Rust dev", 0)],
+            [new GraphEdgeDto(Guid.NewGuid(), job, job, "HAS_SALARY", "{\"currency\":\"EUR\",\"max\":60000,\"min\":50000,\"period\":\"year\"}", 1, [new GraphEvidenceDto(chunk, "https://a.test/job", "50.000 - 60.000 EUR per year")])],
+            [job]);
+
+        var (sources, _) = GraphFacts.ToSources(sub);
+
+        var fact = Assert.Single(sources);
+        Assert.Contains("salary 50000 - 60000 EUR per year", fact.Text);
+        Assert.Contains("50.000 - 60.000 EUR per year", fact.Text);
     }
 
     private static int AcceptedEdges(string span, string chunk = ChunkText) =>

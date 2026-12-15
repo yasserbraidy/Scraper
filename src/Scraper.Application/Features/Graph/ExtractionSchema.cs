@@ -24,8 +24,16 @@ public static class ExtractionSchema
         {
             ["type"] = "object",
             ["additionalProperties"] = false,
-            ["required"] = new JsonArray("kind", "remote"),
-            ["properties"] = new JsonObject { ["kind"] = kind, ["remote"] = Nullable("boolean", "null") }
+            ["required"] = new JsonArray("kind", "remote", "min", "max", "currency", "period"),
+            ["properties"] = new JsonObject
+            {
+                ["kind"] = kind,
+                ["remote"] = Nullable("boolean", "null"),
+                ["min"] = Nullable("number", "null"),
+                ["max"] = Nullable("number", "null"),
+                ["currency"] = Nullable("string", "null"),
+                ["period"] = new JsonObject { ["type"] = new JsonArray("string", "null"), ["enum"] = new JsonArray([.. Ontology.SalaryPeriods.Select(v => (JsonNode?)v), null]) }
+            }
         };
         var node = new JsonObject
         {

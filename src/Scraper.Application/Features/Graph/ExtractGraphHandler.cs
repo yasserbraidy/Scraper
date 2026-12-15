@@ -40,8 +40,8 @@ public static class GraphPageKind
 
 /// <summary>
 /// Job <see cref="AiJobType.ExtractGraph"/>: turns the chunks of a page version into graph edges. The page's own node and the
-/// company field of Phase 1 are mapped directly (no model call); the model only reads the text for skills, places and
-/// categories. Everything the model returns is validated against the ontology and rejected if invalid. Idempotent: the version's
+/// company field of Phase 1 are mapped directly (no model call); the model only reads the text for skills, places, categories,
+/// seniority and salary of a posting, and the headquarters of a company profile (nothing else is taken from those pages). Everything the model returns is validated against the ontology and rejected if invalid. Idempotent: the version's
 /// evidence is replaced, and calls are cached by chunk content and prompt version.
 /// </summary>
 public sealed class ExtractGraphHandler(
@@ -52,7 +52,7 @@ public sealed class ExtractGraphHandler(
     IOptions<AiOptions> options,
     ILogger<ExtractGraphHandler> logger) : IAiJobHandler
 {
-    public const string PromptVersion = "extract.v3";
+    public const string PromptVersion = "extract.v4";
     private const int MaxChunksPerVersion = 12;
     private static readonly string JsonSchema = ExtractionSchema.Build();
 
@@ -97,16 +97,6 @@ public sealed class ExtractGraphHandler(
         if (options.Value.GraphLinkEdges && source.Links is { Count: > 0 })
         {
             edges.AddRange(LinkEdges.Build(source, pageType, page, rows[0]));
-        }
-
-        if (pageType == NodeTypes.Company)
-        {
-            // The ontology has no edge that starts at a Company, so a model could only propose edges the validator must reject.
-            // No model call is made; the page stays searchable by RAG. Link edges (not model output) are still stored.
-            logs.Add(new GraphLogWrite(null, "skipped", $"company profile page: no ontology edge starts at a Company ({source.Url})"));
-            await graph.ApplyVersionAsync(job.PageVersionId, edges, logs, ct);
-            logger.LogInformation("Skipped model extraction for company profile {Url} ({Edges} link edges)", source.Url, edges.Count);
-            return;
         }
 
         var system = PromptTemplates.Load(PromptVersion);

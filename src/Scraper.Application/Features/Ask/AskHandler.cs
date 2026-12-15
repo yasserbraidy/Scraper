@@ -182,13 +182,38 @@ public static class GraphFacts
             }
 
             var props = edge.Properties is { Length: > 2 } ? $" {edge.Properties}" : string.Empty;
-            var fact = $"{from.Type} \"{from.Name}\" -[{edge.Type}{props}]-> {to.Type} \"{to.Name}\"";
+            var fact = edge.Type == EdgeTypes.HasSalary
+                ? $"{from.Type} \"{from.Name}\" has salary {SalaryFormat.Text(edge.Properties)}"
+                : $"{from.Type} \"{from.Name}\" -[{edge.Type}{props}]-> {to.Type} \"{to.Name}\"";
             var id = $"S{sources.Count + 1}";
             sources.Add(new AnswerSource(id, evidence.ChunkId, "graph", evidence.Url, fact, $"{fact}. Evidence: {evidence.Span}"));
             dtos.Add(new SourceDto(id, sources.Count, evidence.Url, "graph", fact, 1.0 / (1 + edge.Depth)));
         }
 
         return (sources, dtos);
+    }
+}
+
+/// <summary>Turns the stored salary properties into text for the answer prompt: "50000 - 60000 EUR per year".</summary>
+public static class SalaryFormat
+{
+    public static string Text(string propertiesJson)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(propertiesJson);
+            var root = doc.RootElement;
+            string? Part(string name) => root.TryGetProperty(name, out var v) ? (v.ValueKind == JsonValueKind.Number ? v.GetRawText() : v.GetString()) : null;
+            var min = Part("min");
+            var max = Part("max");
+            var range = min is not null && max is not null && min != max ? $"{min} - {max}" : min ?? max ?? "(amount not stated)";
+            var text = $"{range} {Part("currency")}".Trim();
+            return Part("period") is { } period ? $"{text} per {period}" : text;
+        }
+        catch (JsonException)
+        {
+            return "(unreadable)";
+        }
     }
 }
 

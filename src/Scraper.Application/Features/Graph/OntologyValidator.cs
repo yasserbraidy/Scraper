@@ -94,9 +94,26 @@ public static class OntologyValidator
                     {
                         rejections.Add(new Rejection("endpoint_types_not_allowed", $"{label} ({s.Type} -> {t.Type})"));
                     }
+                    else if (page.Type == NodeTypes.Company && !(source == PageRef && Ontology.IsAllowedOnCompanyPage(type, s.Type, t.Type)))
+                    {
+                        // A company profile page yields one thing only: its headquarters. No job counts, no other edge.
+                        rejections.Add(new Rejection("company_page_edge_not_allowed", label));
+                    }
+                    else if (page.Type == NodeTypes.Job && type == EdgeTypes.LocatedIn && s.Type == NodeTypes.Company)
+                    {
+                        rejections.Add(new Rejection("company_location_only_on_company_pages", label));
+                    }
+                    else if (t.Type == NodeTypes.Seniority && !Ontology.IsSeniorityLevel(t.Name))
+                    {
+                        rejections.Add(new Rejection("seniority_not_in_vocabulary", $"{label} ('{t.Name}')"));
+                    }
                     else if (span.Length < 3 || !normalizedChunk.Contains(Squash(span), StringComparison.Ordinal))
                     {
                         rejections.Add(new Rejection("span_not_in_chunk", label));
+                    }
+                    else if (type == EdgeTypes.HasSalary && SalaryProblem(e, span) is { } problem)
+                    {
+                        rejections.Add(new Rejection(problem, label));
                     }
                     else
                     {
@@ -121,18 +138,58 @@ public static class OntologyValidator
                     continue;
                 }
 
-                if (name == "kind" && v.ValueKind == JsonValueKind.String && v.GetString() is "required" or "nice_to_have")
+                switch (name)
                 {
-                    props[name] = v.GetString()!;
-                }
-                else if (name == "remote" && v.ValueKind is JsonValueKind.True or JsonValueKind.False)
-                {
-                    props[name] = v.GetBoolean();
+                    case "kind" when v.ValueKind == JsonValueKind.String && v.GetString() is "required" or "nice_to_have":
+                        props[name] = v.GetString()!;
+                        break;
+                    case "remote" when v.ValueKind is JsonValueKind.True or JsonValueKind.False:
+                        props[name] = v.GetBoolean();
+                        break;
+                    case "min" or "max" when v.ValueKind == JsonValueKind.Number && v.TryGetDecimal(out var amount):
+                        props[name] = amount;
+                        break;
+                    case "currency" when v.ValueKind == JsonValueKind.String && IsCurrency(v.GetString()):
+                        props[name] = v.GetString()!.ToUpperInvariant();
+                        break;
+                    case "period" when v.ValueKind == JsonValueKind.String && Ontology.SalaryPeriods.Contains(v.GetString() ?? string.Empty):
+                        props[name] = v.GetString()!;
+                        break;
                 }
             }
         }
 
         return JsonSerializer.Serialize(props);
+    }
+
+    private const decimal MaxSalary = 10_000_000m;
+
+    private static bool IsCurrency(string? code) => code is { Length: 3 } && code.All(char.IsAsciiLetter);
+
+    private static decimal? Amount(JsonElement edge, string name) =>
+        edge.TryGetProperty("props", out var p) && p.ValueKind == JsonValueKind.Object && p.TryGetProperty(name, out var v)
+        && v.ValueKind == JsonValueKind.Number && v.TryGetDecimal(out var d) ? d : null;
+
+    /// <summary>
+    /// A salary is accepted only with a quote that shows it: at least one amount, in range, min not above max, and every amount's
+    /// digits must occur in the quote (separators and currency signs ignored; "200k" shows 200000). Null when fine, else the rejection reason.
+    /// </summary>
+    private static string? SalaryProblem(JsonElement edge, string span)
+    {
+        var min = Amount(edge, "min");
+        var max = Amount(edge, "max");
+        if ((min is null && max is null) || min is <= 0 or > MaxSalary || max is <= 0 or > MaxSalary || (min is not null && max is not null && min > max))
+        {
+            return "salary_invalid";
+        }
+
+        var digits = new string(span.Where(char.IsAsciiDigit).ToArray());
+        bool Shown(decimal? amount) =>
+            amount is null
+            || (amount == decimal.Truncate(amount.Value)
+                && (digits.Contains(((long)amount.Value).ToString(global::System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)
+                    || (amount.Value % 1000 == 0 && digits.Contains(((long)(amount.Value / 1000)).ToString(global::System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal))));
+        return Shown(min) && Shown(max) ? null : "salary_not_in_span";
     }
 
     private static string Str(JsonElement e, string name) =>
