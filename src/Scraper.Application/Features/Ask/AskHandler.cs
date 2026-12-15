@@ -41,6 +41,7 @@ public sealed class AskValidator : AbstractValidator<AskCommand>
 /// </summary>
 public sealed class AskHandler(
     HybridSearchService search,
+    Reranker reranker,
     IGraphRepository graph,
     IOptions<AiOptions> options,
     AiGateway gateway,
@@ -64,6 +65,22 @@ public sealed class AskHandler(
         {
             var o = options.Value;
             var seeds = await graph.LinkEntitiesAsync(EntityResolver.NormalizeText(question), 6, ct);
+            var linkedBy = "entities";
+            if (seeds.Count == 0 && o.GraphLinkMaxDistance > 0)
+            {
+                // No node name occurs in the question: fall back to meaning (node embeddings). A failed embedding is just "no link".
+                try
+                {
+                    var q = (await gateway.EmbedAsync([question], AiPurpose.Ask, null, ct))[0];
+                    seeds = await graph.LinkByVectorAsync(q, o.GraphLinkMaxDistance, 4, ct);
+                    linkedBy = "embedding";
+                }
+                catch (AiProviderException ex)
+                {
+                    logger.LogWarning("The question could not be embedded for graph linking: {Message}", ex.Message);
+                }
+            }
+
             if (seeds.Count == 0)
             {
                 return new AskDto("graph", question, false, Refusal, [], [], new AskStatsDto("graph:no-entity-found", 0, 0, false, string.Empty));
@@ -71,15 +88,16 @@ public sealed class AskHandler(
 
             subgraph = await graph.TraverseAsync(seeds.Select(s => s.Id).ToList(), request.Depth ?? o.GraphMaxDepth, Math.Max(o.GraphMaxFacts, 1), ct);
             (sources, sourceDtos) = GraphFacts.ToSources(subgraph);
-            retrieval = $"graph:{seeds.Count}-entities";
+            retrieval = $"graph:{seeds.Count}-{linkedBy}";
         }
         else
         {
             var retrieved = await search.SearchAsync(question, site, TopK, diversifySites: true, ct);
-            sources = retrieved.Hits
+            var hits = options.Value.RerankTop > 0 ? await reranker.RerankAsync(question, retrieved.Hits, options.Value.RerankTop, ct) : retrieved.Hits;
+            sources = hits
                 .Select((h, i) => new AnswerSource($"S{i + 1}", h.Chunk.ChunkId, h.Chunk.SiteKey, h.Chunk.Url, h.Chunk.HeadingPath, h.Chunk.Text))
                 .ToList();
-            sourceDtos = retrieved.Hits.Select((h, i) => new SourceDto($"S{i + 1}", i + 1, h.Chunk.Url, h.Chunk.SiteKey, h.Chunk.HeadingPath, h.Fused)).ToList();
+            sourceDtos = hits.Select((h, i) => new SourceDto($"S{i + 1}", i + 1, h.Chunk.Url, h.Chunk.SiteKey, h.Chunk.HeadingPath, h.Fused)).ToList();
             retrieval = retrieved.VectorUsed ? "hybrid" : "keyword-only";
 
             // Nothing in the corpus is close to the question: say so instead of letting the model improvise from weak matches.
