@@ -4,6 +4,7 @@ import { splitAnswer } from '../../domain/answer';
 import type { AskMode } from '../../domain/models';
 import { Badge, ErrorBox, Icon, Loading, PageHeader } from '../components/common';
 import { GraphView } from '../components/GraphView';
+import { evidencePath } from '../../domain/graphElements';
 
 export function AskPage() {
   const [question, setQuestion] = useState('');
@@ -106,6 +107,24 @@ export function AskPage() {
             <>
               <h3>Subgraph used</h3>
               <GraphView graph={result.subgraph} />
+              <h3>Evidence path</h3>
+              <ol className="evidence-path">
+                {evidencePath(result.subgraph).map(({ edge, from, to }) => (
+                  <li key={edge.id}>
+                    <strong>
+                      {from} — {edge.type} → {to}
+                    </strong>
+                    {edge.evidence.map((ev) => (
+                      <span key={ev.chunkId}>
+                        <a href={ev.url} target="_blank" rel="noreferrer">
+                          {ev.url}
+                        </a>
+                        <q>{ev.span}</q>
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ol>
             </>
           )}
           <details>
