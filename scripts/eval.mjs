@@ -2,13 +2,13 @@
 //
 // For every question in eval/questions.json it calls POST /api/v1/ask and reports
 //   Recall@5 (expected source pages found in the first 5 retrieved), answer correctness (LLM judge, POST /api/v1/eval/judge)
-//   and the refusal rate on the unanswerable questions. Results go to eval/results.<mode>.json; --sample N also writes
+//   and the refusal rate on the unanswerable questions. Results go to eval/results.<mode>.json and, with every mode run so far side by side per category, to eval/results.json; --sample N also writes
 //   eval/handcheck.<mode>.md with N random answers to grade by hand (the judge is checked against the human).
 //
 // Credentials come from the environment only (EVAL_EMAIL/EVAL_PASSWORD, or SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD); this
 // script never reads .env or any key file. API_URL defaults to http://localhost:8080.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { recallAtK, summarize, sample, pct } from './eval-metrics.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { recallAtK, summarize, sample, pct, combine } from './eval-metrics.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : (args[i + 1] ?? true); };
@@ -71,6 +71,14 @@ for (const q of questions) {
 
 const summary = summarize(results);
 writeFileSync(new URL(`../eval/results.${mode}.json`, import.meta.url), JSON.stringify({ mode, ranAt: new Date().toISOString(), summary, results }, null, 2));
+// eval/results.json: whichever modes have been run so far, side by side, per category and per question.
+const runs = {};
+for (const m of ['rag', 'graph']) {
+  const f = new URL(`../eval/results.${m}.json`, import.meta.url);
+  if (existsSync(f)) runs[m] = JSON.parse(readFileSync(f, 'utf8'));
+}
+writeFileSync(new URL('../eval/results.json', import.meta.url), JSON.stringify(combine(runs), null, 2) + '\n');
+
 console.log(`\nMode ${mode}: ${summary.n} questions`);
 console.log(`Recall@5          ${pct(summary.recallAt5)}`);
 console.log(`Correctness       ${pct(summary.correctness)} (judge)`);

@@ -75,3 +75,34 @@ export function sample(items, n, seed = 17) {
 }
 
 export const pct = (v) => (v === null || v === undefined ? 'n/a' : `${(v * 100).toFixed(1)}%`);
+
+/**
+ * Puts the per-mode runs side by side: { modes: {rag, graph: summary}, byCategory: {cat: {n, rag, graph}}, questions: [...] }.
+ * `runs` is { rag?: {ranAt, summary, results}, graph?: {...} }; a mode that was not run is simply absent.
+ */
+export function combine(runs) {
+  const modes = Object.keys(runs);
+  const cats = [...new Set(modes.flatMap((m) => Object.keys(runs[m].summary.byCategory)))];
+  const pick = (c) => ({ recallAt5: c?.recallAt5 ?? null, correctness: c?.correctness ?? null, groundedness: c?.groundedness ?? null, refusalRate: c?.refusalRate ?? null });
+  const byCategory = Object.fromEntries(cats.map((cat) => [cat, {
+    n: Math.max(...modes.map((m) => runs[m].summary.byCategory[cat]?.n ?? 0)),
+    ...Object.fromEntries(modes.map((m) => [m, pick(runs[m].summary.byCategory[cat])])),
+  }]));
+  const ids = [...new Set(modes.flatMap((m) => runs[m].results.map((r) => r.id)))];
+  const questions = ids.map((id) => {
+    const first = modes.map((m) => runs[m].results.find((r) => r.id === id)).find(Boolean);
+    return {
+      id, category: first.category, question: first.question, expectedAnswer: first.expectedAnswer, goldStatus: first.goldStatus,
+      ...Object.fromEntries(modes.map((m) => {
+        const r = runs[m].results.find((x) => x.id === id);
+        return [m, r && { answered: r.answered, answer: r.answer, citations: r.citations ?? [], recall: r.recall, correct: r.correct, grounded: r.grounded ?? null, error: r.error }];
+      })),
+    };
+  });
+  return {
+    ranAt: Object.fromEntries(modes.map((m) => [m, runs[m].ranAt])),
+    modes: Object.fromEntries(modes.map((m) => [m, runs[m].summary])),
+    byCategory,
+    questions,
+  };
+}

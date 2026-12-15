@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normUrl, recallAtK, summarize, sample, mean } from './eval-metrics.mjs';
+import { normUrl, recallAtK, summarize, sample, mean, combine } from './eval-metrics.mjs';
 
 test('normUrl ignores fragments, trailing slashes and host case', () => {
   assert.equal(normUrl('https://Example.com/a/b/#x'), normUrl('https://example.com/a/b'));
@@ -63,4 +63,16 @@ test('eval/questions.json has the required mix of 30 questions', () => {
     assert.equal(q.gold_status, 'needs human check', `${q.id} gold answer must be marked`);
     assert.ok(q.category === 'unanswerable' || q.source_urls.length > 0, `${q.id} needs source urls`);
   }
+});
+
+test('combine puts the modes side by side per category and per question', () => {
+  const run = (answered, correct) => {
+    const results = [{ id: 'q1', category: 'single-fact', question: 'Q', expected: true, answered, recall: 1, correct, grounded: true, citations: [] }];
+    return { ranAt: 't', summary: summarize(results), results };
+  };
+  const all = combine({ rag: run(true, true), graph: run(false, false) });
+  assert.equal(all.byCategory['single-fact'].rag.correctness, 1);
+  assert.equal(all.byCategory['single-fact'].graph.correctness, 0);
+  assert.equal(all.questions[0].graph.answered, false);
+  assert.deepEqual(Object.keys(combine({ rag: run(true, true) }).modes), ['rag']);
 });
