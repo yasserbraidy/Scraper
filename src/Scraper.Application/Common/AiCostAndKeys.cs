@@ -23,11 +23,30 @@ public static class AiCost
     /// <returns>The cost in US dollars, or null when the model has no configured price (the caller reports it).</returns>
     public static decimal? TryCompute(AiOptions options, string model, int inputTokens, int outputTokens)
     {
-        if (!options.Prices.TryGetValue(model, out var price))
+        var price = FindPrice(options, model);
+        if (price is null)
         {
             return null;
         }
 
         return (inputTokens * price.InputPerMillion + outputTokens * price.OutputPerMillion) / 1_000_000m;
+    }
+
+    /// <summary>
+    /// The configured price of a model. Providers answer with a dated snapshot name ("gpt-4o-mini-2024-07-18") for a configured
+    /// "gpt-4o-mini", so when there is no exact entry the longest configured name that the model name extends with "-" is used.
+    /// </summary>
+    public static ModelPrice? FindPrice(AiOptions options, string model)
+    {
+        if (options.Prices.TryGetValue(model, out var exact))
+        {
+            return exact;
+        }
+
+        var best = options.Prices.Keys
+            .Where(k => model.StartsWith(k + "-", StringComparison.Ordinal))
+            .OrderByDescending(k => k.Length)
+            .FirstOrDefault();
+        return best is null ? null : options.Prices[best];
     }
 }

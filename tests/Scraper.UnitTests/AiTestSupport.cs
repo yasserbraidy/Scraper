@@ -45,6 +45,11 @@ internal sealed class FakeLlmClient : ILlmClient
     public string? LastModel { get; private set; }
     public Exception? Throw { get; set; }
 
+    /// <summary>What the provider says the model is called in its reply (real providers answer with a dated snapshot name).</summary>
+    public string ModelSuffix { get; set; } = string.Empty;
+
+    public string Reply { get; set; } = "{\"ok\":true}";
+
     public Task<LlmResponse> CompleteAsync(LlmRequest request, string model, CancellationToken ct)
     {
         Calls++;
@@ -54,7 +59,7 @@ internal sealed class FakeLlmClient : ILlmClient
             throw Throw;
         }
 
-        return Task.FromResult(new LlmResponse("{\"ok\":true}", 1000, 200, model));
+        return Task.FromResult(new LlmResponse(Reply, 1000, 200, model + ModelSuffix));
     }
 }
 

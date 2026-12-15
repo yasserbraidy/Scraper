@@ -173,4 +173,63 @@ public class AiGatewayTests
         Assert.Equal(1_000m * 1m / 1_000_000m + 500m * 2m / 1_000_000m, AiCost.TryCompute(options, "chat-x", 1_000, 500));
         Assert.Null(AiCost.TryCompute(options, "unknown-model", 1_000, 500));
     }
+
+    /// <summary>A provider that answers with a dated snapshot name still gets the configured price, not zero cost.</summary>
+    [Fact]
+    public async Task A_dated_model_name_in_the_reply_is_priced_like_the_configured_model()
+    {
+        var rig = Build();
+        rig.Llm.ModelSuffix = "-2024-07-18";
+
+        await rig.Gateway.CompleteAsync(new LlmRequest("s", "u", false, 100, "v1"), LlmRole.Chat, AiPurpose.Ask, null, CancellationToken.None);
+
+        Assert.Equal(1000m * 1m / 1_000_000m + 200m * 2m / 1_000_000m, rig.Usage.Rows.Single().CostUsd);
+        Assert.NotNull(AiCost.FindPrice(Options(), "chat-x-2024-07-18"));
+        Assert.Null(AiCost.FindPrice(Options(), "chat-xyz"));
+        Assert.Null(AiCost.FindPrice(Options(), "other-2024"));
+    }
+
+    /// <summary>The longest configured name wins when two are a prefix of the reply's model name.</summary>
+    [Fact]
+    public void The_most_specific_configured_price_is_used()
+    {
+        var options = Options();
+        options.Prices["chat-x-mini"] = new ModelPrice { InputPerMillion = 9m };
+
+        Assert.Equal(9m, AiCost.FindPrice(options, "chat-x-mini-2024-01-01")!.InputPerMillion);
+        Assert.Equal(1m, AiCost.FindPrice(options, "chat-x-2024-01-01")!.InputPerMillion);
+    }
+
+    /// <summary>Text that is not valid JSON (a reply cut off at the token limit) is wrapped for the jsonb cache column, and unwrapped unchanged; valid JSON is stored as it is.</summary>
+    [Fact]
+    public void Cache_payloads_that_are_not_json_survive_a_round_trip()
+    {
+        const string cutOff = "{\"nodes\": [{\"ref\": \"n1\", \"type\": \"Sk";
+        var wrapped = AiCachePayload.Wrap(cutOff);
+
+        using var doc = System.Text.Json.JsonDocument.Parse(wrapped); // valid JSON now
+        Assert.Equal(cutOff, AiCachePayload.Unwrap(wrapped));
+        Assert.Equal("{\"a\":1}", AiCachePayload.Wrap("{\"a\":1}"));
+        Assert.Equal("{\"a\":1}", AiCachePayload.Unwrap("{\"a\":1}"));
+        Assert.Equal("plain text", AiCachePayload.Unwrap(AiCachePayload.Wrap("plain text")));
+        const string looksWrapped = "{\"$raw\":\"x\"}";
+        Assert.Equal(looksWrapped, AiCachePayload.Unwrap(AiCachePayload.Wrap(looksWrapped)));
+    }
+
+    /// <summary>A reply that is not JSON is cached in wrapped form and the second call returns the identical text from the cache.</summary>
+    [Fact]
+    public async Task A_non_json_reply_is_cached_and_served_back_unchanged()
+    {
+        var rig = Build();
+        rig.Llm.Reply = "{\"truncated\": [1, 2";
+        var request = new LlmRequest("s", "u", true, 100, "v1");
+
+        var first = await rig.Gateway.CompleteAsync(request, LlmRole.Chat, AiPurpose.Ask, null, CancellationToken.None);
+        var second = await rig.Gateway.CompleteAsync(request, LlmRole.Chat, AiPurpose.Ask, null, CancellationToken.None);
+
+        Assert.Equal(1, rig.Llm.Calls);
+        Assert.True(second.CacheHit);
+        Assert.Equal(first.Text, second.Text);
+        using var doc = System.Text.Json.JsonDocument.Parse(rig.Cache.Entries.Values.Single().Payload);
+    }
 }

@@ -120,7 +120,7 @@ public sealed class AiGateway(
         {
             await usage.RecordAsync(
                 AiUsage.Create(clock.GetUtcNow(), AiOperation.Chat, purpose, model, hit.InputTokens, hit.OutputTokens, 0m, true, key, jobId, 0), ct);
-            return new CompletionResult(hit.Payload, true, model);
+            return new CompletionResult(AiCachePayload.Unwrap(hit.Payload), true, model);
         }
 
         await GuardAsync(ct);
@@ -139,7 +139,7 @@ public sealed class AiGateway(
 
         var cost = PriceOrWarn(response.Model, response.InputTokens, response.OutputTokens);
         await cache.AddIfAbsentAsync(
-            AiCacheEntry.Create(key, AiOperation.Chat, model, response.Text, response.InputTokens, response.OutputTokens, clock.GetUtcNow()), ct);
+            AiCacheEntry.Create(key, AiOperation.Chat, model, AiCachePayload.Wrap(response.Text), response.InputTokens, response.OutputTokens, clock.GetUtcNow()), ct);
         await usage.RecordAsync(
             AiUsage.Create(clock.GetUtcNow(), AiOperation.Chat, purpose, response.Model, response.InputTokens, response.OutputTokens, cost, false, key, jobId, (int)sw.ElapsedMilliseconds), ct);
         return new CompletionResult(response.Text, false, response.Model);

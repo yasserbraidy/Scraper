@@ -25,7 +25,12 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     private sealed record MergeRow(string Type, string Node, string Merged, string Rule);
     private sealed record VersionRow(Guid PageVersionId, string SiteKey, string Url);
 
-    public async Task ApplyVersionAsync(Guid pageVersionId, IReadOnlyList<GraphEdgeWrite> edges, IReadOnlyList<GraphLogWrite> logs, CancellationToken ct)
+    // The context uses a retrying execution strategy, which refuses a transaction opened outside it: the whole unit of work runs
+    // inside the strategy (and is retried as a whole after a transient failure).
+    public Task ApplyVersionAsync(Guid pageVersionId, IReadOnlyList<GraphEdgeWrite> edges, IReadOnlyList<GraphLogWrite> logs, CancellationToken ct) =>
+        db.Database.CreateExecutionStrategy().ExecuteAsync(() => ApplyVersionCoreAsync(pageVersionId, edges, logs, ct));
+
+    private async Task ApplyVersionCoreAsync(Guid pageVersionId, IReadOnlyList<GraphEdgeWrite> edges, IReadOnlyList<GraphLogWrite> logs, CancellationToken ct)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock({WriteLock})", ct);
@@ -102,7 +107,10 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
         await tx.CommitAsync(ct);
     }
 
-    public async Task PruneAsync(CancellationToken ct)
+    public Task PruneAsync(CancellationToken ct) =>
+        db.Database.CreateExecutionStrategy().ExecuteAsync(() => PruneInTransactionAsync(ct));
+
+    private async Task PruneInTransactionAsync(CancellationToken ct)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock({WriteLock})", ct);
