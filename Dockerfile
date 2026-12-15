@@ -24,6 +24,7 @@ RUN mkdir -p /src/config && touch /src/config/sites.json /src/config/sites.local
 RUN for p in Api Worker Migrator TestSite; do dotnet restore src/Scraper.$p/Scraper.$p.csproj; done
 COPY src/ src/
 COPY config/ config/
+COPY prompts/ prompts/
 COPY --from=client-build /client/build src/Scraper.Client/build
 RUN dotnet publish src/Scraper.Api/Scraper.Api.csproj -c Release --no-restore -p:SkipClientBuild=true -o /out/api \
  && dotnet publish src/Scraper.Worker/Scraper.Worker.csproj -c Release --no-restore -o /out/worker \

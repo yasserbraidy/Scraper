@@ -12,6 +12,11 @@
     <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Prompt templates live in the repository (prompts/) and travel inside the assembly, so every image has them. -->
+    <EmbeddedResource Include="..\..\prompts\*.md" LogicalName="prompts/%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
