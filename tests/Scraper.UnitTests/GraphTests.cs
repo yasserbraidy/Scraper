@@ -1,0 +1,430 @@
+using System.Text.Json;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using Scraper.Application.Abstractions;
+using Scraper.Application.Common;
+using Scraper.Application.Features.Ai;
+using Scraper.Application.Features.Ask;
+using Scraper.Application.Features.Graph;
+using Scraper.Domain.Documents;
+using Scraper.Domain.Entities;
+using Scraper.Domain.Enums;
+using Scraper.Domain.Graph;
+
+namespace Scraper.UnitTests;
+
+public class GraphTests
+{
+    // --- ontology ---
+
+    /// <summary>Only the six edge types of the ontology exist, each between its own endpoint types and in one direction.</summary>
+    [Fact]
+    public void The_ontology_allows_only_declared_edges_between_declared_endpoints()
+    {
+        Assert.True(Ontology.IsAllowed(EdgeTypes.RequiresSkill, NodeTypes.Job, NodeTypes.Skill));
+        Assert.False(Ontology.IsAllowed(EdgeTypes.RequiresSkill, NodeTypes.Skill, NodeTypes.Job));
+        Assert.False(Ontology.IsAllowed(EdgeTypes.PostedBy, NodeTypes.Job, NodeTypes.Skill));
+        Assert.False(Ontology.IsAllowed("KNOWS", NodeTypes.Job, NodeTypes.Company));
+        Assert.Equal(6, Ontology.EdgeTypeNames.Count);
+        Assert.Equal(5, NodeTypes.All.Count);
+    }
+
+    // --- validator ---
+
+    private static readonly ProposedNode Page = new(NodeTypes.Job, "Rust dev");
+    private const string ChunkText = "We need five years of Rust and experience with Kubernetes. Based in Berlin, remote friendly.";
+
+    private static string Output(object nodes, object edges) => JsonSerializer.Serialize(new { nodes, edges });
+
+    /// <summary>A well-formed output with verbatim spans becomes validated edges with their allowed properties.</summary>
+    [Fact]
+    public void Valid_output_becomes_edges_with_properties()
+    {
+        var json = Output(
+            new[] { new { @ref = "n1", type = "Skill", name = "Kubernetes" }, new { @ref = "n2", type = "Location", name = "Berlin" } },
+            new object[]
+            {
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { kind = "required", junk = 1 }, span = "experience with Kubernetes" },
+                new { type = "LOCATED_IN", source = "PAGE", target = "n2", props = new { remote = true }, span = "Based in Berlin, remote friendly" }
+            });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Empty(result.Rejections);
+        Assert.Equal(2, result.Edges.Count);
+        Assert.Equal("{\"kind\":\"required\"}", result.Edges[0].PropertiesJson);
+        Assert.Equal("{\"remote\":true}", result.Edges[1].PropertiesJson);
+        Assert.Same(Page, result.Edges[0].Source);
+    }
+
+    /// <summary>Free-form edge types, wrong endpoint types and unknown node types are rejected, never stored.</summary>
+    [Fact]
+    public void Free_form_types_and_wrong_endpoints_are_rejected()
+    {
+        var json = Output(
+            new object[]
+            {
+                new { @ref = "n1", type = "Skill", name = "Rust" },
+                new { @ref = "n2", type = "Person", name = "Dana" },
+                new { @ref = "n3", type = "Job", name = "Other job" }
+            },
+            new object[]
+            {
+                new { type = "LOVES", source = "PAGE", target = "n1", span = "five years of Rust" },
+                new { type = "POSTED_BY", source = "PAGE", target = "n1", span = "five years of Rust" },
+                new { type = "REQUIRES_SKILL", source = "n1", target = "PAGE", span = "five years of Rust" },
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n2", span = "five years of Rust" }
+            });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal(
+            ["unknown_node_type", "unknown_node_type", "unknown_edge_type", "endpoint_types_not_allowed", "endpoint_types_not_allowed", "unknown_node_ref"],
+            result.Rejections.Select(r => r.Reason));
+    }
+
+    /// <summary>An edge whose span is not a verbatim part of the chunk is rejected, so nothing in the graph lacks real evidence.</summary>
+    [Fact]
+    public void A_span_that_is_not_in_the_chunk_is_rejected()
+    {
+        var json = Output(
+            new[] { new { @ref = "n1", type = "Skill", name = "Go" } },
+            new[] { new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { kind = "required" }, span = "five years of Go" } });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("span_not_in_chunk", Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>Output that is not JSON is rejected as a whole rather than throwing.</summary>
+    [Fact]
+    public void Output_that_is_not_json_is_rejected()
+    {
+        var result = OntologyValidator.Validate("sure! here is the graph", Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("invalid_json", Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>An invalid property value (kind other than required/preferred) is dropped, not stored.</summary>
+    [Fact]
+    public void Invalid_property_values_are_dropped()
+    {
+        var json = Output(
+            new[] { new { @ref = "n1", type = "Skill", name = "Rust" } },
+            new[] { new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { kind = "mandatory" }, span = "five years of Rust" } });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Equal("{}", Assert.Single(result.Edges).PropertiesJson);
+    }
+
+    // --- entity resolution ---
+
+    /// <summary>Company names that differ only in case, punctuation or legal suffix resolve to one key (rule: suffix).</summary>
+    [Theory]
+    [InlineData("Acme GmbH", "Acme Inc.", "acme")]
+    [InlineData("ACME", "Acme, Ltd", "acme")]
+    [InlineData("Bright!Tax", "Bright Tax LLC", "bright tax")]
+    public void Company_names_merge_across_suffixes(string a, string b, string key)
+    {
+        Assert.Equal(key, EntityResolver.Resolve(NodeTypes.Company, a).Key);
+        Assert.Equal(key, EntityResolver.Resolve(NodeTypes.Company, b).Key);
+    }
+
+    /// <summary>Skill and location aliases map to one key, and the rule that did it is reported.</summary>
+    [Fact]
+    public void Aliases_merge_with_a_named_rule()
+    {
+        var js = EntityResolver.Resolve(NodeTypes.Skill, "JS");
+        var munich = EntityResolver.Resolve(NodeTypes.Location, "München");
+
+        Assert.Equal(("javascript", EntityResolver.RuleAlias), (js.Key, js.Rule));
+        Assert.Equal(EntityResolver.Resolve(NodeTypes.Skill, "JavaScript").Key, js.Key);
+        Assert.Equal("munich", munich.Key);
+    }
+
+    /// <summary>Different types never merge and unrelated names stay apart (no fuzzy matching): Go the skill is not a company called Go.</summary>
+    [Fact]
+    public void Different_entities_are_not_merged()
+    {
+        Assert.NotEqual(EntityResolver.Resolve(NodeTypes.Skill, "Go").Key + NodeTypes.Skill, EntityResolver.Resolve(NodeTypes.Company, "Go").Key + NodeTypes.Company);
+        Assert.NotEqual(EntityResolver.Resolve(NodeTypes.Company, "Acme Robotics").Key, EntityResolver.Resolve(NodeTypes.Company, "Acme").Key);
+        Assert.NotEqual(EntityResolver.Resolve(NodeTypes.Skill, "Java").Key, EntityResolver.Resolve(NodeTypes.Skill, "JavaScript").Key);
+        Assert.Equal("c++", EntityResolver.Resolve(NodeTypes.Skill, "C++").Key);
+    }
+
+    /// <summary>A company whose whole name is a suffix word keeps it (no empty key).</summary>
+    [Fact]
+    public void A_name_made_only_of_a_suffix_keeps_a_key()
+    {
+        Assert.Equal("co", EntityResolver.Resolve(NodeTypes.Company, "Co").Key);
+    }
+
+    /// <summary>Questions are normalized like names (accents, punctuation, case) so aliases can be found inside them.</summary>
+    [Fact]
+    public void Questions_are_normalized_like_names()
+    {
+        Assert.Equal("wo arbeitet man in munchen mit rust", EntityResolver.NormalizeText("Wo arbeitet man in München, mit Rust?"));
+    }
+
+    // --- page kinds ---
+
+    /// <summary>Postings become Job nodes, company profiles become Company nodes, listings are not in the ontology.</summary>
+    [Theory]
+    [InlineData("https://www.arbeitnow.com/jobs/companies/acme/rust-dev-berlin-123", "Job")]
+    [InlineData("https://weworkremotely.com/remote-jobs/acme-rust-dev", "Job")]
+    [InlineData("https://weworkremotely.com/company/acme", "Company")]
+    [InlineData("https://weworkremotely.com/categories/remote-back-end-programming-jobs", null)]
+    [InlineData("https://www.arbeitnow.com/", null)]
+    public void Page_kinds_follow_the_url(string url, string? expected) => Assert.Equal(expected, GraphPageKind.NodeTypeOf(url));
+
+    // --- extraction job ---
+
+    private static readonly Guid PageId = Guid.NewGuid();
+    private const string JobUrl = "https://www.arbeitnow.com/jobs/companies/acme/rust-dev-berlin-123";
+
+    private sealed class CannedLlm(string text) : FakeLlmClientBase
+    {
+        public override string Reply => text;
+    }
+
+    private sealed class Rig
+    {
+        public InMemoryChunks Chunks { get; } = new();
+        public FakeGraph Graph { get; } = new();
+        public ExtractGraphHandler Handler { get; }
+        public Guid Version { get; } = Guid.NewGuid();
+        public PageChunk Body { get; }
+        public PageChunk Details { get; }
+        public FakeLlmClientBase Llm { get; }
+
+        public Rig(string llmReply, string url = JobUrl)
+        {
+            Llm = new CannedLlm(llmReply);
+            var options = Microsoft.Extensions.Options.Options.Create(new AiOptions
+            {
+                ExtractionModel = "x",
+                ChatModel = "c",
+                ChunkSetting = "structure",
+                EmbeddingModel = "e",
+                ExcludedSites = ["remoteok"],
+                Prices = { ["x"] = new ModelPrice() }
+            });
+            var gateway = new AiGateway(Llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
+            Chunks.Sources[Version] = new ChunkSource(PageId, Version, 1, "arbeitnow", url, "Rust dev", [],
+                new Dictionary<string, string> { ["company"] = "Acme GmbH" }, true);
+            Details = PageChunk.Create(PageId, Version, 1, 0, "arbeitnow", url, "Rust dev > Details", "company: Acme GmbH", 5, "h0", "structure", DateTimeOffset.UtcNow);
+            Body = PageChunk.Create(PageId, Version, 1, 1, "arbeitnow", url, "Rust dev > Role", ChunkText, 20, "h1", "structure", DateTimeOffset.UtcNow);
+            Chunks.Chunks.AddRange([Details, Body]);
+            Handler = new ExtractGraphHandler(Chunks, Graph, gateway, options, NullLogger<ExtractGraphHandler>.Instance);
+        }
+    }
+
+    private static string GoodOutput => Output(
+        new[] { new { @ref = "n1", type = "Skill", name = "Kubernetes" } },
+        new[] { new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { kind = "required" }, span = "experience with Kubernetes" } });
+
+    /// <summary>The company field maps to a POSTED_BY edge without a model, and model edges are stored with chunk, URL and span as evidence.</summary>
+    [Fact]
+    public async Task Extraction_maps_fields_directly_and_stores_model_edges_with_evidence()
+    {
+        var rig = new Rig(GoodOutput);
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        var (_, edges, logs) = Assert.Single(rig.Graph.Applied);
+        var posted = Assert.Single(edges, e => e.EdgeType == EdgeTypes.PostedBy);
+        Assert.Equal((NodeTypes.Job, JobUrl.ToLowerInvariant()), (posted.Source.Type, posted.Source.Key));
+        Assert.Equal("acme", posted.Target.Key);
+        Assert.Equal(rig.Details.Id, posted.ChunkId);
+        var skill = Assert.Single(edges, e => e.EdgeType == EdgeTypes.RequiresSkill);
+        Assert.Equal(("kubernetes", rig.Body.Id, JobUrl, "experience with Kubernetes"), (skill.Target.Key, skill.ChunkId, skill.SourceUrl, skill.Span));
+        Assert.Contains(logs, l => l.Status == "stored");
+    }
+
+    /// <summary>Invalid model output is logged as rejected and nothing from it is stored.</summary>
+    [Fact]
+    public async Task Invalid_model_output_is_rejected_and_logged_not_stored()
+    {
+        var rig = new Rig("not json at all");
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        var (_, edges, logs) = Assert.Single(rig.Graph.Applied);
+        Assert.Equal([EdgeTypes.PostedBy], edges.Select(e => e.EdgeType));
+        Assert.Contains(logs, l => l.Status == "rejected" && l.Error!.StartsWith("invalid_json", StringComparison.Ordinal));
+    }
+
+    /// <summary>A listing page is recorded as skipped, so the reconciler does not retry it forever, and the model is not called.</summary>
+    [Fact]
+    public async Task A_page_kind_outside_the_ontology_is_skipped()
+    {
+        var rig = new Rig(GoodOutput, "https://weworkremotely.com/categories/remote-back-end-programming-jobs");
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        var (_, edges, logs) = Assert.Single(rig.Graph.Applied);
+        Assert.Empty(edges);
+        Assert.Equal("skipped", Assert.Single(logs).Status);
+        Assert.Equal(0, rig.Llm.Calls);
+    }
+
+    /// <summary>A superseded version is not extracted: its successor has its own job.</summary>
+    [Fact]
+    public async Task A_superseded_version_is_not_extracted()
+    {
+        var rig = new Rig(GoodOutput);
+        rig.Chunks.Sources[rig.Version] = rig.Chunks.Sources[rig.Version] with { IsCurrentVersion = false };
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        Assert.Empty(rig.Graph.Applied);
+        Assert.Equal(0, rig.Llm.Calls);
+    }
+
+    /// <summary>The same chunk text is only sent to the model once: a second extraction of the same content is served from the cache.</summary>
+    [Fact]
+    public async Task Re_extraction_of_unchanged_content_hits_the_cache()
+    {
+        var rig = new Rig(GoodOutput);
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+        var callsAfterFirst = rig.Llm.Calls;
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        Assert.Equal(2, callsAfterFirst); // the Details chunk and the body chunk
+        Assert.Equal(callsAfterFirst, rig.Llm.Calls);
+        Assert.Equal(2, rig.Graph.Applied.Count);
+    }
+
+    /// <summary>Chunking a page also queues graph extraction, and the reconciler queues extraction for versions that never got it.</summary>
+    [Fact]
+    public async Task The_reconciler_requeues_missing_graph_extraction()
+    {
+        var graph = new FakeGraph();
+        var lost = Guid.NewGuid();
+        graph.WithoutExtraction.Add(new UnindexedVersion(lost, "arbeitnow", JobUrl));
+        var queue = new RecordingAiQueue();
+        var opts = Microsoft.Extensions.Options.Options.Create(new AiOptions { ChunkSetting = "structure", ExcludedSites = ["remoteok"] });
+        var catalog = new GraphCatalog();
+        var handler = new ReconcileAiIndexHandler(new InMemoryChunks(), queue, graph, catalog, new AiIndexingPolicy(opts), opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
+
+        await handler.Handle(new ReconcileAiIndexCommand(), CancellationToken.None);
+
+        Assert.Contains(queue.Published, j => j.Type == AiJobType.ExtractGraph && j.PageVersionId == lost);
+    }
+
+    private sealed class GraphCatalog : Scraper.Application.Sites.ISiteCatalog
+    {
+        public IReadOnlyList<Scraper.Application.Sites.SiteDefinition> All => [];
+        public Scraper.Application.Sites.SiteDefinition? Find(string key) => null;
+    }
+
+    // --- graph answers ---
+
+    private static (SubgraphDto Graph, Guid Job, Guid Skill, Guid Company) Fixture()
+    {
+        var job = Guid.NewGuid();
+        var skill = Guid.NewGuid();
+        var company = Guid.NewGuid();
+        var chunk = Guid.NewGuid();
+        return (new SubgraphDto(
+            [new GraphNodeDto(skill, "Skill", "Rust", 0), new GraphNodeDto(job, "Job", "Rust dev", 1), new GraphNodeDto(company, "Company", "Acme", 2)],
+            [
+                new GraphEdgeDto(Guid.NewGuid(), job, skill, "REQUIRES_SKILL", "{\"kind\":\"required\"}", 1, [new GraphEvidenceDto(chunk, "https://a.test/job", "five years of Rust")]),
+                new GraphEdgeDto(Guid.NewGuid(), job, company, "POSTED_BY", "{}", 2, [new GraphEvidenceDto(chunk, "https://a.test/job", "company: Acme")]),
+                new GraphEdgeDto(Guid.NewGuid(), job, company, "LOCATED_IN", "{}", 2, [])
+            ],
+            [skill]), job, skill, company);
+    }
+
+    /// <summary>Each edge with evidence becomes one numbered, citable fact whose URL is the evidence page; edges without evidence are left out.</summary>
+    [Fact]
+    public void Graph_facts_are_numbered_sources_with_evidence_urls()
+    {
+        var (graph, _, _, _) = Fixture();
+
+        var (sources, dtos) = GraphFacts.ToSources(graph);
+
+        Assert.Equal(["S1", "S2"], sources.Select(s => s.Id));
+        Assert.Equal("Job \"Rust dev\" -[REQUIRES_SKILL {\"kind\":\"required\"}]-> Skill \"Rust\"", sources[0].HeadingPath);
+        Assert.Contains("Evidence: five years of Rust", sources[0].Text);
+        Assert.All(dtos, d => Assert.Equal("https://a.test/job", d.Url));
+    }
+
+    private (AskHandler Handler, FakeGraph Graph, FakeLlmClientBase Llm) GraphAsk(string reply, int maxDepth = 2)
+    {
+        var graph = new FakeGraph();
+        var llm = new CannedLlm(reply);
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure", GraphMaxDepth = maxDepth, GraphMaxFacts = 30 });
+        var gateway = new AiGateway(llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
+        var search = new Scraper.Application.Features.Search.HybridSearchService(new FakeChunkSearch(), gateway, options, NullLogger<Scraper.Application.Features.Search.HybridSearchService>.Instance);
+        return (new AskHandler(search, graph, options, gateway, NullLogger<AskHandler>.Instance), graph, llm);
+    }
+
+    /// <summary>Graph mode links the question to nodes, walks the configured number of hops, cites the evidence pages and returns the subgraph.</summary>
+    [Fact]
+    public async Task Graph_mode_answers_from_the_subgraph_and_returns_it()
+    {
+        var (sub, _, skill, _) = Fixture();
+        var (handler, graph, _) = GraphAsk(JsonSerializer.Serialize(new
+        {
+            answerable = true,
+            answer = "The Rust dev job requires Rust [S1] and is posted by Acme [S2].",
+            citations = new[] { new { id = "S1", snippet = "five years of Rust" }, new { id = "S2", snippet = "company: Acme" } }
+        }));
+        graph.Seeds.Add(new GraphNodeHit(skill, "Skill", "Rust", 3));
+        graph.Subgraph = sub;
+
+        var result = await handler.Handle(new AskCommand("Which company posts a Rust job?", "graph", null), CancellationToken.None);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal("which company posts a rust job", graph.LinkedQuestion);
+        Assert.Equal(2, graph.TraversedDepth);
+        Assert.Equal("graph", result.Value.Mode);
+        Assert.True(result.Value.Answered);
+        Assert.Equal(["https://a.test/job", "https://a.test/job"], result.Value.Citations.Select(c => c.Url));
+        Assert.Equal(3, result.Value.Subgraph!.Nodes.Count);
+    }
+
+    /// <summary>The depth can be chosen per question and defaults to the configuration.</summary>
+    [Fact]
+    public async Task Graph_mode_depth_can_be_overridden_per_question()
+    {
+        var (sub, _, skill, _) = Fixture();
+        var (handler, graph, _) = GraphAsk("{\"answerable\":false,\"answer\":\"\",\"citations\":[]}");
+        graph.Seeds.Add(new GraphNodeHit(skill, "Skill", "Rust", 3));
+        graph.Subgraph = sub;
+
+        await handler.Handle(new AskCommand("Rust?", "graph", null, 3), CancellationToken.None);
+
+        Assert.Equal(3, graph.TraversedDepth);
+    }
+
+    /// <summary>When no entity of the question is in the graph the system refuses without calling the model.</summary>
+    [Fact]
+    public async Task Graph_mode_refuses_when_no_entity_is_found()
+    {
+        var (handler, _, llm) = GraphAsk("{}");
+
+        var result = await handler.Handle(new AskCommand("What is the average rent in Berlin?", "graph", null), CancellationToken.None);
+
+        Assert.False(result.Value.Answered);
+        Assert.Equal("graph:no-entity-found", result.Value.Stats.Retrieval);
+        Assert.Equal(0, llm.Calls);
+    }
+
+    /// <summary>The ask validator rejects an unknown mode and an out-of-range depth.</summary>
+    [Fact]
+    public void The_ask_validator_checks_mode_and_depth()
+    {
+        var validator = new AskValidator();
+
+        Assert.True(validator.Validate(new AskCommand("What is it?", "graph", null, 2)).IsValid);
+        Assert.False(validator.Validate(new AskCommand("What is it?", "hybrid", null)).IsValid);
+        Assert.False(validator.Validate(new AskCommand("What is it?", "graph", null, 9)).IsValid);
+    }
+}
