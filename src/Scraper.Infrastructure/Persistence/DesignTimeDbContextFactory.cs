@@ -10,6 +10,6 @@ public sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<App
     {
         var connection = Environment.GetEnvironmentVariable("ConnectionStrings__Database")
                          ?? "Host=localhost;Database=scraper_design;Username=design;Password=design";
-        return new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseNpgsql(connection).Options);
+        return new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseNpgsql(connection, npgsql => npgsql.UseVector()).Options);
     }
 }

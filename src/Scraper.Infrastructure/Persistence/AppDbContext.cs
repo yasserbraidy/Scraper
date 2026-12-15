@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using NpgsqlTypes;
+using Pgvector;
 using Scraper.Domain.Common;
 using Scraper.Domain.Documents;
 using Scraper.Domain.Entities;
@@ -29,6 +30,17 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<PageLink> PageLinks => Set<PageLink>();
     public DbSet<RawPage> RawPages => Set<RawPage>();
     public DbSet<DeadLetterJob> DeadLetterJobs => Set<DeadLetterJob>();
+    public DbSet<PageChunk> PageChunks => Set<PageChunk>();
+    public DbSet<ChunkEmbedding> ChunkEmbeddings => Set<ChunkEmbedding>();
+    public DbSet<KgNode> KgNodes => Set<KgNode>();
+    public DbSet<KgAlias> KgAliases => Set<KgAlias>();
+    public DbSet<KgEdge> KgEdges => Set<KgEdge>();
+    public DbSet<KgEvidence> KgEvidence => Set<KgEvidence>();
+    public DbSet<KgMergeLog> KgMergeLog => Set<KgMergeLog>();
+    public DbSet<KgExtractionLog> KgExtractionLog => Set<KgExtractionLog>();
+    public DbSet<AiCacheEntry> AiCache => Set<AiCacheEntry>();
+    public DbSet<AiUsage> AiUsages => Set<AiUsage>();
+    public DbSet<AiDeadLetter> AiDeadLetters => Set<AiDeadLetter>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -138,6 +150,123 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             b.HasIndex(d => d.Status);
         });
 
+        modelBuilder.HasPostgresExtension("vector");
+
+        modelBuilder.Entity<PageChunk>(b =>
+        {
+            b.Property(c => c.SiteKey).HasMaxLength(100);
+            b.Property(c => c.ContentHash).HasMaxLength(64);
+            b.Property(c => c.ChunkSetting).HasMaxLength(50);
+            b.HasIndex(c => new { c.PageVersionId, c.ChunkSetting, c.ChunkIndex }).IsUnique();
+            b.HasIndex(c => new { c.SiteKey, c.IsCurrent });
+            b.HasIndex(c => c.PageId);
+            b.HasIndex(c => c.ContentHash);
+            b.HasOne<Page>().WithMany().HasForeignKey(c => c.PageId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne<PageVersion>().WithMany().HasForeignKey(c => c.PageVersionId).OnDelete(DeleteBehavior.Cascade);
+
+            // Keyword half of hybrid retrieval: the heading path weighs more than the body text.
+            b.Property<NpgsqlTsVector>("SearchVector")
+                .HasComputedColumnSql(
+                    "setweight(to_tsvector('english', coalesce(heading_path, '')), 'A') || " +
+                    "setweight(to_tsvector('english', coalesce(text, '')), 'B')",
+                    stored: true);
+            b.HasIndex("SearchVector").HasMethod("GIN");
+        });
+
+        modelBuilder.Entity<ChunkEmbedding>(b =>
+        {
+            b.HasKey(e => e.ChunkId);
+            b.Property(e => e.Model).HasMaxLength(100);
+            var comparer = new ValueComparer<float[]>((a, c) => a!.SequenceEqual(c!), v => v.Length, v => v.ToArray());
+            b.Property(e => e.Vector)
+                .HasColumnType($"vector({ChunkEmbedding.Dimensions})")
+                .HasConversion(v => new Vector(v), v => v.ToArray(), comparer);
+            b.HasIndex(e => e.Vector).HasMethod("hnsw").HasOperators("vector_cosine_ops");
+            b.HasOne<PageChunk>().WithOne().HasForeignKey<ChunkEmbedding>(e => e.ChunkId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // Knowledge graph (Track 1). Written with SQL by GraphRepository; mapped here so the schema is a migration.
+        modelBuilder.Entity<KgNode>(b =>
+        {
+            b.ToTable("kg_node");
+            b.Property(n => n.Type).HasMaxLength(30);
+            b.Property(n => n.Key).HasMaxLength(500);
+            b.Property(n => n.Name).HasMaxLength(500);
+            b.HasIndex(n => new { n.Type, n.Key }).IsUnique();
+        });
+
+        modelBuilder.Entity<KgAlias>(b =>
+        {
+            b.ToTable("kg_alias");
+            b.Property(a => a.Alias).HasMaxLength(500);
+            b.Property(a => a.Normalized).HasMaxLength(500);
+            b.HasIndex(a => new { a.NodeId, a.Normalized }).IsUnique();
+            b.HasIndex(a => a.Normalized);
+            b.HasOne<KgNode>().WithMany().HasForeignKey(a => a.NodeId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KgEdge>(b =>
+        {
+            b.ToTable("kg_edge");
+            b.Property(e => e.Type).HasMaxLength(30);
+            b.Property(e => e.Properties).HasColumnType("jsonb");
+            b.HasIndex(e => new { e.SourceId, e.TargetId, e.Type }).IsUnique();
+            b.HasIndex(e => e.TargetId);
+            b.HasOne<KgNode>().WithMany().HasForeignKey(e => e.SourceId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne<KgNode>().WithMany().HasForeignKey(e => e.TargetId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KgEvidence>(b =>
+        {
+            b.ToTable("kg_evidence");
+            b.Property(e => e.SourceUrl).HasMaxLength(2000);
+            b.HasIndex(e => e.EdgeId);
+            b.HasIndex(e => e.ChunkId);
+            b.HasIndex(e => e.PageVersionId);
+            b.HasOne<KgEdge>().WithMany().HasForeignKey(e => e.EdgeId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne<PageChunk>().WithMany().HasForeignKey(e => e.ChunkId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KgMergeLog>(b =>
+        {
+            b.ToTable("kg_merge_log");
+            b.Property(m => m.Rule).HasMaxLength(30);
+            b.HasIndex(m => m.NodeId);
+            b.HasOne<KgNode>().WithMany().HasForeignKey(m => m.NodeId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KgExtractionLog>(b =>
+        {
+            b.ToTable("kg_extraction_log");
+            b.Property(l => l.Status).HasMaxLength(20);
+            b.HasIndex(l => l.PageVersionId);
+        });
+
+        modelBuilder.Entity<AiCacheEntry>(b =>
+        {
+            b.HasKey(c => c.Key);
+            b.Property(c => c.Key).HasMaxLength(64);
+            b.Property(c => c.Model).HasMaxLength(100);
+            b.Property(c => c.Payload).HasColumnType("jsonb");
+        });
+
+        modelBuilder.Entity<AiUsage>(b =>
+        {
+            b.Property(u => u.Model).HasMaxLength(100);
+            b.Property(u => u.ContentHash).HasMaxLength(64);
+            b.Property(u => u.CostUsd).HasPrecision(18, 8);
+            b.HasIndex(u => u.At);
+            b.HasIndex(u => new { u.Purpose, u.At });
+        });
+
+        modelBuilder.Entity<AiDeadLetter>(b =>
+        {
+            b.Property(d => d.JobKey).HasMaxLength(100);
+            b.Property(d => d.Payload).HasColumnType("jsonb");
+            b.HasIndex(d => d.JobKey).IsUnique();
+            b.HasIndex(d => d.Status);
+        });
+
         foreach (var entity in modelBuilder.Model.GetEntityTypes().Where(e => typeof(Entity).IsAssignableFrom(e.ClrType)))
         {
             modelBuilder.Entity(entity.ClrType).Property(nameof(Entity.Id)).ValueGeneratedNever();
@@ -155,6 +284,15 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 nameof(Page) => "Pages",
                 nameof(PageVersion) => "PageVersions",
                 nameof(PageLink) => "PageLinks",
+                nameof(AiCacheEntry) => "AiCache",
+                nameof(AiUsage) => "AiUsage",
+                nameof(AiDeadLetter) => "AiDeadLetters",
+                nameof(KgNode) => "KgNode",
+                nameof(KgAlias) => "KgAlias",
+                nameof(KgEdge) => "KgEdge",
+                nameof(KgEvidence) => "KgEvidence",
+                nameof(KgMergeLog) => "KgMergeLog",
+                nameof(KgExtractionLog) => "KgExtractionLog",
                 var n when n.EndsWith('s') => n,
                 var n => n + "s"
             }));

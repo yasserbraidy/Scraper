@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using NpgsqlTypes;
+using Pgvector;
 using Scraper.Infrastructure.Persistence;
 
 #nullable disable
@@ -17,7 +18,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201084458_AddTrackingIndexes";
+    public override string LastMigrationId => "20261215175221_AddKnowledgeGraph";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,7 +27,217 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("ProductVersion", "11.0.0")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+        NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("Scraper.Domain.Entities.AiCacheEntry", b =>
+            {
+                b.Property<string>("Key")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)")
+                    .HasColumnName("key");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<int>("InputTokens")
+                    .HasColumnType("integer")
+                    .HasColumnName("input_tokens");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("model");
+
+                b.Property<string>("Operation")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)")
+                    .HasColumnName("operation");
+
+                b.Property<int>("OutputTokens")
+                    .HasColumnType("integer")
+                    .HasColumnName("output_tokens");
+
+                b.Property<string>("Payload")
+                    .IsRequired()
+                    .HasColumnType("jsonb")
+                    .HasColumnName("payload");
+
+                b.HasKey("Key")
+                    .HasName("pk_ai_cache");
+
+                b.ToTable("ai_cache");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.AiDeadLetter", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<int>("Attempts")
+                    .HasColumnType("integer")
+                    .HasColumnName("attempts");
+
+                b.Property<DateTimeOffset>("FailedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("failed_at");
+
+                b.Property<string>("JobKey")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("job_key");
+
+                b.Property<string>("JobType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)")
+                    .HasColumnName("job_type");
+
+                b.Property<string>("LastError")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("last_error");
+
+                b.Property<string>("Payload")
+                    .IsRequired()
+                    .HasColumnType("jsonb")
+                    .HasColumnName("payload");
+
+                b.Property<DateTimeOffset?>("RetriedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("retried_at");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)")
+                    .HasColumnName("status");
+
+                b.HasKey("Id")
+                    .HasName("pk_ai_dead_letters");
+
+                b.HasIndex("JobKey")
+                    .IsUnique()
+                    .HasDatabaseName("ix_ai_dead_letters_job_key");
+
+                b.HasIndex("Status")
+                    .HasDatabaseName("ix_ai_dead_letters_status");
+
+                b.ToTable("ai_dead_letters");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.AiUsage", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<DateTimeOffset>("At")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("at");
+
+                b.Property<bool>("CacheHit")
+                    .HasColumnType("boolean")
+                    .HasColumnName("cache_hit");
+
+                b.Property<string>("ContentHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)")
+                    .HasColumnName("content_hash");
+
+                b.Property<decimal>("CostUsd")
+                    .HasPrecision(18, 8)
+                    .HasColumnType("numeric(18,8)")
+                    .HasColumnName("cost_usd");
+
+                b.Property<string>("Error")
+                    .HasColumnType("text")
+                    .HasColumnName("error");
+
+                b.Property<int>("InputTokens")
+                    .HasColumnType("integer")
+                    .HasColumnName("input_tokens");
+
+                b.Property<Guid?>("JobId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("job_id");
+
+                b.Property<int>("LatencyMs")
+                    .HasColumnType("integer")
+                    .HasColumnName("latency_ms");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("model");
+
+                b.Property<string>("Operation")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)")
+                    .HasColumnName("operation");
+
+                b.Property<int>("OutputTokens")
+                    .HasColumnType("integer")
+                    .HasColumnName("output_tokens");
+
+                b.Property<string>("Purpose")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)")
+                    .HasColumnName("purpose");
+
+                b.HasKey("Id")
+                    .HasName("pk_ai_usage");
+
+                b.HasIndex("At")
+                    .HasDatabaseName("ix_ai_usage_at");
+
+                b.HasIndex("Purpose", "At")
+                    .HasDatabaseName("ix_ai_usage_purpose_at");
+
+                b.ToTable("ai_usage");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.ChunkEmbedding", b =>
+            {
+                b.Property<Guid>("ChunkId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("chunk_id");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("model");
+
+                b.Property<Vector>("Vector")
+                    .IsRequired()
+                    .HasColumnType("vector(1536)")
+                    .HasColumnName("vector");
+
+                b.HasKey("ChunkId")
+                    .HasName("pk_chunk_embeddings");
+
+                var index = b.HasIndex("Vector")
+                    .HasDatabaseName("ix_chunk_embeddings_vector");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "hnsw");
+                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "vector_cosine_ops" });
+
+                b.ToTable("chunk_embeddings");
+            });
 
         modelBuilder.Entity("Scraper.Domain.Entities.Crawl", b =>
             {
@@ -218,6 +429,232 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("dead_letter_jobs");
             });
 
+        modelBuilder.Entity("Scraper.Domain.Entities.KgAlias", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Alias")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)")
+                    .HasColumnName("alias");
+
+                b.Property<Guid>("NodeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("node_id");
+
+                b.Property<string>("Normalized")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)")
+                    .HasColumnName("normalized");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_alias");
+
+                b.HasIndex("Normalized")
+                    .HasDatabaseName("ix_kg_alias_normalized");
+
+                b.HasIndex("NodeId", "Normalized")
+                    .IsUnique()
+                    .HasDatabaseName("ix_kg_alias_node_id_normalized");
+
+                b.ToTable("kg_alias");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgEdge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Properties")
+                    .IsRequired()
+                    .HasColumnType("jsonb")
+                    .HasColumnName("properties");
+
+                b.Property<Guid>("SourceId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("source_id");
+
+                b.Property<Guid>("TargetId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("target_id");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("character varying(30)")
+                    .HasColumnName("type");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_edge");
+
+                b.HasIndex("TargetId")
+                    .HasDatabaseName("ix_kg_edge_target_id");
+
+                b.HasIndex("SourceId", "TargetId", "Type")
+                    .IsUnique()
+                    .HasDatabaseName("ix_kg_edge_source_id_target_id_type");
+
+                b.ToTable("kg_edge");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgEvidence", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<Guid>("ChunkId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("chunk_id");
+
+                b.Property<Guid>("EdgeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("edge_id");
+
+                b.Property<Guid>("PageVersionId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("page_version_id");
+
+                b.Property<string>("SourceUrl")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("character varying(2000)")
+                    .HasColumnName("source_url");
+
+                b.Property<string>("Span")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("span");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_evidence");
+
+                b.HasIndex("ChunkId")
+                    .HasDatabaseName("ix_kg_evidence_chunk_id");
+
+                b.HasIndex("EdgeId")
+                    .HasDatabaseName("ix_kg_evidence_edge_id");
+
+                b.HasIndex("PageVersionId")
+                    .HasDatabaseName("ix_kg_evidence_page_version_id");
+
+                b.ToTable("kg_evidence");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgExtractionLog", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<Guid?>("ChunkId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("chunk_id");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("Error")
+                    .HasColumnType("text")
+                    .HasColumnName("error");
+
+                b.Property<Guid>("PageVersionId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("page_version_id");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
+                    .HasColumnName("status");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_extraction_log");
+
+                b.HasIndex("PageVersionId")
+                    .HasDatabaseName("ix_kg_extraction_log_page_version_id");
+
+                b.ToTable("kg_extraction_log");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgMergeLog", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("MergedName")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("merged_name");
+
+                b.Property<Guid>("NodeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("node_id");
+
+                b.Property<string>("Rule")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("character varying(30)")
+                    .HasColumnName("rule");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_merge_log");
+
+                b.HasIndex("NodeId")
+                    .HasDatabaseName("ix_kg_merge_log_node_id");
+
+                b.ToTable("kg_merge_log");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgNode", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)")
+                    .HasColumnName("key");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)")
+                    .HasColumnName("name");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("character varying(30)")
+                    .HasColumnName("type");
+
+                b.HasKey("Id")
+                    .HasName("pk_kg_node");
+
+                b.HasIndex("Type", "Key")
+                    .IsUnique()
+                    .HasDatabaseName("ix_kg_node_type_key");
+
+                b.ToTable("kg_node");
+            });
+
         modelBuilder.Entity("Scraper.Domain.Entities.Page", b =>
             {
                 b.Property<Guid>("Id")
@@ -310,6 +747,103 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_pages_site_key_url_hash");
 
                 b.ToTable("pages");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.PageChunk", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<int>("ChunkIndex")
+                    .HasColumnType("integer")
+                    .HasColumnName("chunk_index");
+
+                b.Property<string>("ChunkSetting")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
+                    .HasColumnName("chunk_setting");
+
+                b.Property<string>("ContentHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)")
+                    .HasColumnName("content_hash");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamptz")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("HeadingPath")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("heading_path");
+
+                b.Property<bool>("IsCurrent")
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_current");
+
+                b.Property<Guid>("PageId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("page_id");
+
+                b.Property<Guid>("PageVersionId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("page_version_id");
+
+                b.Property<NpgsqlTsVector>("SearchVector")
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("tsvector")
+                    .HasColumnName("search_vector")
+                    .HasComputedColumnSql("setweight(to_tsvector('english', coalesce(heading_path, '')), 'A') || setweight(to_tsvector('english', coalesce(text, '')), 'B')", true);
+
+                b.Property<string>("SiteKey")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("site_key");
+
+                b.Property<string>("SourceUrl")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("source_url");
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("text");
+
+                b.Property<int>("TokenCount")
+                    .HasColumnType("integer")
+                    .HasColumnName("token_count");
+
+                b.Property<int>("VersionNo")
+                    .HasColumnType("integer")
+                    .HasColumnName("version_no");
+
+                b.HasKey("Id")
+                    .HasName("pk_page_chunks");
+
+                b.HasIndex("ContentHash")
+                    .HasDatabaseName("ix_page_chunks_content_hash");
+
+                b.HasIndex("PageId")
+                    .HasDatabaseName("ix_page_chunks_page_id");
+
+                var index = b.HasIndex("SearchVector")
+                    .HasDatabaseName("ix_page_chunks_search_vector");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "GIN");
+
+                b.HasIndex("SiteKey", "IsCurrent")
+                    .HasDatabaseName("ix_page_chunks_site_key_is_current");
+
+                b.HasIndex("PageVersionId", "ChunkSetting", "ChunkIndex")
+                    .IsUnique()
+                    .HasDatabaseName("ix_page_chunks_page_version_id_chunk_setting_chunk_index");
+
+                b.ToTable("page_chunks");
             });
 
         modelBuilder.Entity("Scraper.Domain.Entities.PageLink", b =>
@@ -582,6 +1116,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("users");
             });
 
+        modelBuilder.Entity("Scraper.Domain.Entities.ChunkEmbedding", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.PageChunk", null)
+                    .WithOne()
+                    .HasForeignKey("Scraper.Domain.Entities.ChunkEmbedding", "ChunkId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_chunk_embeddings_page_chunks_chunk_id");
+            });
+
         modelBuilder.Entity("Scraper.Domain.Entities.CrawlUrl", b =>
             {
                 b.HasOne("Scraper.Domain.Entities.Crawl", null)
@@ -590,6 +1134,77 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_crawl_urls_crawls_crawl_id");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgAlias", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.KgNode", null)
+                    .WithMany()
+                    .HasForeignKey("NodeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_alias_kg_node_node_id");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgEdge", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.KgNode", null)
+                    .WithMany()
+                    .HasForeignKey("SourceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_edge_kg_node_source_id");
+
+                b.HasOne("Scraper.Domain.Entities.KgNode", null)
+                    .WithMany()
+                    .HasForeignKey("TargetId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_edge_kg_node_target_id");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgEvidence", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.PageChunk", null)
+                    .WithMany()
+                    .HasForeignKey("ChunkId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_evidence_page_chunks_chunk_id");
+
+                b.HasOne("Scraper.Domain.Entities.KgEdge", null)
+                    .WithMany()
+                    .HasForeignKey("EdgeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_evidence_kg_edge_edge_id");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.KgMergeLog", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.KgNode", null)
+                    .WithMany()
+                    .HasForeignKey("NodeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_kg_merge_log_kg_node_node_id");
+            });
+
+        modelBuilder.Entity("Scraper.Domain.Entities.PageChunk", b =>
+            {
+                b.HasOne("Scraper.Domain.Entities.Page", null)
+                    .WithMany()
+                    .HasForeignKey("PageId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_page_chunks_pages_page_id");
+
+                b.HasOne("Scraper.Domain.Entities.PageVersion", null)
+                    .WithMany()
+                    .HasForeignKey("PageVersionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_page_chunks_page_versions_page_version_id");
             });
 
         modelBuilder.Entity("Scraper.Domain.Entities.PageLink", b =>
