@@ -226,11 +226,11 @@ public class SearchAndAskTests
 
     private sealed record AskRig(AskHandler Handler, FakeChunkSearch Chunks, FakeLlmClientBase Llm);
 
-    private static AskRig Ask(string modelReply = "")
+    private static AskRig Ask(string modelReply = "", double maxDistance = 0)
     {
         var (search, chunks, _) = Search();
         var llm = new RecordingLlm(modelReply);
-        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure" });
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", ChunkSetting = "structure", AskMaxDistance = maxDistance });
         var gateway = new AiGateway(llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
         return new AskRig(new AskHandler(search, new FakeGraph(), options, gateway, NullLogger<AskHandler>.Instance), chunks, llm);
     }
@@ -294,11 +294,81 @@ public class SearchAndAskTests
         Assert.Equal("ask.invalid_model_output", result.Error.Code);
     }
 
+    /// <summary>When even the closest chunk is farther than the configured distance, the question is refused without a model call and the distance is reported.</summary>
+    [Fact]
+    public async Task A_question_far_from_every_chunk_is_refused_without_a_model_call()
+    {
+        var rig = Ask(Json(true, "Made up [S1].", ("S1", "x")), maxDistance: 0.7);
+        rig.Chunks.Vector.Add(FakeChunkSearch.Chunk("a", "Unrelated text", score: 0.2)); // similarity 0.2 = distance 0.8
+
+        var result = await rig.Handler.Handle(new AskCommand("What is the tuition fee?", "rag", null), CancellationToken.None);
+
+        Assert.False(result.Value.Answered);
+        Assert.Equal(AskHandler.Refusal, result.Value.Answer);
+        Assert.Equal(0.8, result.Value.Stats.TopDistance!.Value, 6);
+        Assert.Equal(0, rig.Llm.Calls);
+    }
+
+    /// <summary>A question whose closest chunk is within the distance goes to the model as usual, and the distance is still reported.</summary>
+    [Fact]
+    public async Task A_question_close_to_a_chunk_is_answered()
+    {
+        var rig = Ask(Json(true, "It is remote [S1].", ("S1", "fully remote")), maxDistance: 0.7);
+        rig.Chunks.Vector.Add(FakeChunkSearch.Chunk("a", "The role is fully remote.", score: 0.8)); // distance 0.2
+
+        var result = await rig.Handler.Handle(new AskCommand("Is the role remote?", "rag", null), CancellationToken.None);
+
+        Assert.True(result.Value.Answered);
+        Assert.Equal(0.2, result.Value.Stats.TopDistance!.Value, 6);
+        Assert.Equal(1, rig.Llm.Calls);
+    }
+
+    /// <summary>With the threshold at 0 the check is off, and keyword-only retrieval (no vector) is never refused on distance.</summary>
+    [Fact]
+    public async Task The_distance_check_can_be_disabled_and_skips_keyword_only_retrieval()
+    {
+        var off = Ask(Json(true, "Remote [S1].", ("S1", "x")), maxDistance: 0);
+        off.Chunks.Vector.Add(FakeChunkSearch.Chunk("a", "far", score: 0.01));
+        Assert.True((await off.Handler.Handle(new AskCommand("Anything here?", "rag", null), CancellationToken.None)).Value.Answered);
+
+        Assert.Null(AskHandler.TopDistance([]));
+    }
+
+    private static CheckGroundednessHandler Grounding(string reply)
+    {
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", JudgeModel = "j", Prices = { ["j"] = new ModelPrice() } });
+        return new CheckGroundednessHandler(new AiGateway(new RecordingLlm(reply), new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance));
+    }
+
+    /// <summary>An answer whose claims are all supported is grounded; any unsupported claim makes it not grounded even if the model said true.</summary>
+    [Fact]
+    public async Task Groundedness_requires_every_claim_to_be_supported()
+    {
+        var ok = await Grounding("{\"grounded\":true,\"unsupported\":[],\"reason\":\"all stated\"}")
+            .Handle(new CheckGroundednessCommand("Pays 95k [1].", ["The role pays 95k USD."]), CancellationToken.None);
+        var bad = await Grounding("{\"grounded\":true,\"unsupported\":[\"CEO is Dana\"],\"reason\":\"x\"}")
+            .Handle(new CheckGroundednessCommand("Pays 95k. CEO is Dana.", ["The role pays 95k USD."]), CancellationToken.None);
+
+        Assert.True(ok.Value.Grounded);
+        Assert.False(bad.Value.Grounded);
+        Assert.Equal(["CEO is Dana"], bad.Value.Unsupported);
+    }
+
+    /// <summary>A groundedness reply that is not JSON gives an error result, not an exception.</summary>
+    [Fact]
+    public async Task An_invalid_groundedness_reply_is_an_error_result()
+    {
+        var result = await Grounding("nope").Handle(new CheckGroundednessCommand("A.", ["B."]), CancellationToken.None);
+
+        Assert.Equal("grounded.invalid_output", result.Error.Code);
+    }
+
     /// <summary>The prompt templates in the repository are embedded and loadable by version.</summary>
     [Fact]
     public void Prompt_templates_are_embedded()
     {
         Assert.Contains("ONLY the numbered sources", PromptTemplates.Load(PromptTemplates.AskVersion));
         Assert.Contains("\"correct\"", PromptTemplates.Load(PromptTemplates.JudgeVersion));
+        Assert.Contains("\"grounded\"", PromptTemplates.Load(PromptTemplates.GroundedVersion));
     }
 }

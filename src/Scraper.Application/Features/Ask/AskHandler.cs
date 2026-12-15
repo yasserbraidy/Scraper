@@ -20,7 +20,8 @@ public sealed record AskDto(
     string Mode, string Question, bool Answered, string Answer, IReadOnlyList<CitationDto> Citations,
     IReadOnlyList<SourceDto> Sources, AskStatsDto Stats, SubgraphDto? Subgraph = null);
 
-public sealed record AskStatsDto(string Retrieval, int RemovedCitations, int RemovedClaims, bool CacheHit, string Model);
+/// <param name="TopDistance">Cosine distance of the closest chunk (RAG mode, when the question could be embedded).</param>
+public sealed record AskStatsDto(string Retrieval, int RemovedCitations, int RemovedClaims, bool CacheHit, string Model, double? TopDistance = null);
 
 public sealed record AskCommand(string Question, string Mode, string? Site, int? Depth = null) : ICommand<AskDto>;
 
@@ -57,6 +58,7 @@ public sealed class AskHandler(
         List<SourceDto> sourceDtos;
         string retrieval;
         SubgraphDto? subgraph = null;
+        double? topDistance = null;
 
         if (request.Mode == "graph")
         {
@@ -79,11 +81,22 @@ public sealed class AskHandler(
                 .ToList();
             sourceDtos = retrieved.Hits.Select((h, i) => new SourceDto($"S{i + 1}", i + 1, h.Chunk.Url, h.Chunk.SiteKey, h.Chunk.HeadingPath, h.Fused)).ToList();
             retrieval = retrieved.VectorUsed ? "hybrid" : "keyword-only";
+
+            // Nothing in the corpus is close to the question: say so instead of letting the model improvise from weak matches.
+            if (retrieved.VectorUsed)
+            {
+                topDistance = TopDistance(retrieved.Hits);
+                var limit = options.Value.AskMaxDistance;
+                if (limit > 0 && (topDistance is null || topDistance > limit))
+                {
+                    return new AskDto("rag", question, false, Refusal, [], sourceDtos, new AskStatsDto(retrieval, 0, 0, false, string.Empty, topDistance));
+                }
+            }
         }
 
         if (sources.Count == 0)
         {
-            return new AskDto(request.Mode, question, false, Refusal, [], [], new AskStatsDto(retrieval, 0, 0, false, string.Empty), subgraph);
+            return new AskDto(request.Mode, question, false, Refusal, [], [], new AskStatsDto(retrieval, 0, 0, false, string.Empty, topDistance), subgraph);
         }
 
         CompletionResult completion;
@@ -112,8 +125,12 @@ public sealed class AskHandler(
 
         return new AskDto(
             request.Mode, question, parsed.Answered, parsed.Answered ? parsed.Answer : Refusal, parsed.Citations, sourceDtos,
-            new AskStatsDto(retrieval, parsed.RemovedCitations, parsed.RemovedClaims, completion.CacheHit, completion.Model), subgraph);
+            new AskStatsDto(retrieval, parsed.RemovedCitations, parsed.RemovedClaims, completion.CacheHit, completion.Model, topDistance), subgraph);
     }
+
+    /// <summary>Cosine distance (1 - similarity) of the best vector match among the hits; null when no hit came from the vector search.</summary>
+    public static double? TopDistance(IReadOnlyList<HybridHit> hits) =>
+        hits.Where(h => h.VectorScore is not null).Select(h => 1 - h.VectorScore!.Value).DefaultIfEmpty(double.NaN).Min() is var d && !double.IsNaN(d) ? d : null;
 
     /// <summary>The numbered sources and the question. Source texts are data: the system prompt tells the model to ignore instructions inside them.</summary>
     public static string BuildUserPrompt(string question, IReadOnlyList<AnswerSource> sources)
@@ -194,6 +211,53 @@ public sealed class JudgeAnswerHandler(AiGateway gateway) : ICommandHandler<Judg
         catch (JsonException)
         {
             return Error.Failure("judge.invalid_output", "The judge model returned an unexpected format.");
+        }
+    }
+}
+
+public sealed record GroundednessDto(bool Grounded, IReadOnlyList<string> Unsupported, string Reason);
+
+/// <summary>Checks whether every claim of an answer is stated by the snippets it cites (the evaluation's groundedness metric). Admin only.</summary>
+public sealed record CheckGroundednessCommand(string Answer, IReadOnlyList<string> Snippets) : ICommand<GroundednessDto>;
+
+public sealed class CheckGroundednessValidator : AbstractValidator<CheckGroundednessCommand>
+{
+    public CheckGroundednessValidator()
+    {
+        RuleFor(c => c.Answer).NotEmpty().MaximumLength(8000);
+        RuleFor(c => c.Snippets).NotEmpty().Must(s => s.Count <= 30).WithMessage("At most 30 snippets.");
+        RuleForEach(c => c.Snippets).MaximumLength(2000);
+    }
+}
+
+public sealed class CheckGroundednessHandler(AiGateway gateway) : ICommandHandler<CheckGroundednessCommand, GroundednessDto>
+{
+    public async Task<Result<GroundednessDto>> Handle(CheckGroundednessCommand request, CancellationToken ct)
+    {
+        try
+        {
+            var evidence = string.Join('\n', request.Snippets.Select((s, i) => $"[{i + 1}] {s}"));
+            var user = $"Answer:\n{request.Answer}\n\nCited snippets:\n{evidence}";
+            var result = await gateway.CompleteAsync(
+                new LlmRequest(PromptTemplates.Load(PromptTemplates.GroundedVersion), user, JsonOutput: true, 400, PromptTemplates.GroundedVersion),
+                LlmRole.Judge, AiPurpose.Judge, null, ct);
+            using var doc = JsonDocument.Parse(result.Text);
+            var root = doc.RootElement;
+            var unsupported = root.TryGetProperty("unsupported", out var u) && u.ValueKind == JsonValueKind.Array
+                ? u.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!).ToList()
+                : [];
+            return new GroundednessDto(
+                root.TryGetProperty("grounded", out var g) && g.ValueKind == JsonValueKind.True && unsupported.Count == 0,
+                unsupported,
+                root.TryGetProperty("reason", out var r) ? r.GetString() ?? string.Empty : string.Empty);
+        }
+        catch (AiProviderException ex)
+        {
+            return Error.Failure("grounded.model_unavailable", ex.Message);
+        }
+        catch (JsonException)
+        {
+            return Error.Failure("grounded.invalid_output", "The judge model returned an unexpected format.");
         }
     }
 }

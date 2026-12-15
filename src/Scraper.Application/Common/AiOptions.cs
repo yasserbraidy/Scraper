@@ -63,6 +63,12 @@ public sealed class AiOptions
 
     public int EmbeddingBatchSize { get; set; } = 64;
 
+    /// <summary>
+    /// RAG answers are refused (no model call) when the closest chunk is farther than this cosine distance (0 = identical, 2 = opposite)
+    /// from the question. 0 disables the check. A starting point to tune with the evaluation, not a measured value.
+    /// </summary>
+    public double AskMaxDistance { get; set; }
+
     /// <summary>Hops walked from the entities a question mentions in graph mode (at least 2 for multi-hop questions).</summary>
     public int GraphMaxDepth { get; set; } = 2;
 

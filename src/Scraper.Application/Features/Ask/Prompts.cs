@@ -10,6 +10,7 @@ public static class PromptTemplates
 {
     public const string AskVersion = "ask.v1";
     public const string JudgeVersion = "judge.v1";
+    public const string GroundedVersion = "grounded.v1";
 
     private static readonly Assembly Source = typeof(PromptTemplates).Assembly;
 

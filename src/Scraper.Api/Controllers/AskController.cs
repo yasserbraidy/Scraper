@@ -9,6 +9,7 @@ namespace Scraper.Api.Controllers;
 
 public sealed record AskRequest(string Question, string? Mode, string? Site, int? Depth = null);
 public sealed record JudgeRequest(string Question, string Expected, string Actual);
+public sealed record GroundedRequest(string Answer, string[] Snippets);
 
 /// <summary>Hybrid retrieval, cited answers and the model-cost report (Phase 2).</summary>
 [ApiController]
@@ -34,6 +35,12 @@ public sealed class AskController(ISender sender) : ControllerBase
     [Authorize(Policy = Policies.Admin)]
     public async Task<IActionResult> Judge([FromBody] JudgeRequest request, CancellationToken ct) =>
         this.ToActionResult(await sender.Send(new JudgeAnswerCommand(request.Question ?? string.Empty, request.Expected ?? string.Empty, request.Actual ?? string.Empty), ct));
+
+    /// <summary>Checks that every claim of an answer is stated by the snippets it cites (groundedness). Admin only.</summary>
+    [HttpPost("eval/grounded")]
+    [Authorize(Policy = Policies.Admin)]
+    public async Task<IActionResult> Grounded([FromBody] GroundedRequest request, CancellationToken ct) =>
+        this.ToActionResult(await sender.Send(new CheckGroundednessCommand(request.Answer ?? string.Empty, request.Snippets ?? []), ct));
 
     /// <summary>What indexing, answering and judging cost: totals, real versus cache-served, by purpose, model and day.</summary>
     [HttpGet("ai/usage")]
