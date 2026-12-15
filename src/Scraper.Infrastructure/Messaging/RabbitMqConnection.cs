@@ -24,6 +24,11 @@ public static class Topology
     /// <summary>Pre-per-site names. Their queues are removed when empty on startup so the new topology can be declared.</summary>
     public static readonly string[] LegacyQueues = ["crawl.jobs", .. new[] { 1, 2, 3, 5, 8, 13, 20, 30, 45, 60, 90, 120, 180, 300, 600 }.Select(s => $"crawl.retry.{s}s")];
 
+    /// <summary>Queue of model work (chunk, embed, extract). Retries use the same delay tiers, routed back by header site=<see cref="AiHeaderValue"/>.</summary>
+    public const string AiQueue = "ai.jobs";
+    public const string AiKey = "ai.jobs";
+    public const string AiHeaderValue = "_ai";
+
     public const string DeadQueue = "crawl.dlq";
     public const string DeadKey = "dead";
 
@@ -149,6 +154,13 @@ public sealed class RabbitMqConnection(IOptions<RabbitOptions> options, ISiteCat
                 arguments: new Dictionary<string, object?> { ["x-match"] = "all", [Topology.SiteHeader] = site },
                 cancellationToken: ct);
         }
+
+        await channel.QueueDeclareAsync(Topology.AiQueue, durable: true, exclusive: false, autoDelete: false, cancellationToken: ct);
+        await channel.QueueBindAsync(Topology.AiQueue, Topology.Exchange, Topology.AiKey, cancellationToken: ct);
+        await channel.QueueBindAsync(
+            Topology.AiQueue, Topology.RequeueExchange, string.Empty,
+            arguments: new Dictionary<string, object?> { ["x-match"] = "all", [Topology.SiteHeader] = Topology.AiHeaderValue },
+            cancellationToken: ct);
 
         // Dead-letter queue: parked jobs, kept for a week as an audit trail (the source of truth is the dead_letter_jobs table).
         await channel.QueueDeclareAsync(
