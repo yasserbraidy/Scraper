@@ -24,6 +24,10 @@
         "/manage-company/",
         "token="
       ],
+      "aiIndexPatterns": [
+        "^https://weworkremotely\\.com/remote-jobs/[a-z0-9-]+$",
+        "^https://weworkremotely\\.com/company/[a-z0-9-]+$"
+      ],
       "contentSelector": ".lis-container",
       "removeSelectors": [
         ".ad",
@@ -73,6 +77,9 @@
       ],
       "excludePatterns": [
         "__hstc"
+      ],
+      "aiIndexPatterns": [
+        "^https://www\\.arbeitnow\\.com/jobs/companies/[a-z0-9-]+/[a-z0-9-]+-\\d+$"
       ],
       "contentSelector": "div.shadow-md.bg-white, ul:has(> li[data-slug])",
       "removeSelectors": [
@@ -126,6 +133,9 @@
       ],
       "waitForSelector": "tr.job:not(.placeholder)",
       "renderTimeoutMs": 20000,
+      "aiIndexPatterns": [
+        "^https://remoteok\\.com/remote-jobs/[a-z0-9-]+$"
+      ],
       "contentSelector": "#jobsboard tbody",
       "removeSelectors": [
         ".ad",

@@ -45,6 +45,8 @@ public sealed class ProcessCrawlJobHandler(
     CrawlFrontier frontier,
     JobFailurePolicy failures,
     IUnitOfWork uow,
+    IAiJobQueue aiQueue,
+    AiIndexingPolicy aiPolicy,
     IOptions<CrawlerOptions> options,
     TimeProvider clock,
     ILogger<ProcessCrawlJobHandler> logger) : ICommandHandler<ProcessCrawlJobCommand, JobDisposition>
@@ -249,6 +251,12 @@ public sealed class ProcessCrawlJobHandler(
                 await rawPages.UpsertAsync(raw, ct);
 
                 await uow.SaveChangesAsync(ct);
+
+                if (version is not null && aiPolicy.ShouldIndex(site, job.Url))
+                {
+                    await QueueIndexingAsync(version.Id, job.Url, ct);
+                }
+
                 return outcome;
             }
             catch (DataConflictException) when (attempt < MaxPersistAttempts)
@@ -257,6 +265,22 @@ public sealed class ProcessCrawlJobHandler(
                 uow.DiscardChanges();
                 logger.LogDebug("Concurrent write for {Url}; re-evaluating (attempt {Attempt})", job.Url, attempt);
             }
+        }
+    }
+
+    /// <summary>
+    /// Hands a new page version to the AI workers. A failure here must not fail the crawl job (the page is already stored);
+    /// the reconciler finds versions without chunks and queues them again.
+    /// </summary>
+    private async Task QueueIndexingAsync(Guid pageVersionId, string url, CancellationToken ct)
+    {
+        try
+        {
+            await aiQueue.PublishAsync(AiJob.Create(AiJobType.ChunkPage, pageVersionId), ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning("Could not queue indexing for {Url}; the reconciler will retry: {Message}", url, ex.Message);
         }
     }
 
