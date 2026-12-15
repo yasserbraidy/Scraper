@@ -121,7 +121,7 @@ public static class OntologyValidator
                     continue;
                 }
 
-                if (name == "kind" && v.ValueKind == JsonValueKind.String && v.GetString() is "required" or "preferred")
+                if (name == "kind" && v.ValueKind == JsonValueKind.String && v.GetString() is "required" or "nice_to_have")
                 {
                     props[name] = v.GetString()!;
                 }

@@ -72,6 +72,9 @@ public sealed class AiOptions
     /// <summary>Retrieved chunks the answer model sees are first re-ordered by a model (bonus). The number of top candidates to re-rank; 0 disables it.</summary>
     public int RerankTop { get; set; }
 
+    /// <summary>Last-resort entity resolution: when no rule merged a new name but an existing node of the same type has a similar name, a model is asked whether they are the same entity. It merges only on a confident "same". Off = rules only.</summary>
+    public bool EntityMergeLlm { get; set; } = true;
+
     /// <summary>Build LINKS_TO edges from the crawler's link table (bonus). Turn off and re-index to compare retrieval without them.</summary>
     public bool GraphLinkEdges { get; set; } = true;
 

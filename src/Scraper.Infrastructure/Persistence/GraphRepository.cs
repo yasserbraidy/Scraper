@@ -197,6 +197,25 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     private async Task<List<NodeInfoRow>> NodesAsync(Guid[] ids, CancellationToken ct) =>
         await db.Database.SqlQuery<NodeInfoRow>($"SELECT n.id AS \"Id\", n.type AS \"Type\", n.name AS \"Name\" FROM kg_node n WHERE n.id = ANY({ids})").ToListAsync(ct);
 
+    private sealed record CandidateRow(string Key, string Name);
+
+    public async Task<IReadOnlyList<GraphNodeCandidate>> FindMergeCandidatesAsync(string type, string key, int take, CancellationToken ct)
+    {
+        var word = key.Split(' ', StringSplitOptions.RemoveEmptyEntries).OrderByDescending(w => w.Length).FirstOrDefault();
+        if (word is null)
+        {
+            return [];
+        }
+
+        var pattern = "%" + word.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
+        return (await db.Database.SqlQuery<CandidateRow>(
+            $"""
+             SELECT n.key AS "Key", n.name AS "Name" FROM kg_node n
+             WHERE n.type = {type} AND (n.key = {key} OR n.key LIKE {pattern})
+             ORDER BY (n.key = {key}) DESC, length(n.key) LIMIT {take}
+             """).ToListAsync(ct)).Select(r => new GraphNodeCandidate(r.Key, r.Name)).ToList();
+    }
+
     private sealed record EmbedRow(Guid Id, string Type, string Name);
 
     public async Task<IReadOnlyList<GraphNodeToEmbed>> GetNodesWithoutEmbeddingAsync(int take, CancellationToken ct) =>

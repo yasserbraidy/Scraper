@@ -23,10 +23,15 @@ public sealed record GraphStats(long Nodes, long Edges, long Evidence, IReadOnly
 
 public sealed record GraphMergeSample(string Type, string Node, string Merged, string Rule);
 
+public sealed record GraphNodeCandidate(string Key, string Name);
+
 public sealed record GraphNodeToEmbed(Guid Id, string Type, string Name);
 
 public interface IGraphRepository
 {
+    /// <summary>Existing nodes of this type whose name might be the same entity as <paramref name="key"/>: the node with that exact key (if any) and nodes sharing a word with it.</summary>
+    Task<IReadOnlyList<GraphNodeCandidate>> FindMergeCandidatesAsync(string type, string key, int take, CancellationToken ct);
+
     /// <summary>Nodes that have no embedding yet (new nodes), oldest first.</summary>
     Task<IReadOnlyList<GraphNodeToEmbed>> GetNodesWithoutEmbeddingAsync(int take, CancellationToken ct);
 

@@ -121,7 +121,20 @@ public sealed class OpenAiLlmClient(OpenAiHttp http) : ILlmClient
                 new JsonObject { ["role"] = "user", ["content"] = request.User }),
             ["max_completion_tokens"] = request.MaxOutputTokens
         };
-        if (request.JsonOutput)
+        if (request.JsonSchema is not null)
+        {
+            body["response_format"] = new JsonObject
+            {
+                ["type"] = "json_schema",
+                ["json_schema"] = new JsonObject
+                {
+                    ["name"] = request.SchemaName,
+                    ["strict"] = true,
+                    ["schema"] = JsonNode.Parse(request.JsonSchema)
+                }
+            };
+        }
+        else if (request.JsonOutput)
         {
             body["response_format"] = new JsonObject { ["type"] = "json_object" };
         }

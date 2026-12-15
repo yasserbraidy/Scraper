@@ -27,11 +27,13 @@ internal sealed class FakeEmbeddingClient : IEmbeddingClient
 internal abstract class FakeLlmClientBase : ILlmClient
 {
     public int Calls { get; private set; }
+    public LlmRequest? LastRequest { get; private set; }
     public abstract string Reply { get; }
 
     public Task<LlmResponse> CompleteAsync(LlmRequest request, string model, CancellationToken ct)
     {
         Calls++;
+        LastRequest = request;
         return Task.FromResult(new LlmResponse(Reply, 100, 20, model));
     }
 }
@@ -231,6 +233,11 @@ internal sealed class FakeGraph : IGraphRepository
         Applied.Add((pageVersionId, edges, logs));
         return Task.CompletedTask;
     }
+
+    public List<GraphNodeCandidate> Candidates { get; } = [];
+
+    public Task<IReadOnlyList<GraphNodeCandidate>> FindMergeCandidatesAsync(string type, string key, int take, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<GraphNodeCandidate>>(Candidates);
 
     public List<GraphNodeToEmbed> NodesToEmbed { get; } = [];
     public List<(Guid NodeId, float[] Vector)> StoredEmbeddings { get; } = [];

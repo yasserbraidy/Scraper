@@ -48,11 +48,13 @@ public sealed class ExtractGraphHandler(
     IChunkRepository chunks,
     IGraphRepository graph,
     AiGateway gateway,
+    EntityMerger merger,
     IOptions<AiOptions> options,
     ILogger<ExtractGraphHandler> logger) : IAiJobHandler
 {
-    public const string PromptVersion = "extract.v1";
+    public const string PromptVersion = "extract.v2";
     private const int MaxChunksPerVersion = 12;
+    private static readonly string JsonSchema = ExtractionSchema.Build();
 
     public AiJobType Type => AiJobType.ExtractGraph;
 
@@ -104,7 +106,7 @@ public sealed class ExtractGraphHandler(
             string text;
             try
             {
-                text = (await gateway.CompleteAsync(new LlmRequest(system, user, JsonOutput: true, 800, PromptVersion), LlmRole.Extraction, AiPurpose.Extract, job.JobId, ct)).Text;
+                text = (await gateway.CompleteAsync(new LlmRequest(system, user, JsonOutput: true, 800, PromptVersion, JsonSchema, ExtractionSchema.Name), LlmRole.Extraction, AiPurpose.Extract, job.JobId, ct)).Text;
             }
             catch (AiProviderException)
             {
@@ -134,10 +136,34 @@ public sealed class ExtractGraphHandler(
             logs.Add(new GraphLogWrite(chunk.Id, "stored", null));
         }
 
+        edges = await MergeEntitiesAsync(edges, job.JobId, ct);
         await graph.ApplyVersionAsync(job.PageVersionId, edges, logs, ct);
         logger.LogInformation("Extracted {Edges} edges from {Url} v{Version}", edges.Count, source.Url, source.VersionNo);
 
         await EmbedNewNodesAsync(job, ct);
+    }
+
+    /// <summary>Runs the last-resort merge check once per distinct new name and rewrites the edges that use it.</summary>
+    private async Task<List<GraphEdgeWrite>> MergeEntitiesAsync(List<GraphEdgeWrite> edges, Guid jobId, CancellationToken ct)
+    {
+        var resolved = new Dictionary<(string, string), ResolvedEntity>();
+        async Task<ResolvedEntity> One(ResolvedEntity e)
+        {
+            if (!resolved.TryGetValue((e.Type, e.Key), out var r))
+            {
+                resolved[(e.Type, e.Key)] = r = await merger.ResolveAsync(e, jobId, ct);
+            }
+
+            return r;
+        }
+
+        var result = new List<GraphEdgeWrite>(edges.Count);
+        foreach (var e in edges)
+        {
+            result.Add(e with { Source = await One(e.Source), Target = await One(e.Target) });
+        }
+
+        return result;
     }
 
     /// <summary>Gives new nodes an embedding, so a question that names none of them can still be linked by meaning. Idempotent: only nodes without one are selected.</summary>

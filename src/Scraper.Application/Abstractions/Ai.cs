@@ -11,7 +11,8 @@ public enum LlmRole { Chat, Extraction, Judge }
 /// <param name="JsonOutput">Ask the model for a single JSON object; the caller still validates it.</param>
 /// <param name="MaxOutputTokens">Upper bound on the answer length.</param>
 /// <param name="PromptVersion">Version of the prompt template; part of the cache key.</param>
-public sealed record LlmRequest(string System, string User, bool JsonOutput, int MaxOutputTokens, string PromptVersion);
+/// <param name="JsonSchema">When set, the provider is asked for structured output that must match this JSON schema exactly (strict mode); the schema belongs to the prompt version.</param>
+public sealed record LlmRequest(string System, string User, bool JsonOutput, int MaxOutputTokens, string PromptVersion, string? JsonSchema = null, string SchemaName = "output");
 
 public sealed record LlmResponse(string Text, int InputTokens, int OutputTokens, string Model);
 

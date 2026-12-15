@@ -17,7 +17,7 @@ public class GraphTests
 {
     // --- ontology ---
 
-    /// <summary>Only the six edge types of the ontology exist, each between its own endpoint types and in one direction.</summary>
+    /// <summary>Only the six extracted edge types of the ontology exist, each between its own endpoint types and in one direction.</summary>
     [Fact]
     public void The_ontology_allows_only_declared_edges_between_declared_endpoints()
     {
@@ -28,7 +28,10 @@ public class GraphTests
         Assert.Equal(7, Ontology.EdgeTypeNames.Count); // six extracted types plus LINKS_TO from the link table
         Assert.True(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Company, NodeTypes.Job));
         Assert.False(Ontology.IsAllowed(EdgeTypes.LinksTo, NodeTypes.Skill, NodeTypes.Job));
-        Assert.Equal(5, NodeTypes.All.Count);
+        Assert.Equal(6, NodeTypes.All.Count); // Job, Company, Skill, Location, Category, Seniority
+        Assert.True(Ontology.IsAllowed(EdgeTypes.HasSeniority, NodeTypes.Job, NodeTypes.Seniority));
+        Assert.True(Ontology.IsAllowed(EdgeTypes.PartOf, NodeTypes.Skill, NodeTypes.Skill));
+        Assert.False(Ontology.IsEdgeType("HQ_IN"));
     }
 
     // --- validator ---
@@ -110,7 +113,7 @@ public class GraphTests
         Assert.Equal("invalid_json", Assert.Single(result.Rejections).Reason);
     }
 
-    /// <summary>An invalid property value (kind other than required/preferred) is dropped, not stored.</summary>
+    /// <summary>An invalid property value (kind other than required/nice_to_have) is dropped, not stored.</summary>
     [Fact]
     public void Invalid_property_values_are_dropped()
     {
@@ -224,7 +227,7 @@ public class GraphTests
             Details = PageChunk.Create(PageId, Version, 1, 0, "arbeitnow", url, "Rust dev > Details", "company: Acme GmbH", 5, "h0", "structure", DateTimeOffset.UtcNow);
             Body = PageChunk.Create(PageId, Version, 1, 1, "arbeitnow", url, "Rust dev > Role", ChunkText, 20, "h1", "structure", DateTimeOffset.UtcNow);
             Chunks.Chunks.AddRange([Details, Body]);
-            Handler = new ExtractGraphHandler(Chunks, Graph, gateway, options, NullLogger<ExtractGraphHandler>.Instance);
+            Handler = new ExtractGraphHandler(Chunks, Graph, gateway, new EntityMerger(Graph, gateway, options, NullLogger<EntityMerger>.Instance), options, NullLogger<ExtractGraphHandler>.Instance);
         }
     }
 
@@ -529,5 +532,134 @@ public class GraphTests
 
         Assert.NotNull(graph.LinkedVector);
         Assert.Equal("graph:1-embedding", result.Value.Stats.Retrieval);
+    }
+
+    // --- approved ontology: Seniority, nice_to_have, PART_OF, strict schema, last-resort merge ---
+
+    /// <summary>A seniority node and a nice_to_have skill from the model are stored with their properties; PART_OF links two skills.</summary>
+    [Fact]
+    public void Seniority_nice_to_have_and_part_of_are_accepted()
+    {
+        var json = Output(
+            new object[] { new { @ref = "n1", type = "Seniority", name = "Senior" }, new { @ref = "n2", type = "Skill", name = "Next.js" }, new { @ref = "n3", type = "Skill", name = "React" } },
+            new object[]
+            {
+                new { type = "HAS_SENIORITY", source = "PAGE", target = "n1", span = "five years of Rust" },
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n2", props = new { kind = "nice_to_have", remote = (bool?)null }, span = "experience with Kubernetes" },
+                new { type = "PART_OF", source = "n2", target = "n3", span = "Kubernetes" }
+            });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Equal(3, result.Edges.Count);
+        Assert.Equal("{\"kind\":\"nice_to_have\"}", result.Edges[1].PropertiesJson);
+        Assert.Empty(result.Rejections);
+    }
+
+    /// <summary>The old preferred value and the removed HQ_IN edge are no longer part of the ontology.</summary>
+    [Fact]
+    public void Removed_values_and_edge_types_are_rejected_or_dropped()
+    {
+        var json = Output(
+            new object[] { new { @ref = "n1", type = "Skill", name = "Rust" }, new { @ref = "n2", type = "Location", name = "Berlin" } },
+            new object[]
+            {
+                new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", props = new { kind = "preferred" }, span = "five years of Rust" },
+                new { type = "HQ_IN", source = "PAGE", target = "n2", span = "Based in Berlin" }
+            });
+
+        var result = OntologyValidator.Validate(json, Page, ChunkText);
+
+        Assert.Equal("{}", Assert.Single(result.Edges).PropertiesJson);
+        Assert.Equal("unknown_edge_type", Assert.Single(result.Rejections).Reason);
+    }
+
+    /// <summary>The structured-output schema is strict and built from the ontology: only its node and edge types, every field required, nothing extra.</summary>
+    [Fact]
+    public void The_strict_schema_is_limited_to_the_ontology()
+    {
+        using var doc = JsonDocument.Parse(ExtractionSchema.Build());
+        var root = doc.RootElement;
+        var nodeTypes = root.GetProperty("properties").GetProperty("nodes").GetProperty("items").GetProperty("properties").GetProperty("type").GetProperty("enum").EnumerateArray().Select(e => e.GetString()).ToList();
+        var edge = root.GetProperty("properties").GetProperty("edges").GetProperty("items");
+        var edgeTypes = edge.GetProperty("properties").GetProperty("type").GetProperty("enum").EnumerateArray().Select(e => e.GetString()).ToList();
+
+        Assert.Equal(["Company", "Skill", "Location", "Category", "Seniority"], nodeTypes);
+        Assert.Equal(["POSTED_BY", "REQUIRES_SKILL", "LOCATED_IN", "IN_CATEGORY", "HAS_SENIORITY", "PART_OF"], edgeTypes);
+        Assert.DoesNotContain("LINKS_TO", edgeTypes);
+        Assert.False(root.GetProperty("additionalProperties").GetBoolean());
+        Assert.False(edge.GetProperty("additionalProperties").GetBoolean());
+        Assert.Equal(5, edge.GetProperty("required").GetArrayLength());
+        Assert.Contains("nice_to_have", edge.GetProperty("properties").GetProperty("props").GetProperty("properties").GetProperty("kind").GetProperty("enum").EnumerateArray().Select(e => e.GetString()));
+    }
+
+    /// <summary>Extraction sends the strict schema with every model call.</summary>
+    [Fact]
+    public async Task Extraction_requests_structured_output()
+    {
+        var rig = new Rig(GoodOutput);
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        Assert.Equal(ExtractionSchema.Build(), rig.Llm.LastRequest!.JsonSchema);
+        Assert.Equal("extract.v2", rig.Llm.LastRequest.PromptVersion);
+    }
+
+    /// <summary>Seniority spellings collapse by alias (Sr and Senior are one level); candidates for the model check are only strict word-subsets.</summary>
+    [Fact]
+    public void Seniority_aliases_and_merge_candidates()
+    {
+        Assert.Equal("senior", EntityResolver.Resolve(NodeTypes.Seniority, "Sr").Key);
+        Assert.Equal("junior", EntityResolver.Resolve(NodeTypes.Seniority, "Entry-level").Key);
+        Assert.True(EntityResolver.IsMergeCandidate("stripe", "stripe payments"));
+        Assert.False(EntityResolver.IsMergeCandidate("java", "javascript"));
+        Assert.False(EntityResolver.IsMergeCandidate("acme", "acme"));
+        Assert.False(EntityResolver.IsMergeCandidate("go", "go lang"));
+    }
+
+    private static (EntityMerger Merger, FakeGraph Graph, FakeLlmClientBase Llm) Merging(string reply, bool enabled = true)
+    {
+        var graph = new FakeGraph();
+        var llm = new CannedLlm(reply);
+        var options = Microsoft.Extensions.Options.Options.Create(new AiOptions { EmbeddingModel = "e", ChatModel = "c", JudgeModel = "j", Prices = { ["j"] = new ModelPrice() }, EntityMergeLlm = enabled });
+        var gateway = new AiGateway(llm, new FakeEmbeddingClient(), new InMemoryAiCache(), new InMemoryAiUsage(), new AlwaysAllowLimiter(), options, TimeProvider.System, NullLogger<AiGateway>.Instance);
+        return (new EntityMerger(graph, gateway, options, NullLogger<EntityMerger>.Instance), graph, llm);
+    }
+
+    /// <summary>A confident "same" from the model merges the new name into the existing node, with rule llm so the review table shows it.</summary>
+    [Fact]
+    public async Task A_confident_same_merges_into_the_candidate()
+    {
+        var (merger, graph, llm) = Merging("{\"same\":true,\"candidate\":1,\"reason\":\"same employer\"}");
+        graph.Candidates.Add(new GraphNodeCandidate("stripe payments", "Stripe Payments"));
+
+        var result = await merger.ResolveAsync(EntityResolver.Resolve(NodeTypes.Company, "Stripe"), null, CancellationToken.None);
+
+        Assert.Equal(("stripe payments", EntityResolver.RuleLlm, "Stripe"), (result.Key, result.Rule, result.Display));
+        Assert.Equal(1, llm.Calls);
+    }
+
+    /// <summary>Doubt keeps entities apart: not-same, an invalid candidate number, bad JSON, a disabled option, a rule-merged name and an existing node all mean no merge.</summary>
+    [Fact]
+    public async Task Any_doubt_keeps_entities_apart()
+    {
+        var company = EntityResolver.Resolve(NodeTypes.Company, "Stripe");
+        foreach (var reply in new[] { "{\"same\":false,\"candidate\":null,\"reason\":\"x\"}", "{\"same\":true,\"candidate\":7,\"reason\":\"x\"}", "{\"same\":\"yes\",\"candidate\":1}", "not json" })
+        {
+            var (merger, graph, _) = Merging(reply);
+            graph.Candidates.Add(new GraphNodeCandidate("stripe payments", "Stripe Payments"));
+            Assert.Equal("stripe", (await merger.ResolveAsync(company, null, CancellationToken.None)).Key);
+        }
+
+        var (off, offGraph, offLlm) = Merging("{\"same\":true,\"candidate\":1}", enabled: false);
+        offGraph.Candidates.Add(new GraphNodeCandidate("stripe payments", "Stripe Payments"));
+        Assert.Equal("stripe", (await off.ResolveAsync(company, null, CancellationToken.None)).Key);
+
+        var (on, onGraph, onLlm) = Merging("{\"same\":true,\"candidate\":1}");
+        onGraph.Candidates.Add(new GraphNodeCandidate("stripe", "Stripe")); // already a node: nothing to decide
+        await on.ResolveAsync(company, null, CancellationToken.None);
+        await on.ResolveAsync(EntityResolver.Resolve(NodeTypes.Skill, "k8s"), null, CancellationToken.None); // alias rule already decided it
+
+        Assert.Equal(0, offLlm.Calls + onLlm.Calls);
     }
 }

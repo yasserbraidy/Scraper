@@ -135,10 +135,10 @@ change with another dimension is a new column/migration: recorded as a limitatio
 ## 4. Stage 4: graph  [C1]
 
 - **Ontology first (`graph/ontology.md`), reviewed by you before any extraction code.** Proposal for job data (the PDF's course catalog does not exist in our sites):
-  - Node types (5): `Job` (same entity when same source URL), `Company` (same normalized name), `Skill` (same normalized name, with a small alias list: "JS" = "JavaScript"),
-    `Location` (same normalized place; country/region), `Category` (same normalized name).
-  - Edge types (6) with allowed source -> target and properties: `POSTED_BY` Job -> Company; `REQUIRES_SKILL` Job -> Skill (`kind`: required | preferred);
-    `LOCATED_IN` Job -> Location (`remote`: true/false); `IN_CATEGORY` Job -> Category; `HQ_IN` Company -> Location; `RELATED_SKILL` Skill -> Skill (only when the page states it, e.g. "React/Next.js").
+  - Node types (6, approved): `Job` (same entity when same source URL), `Company` (same normalized name), `Skill` (same normalized name, with a small alias list: "JS" = "JavaScript"),
+    `Location` (same normalized place; country/region), `Category` (same normalized name), `Seniority` (same level after aliases).
+  - Edge types (6) with allowed source -> target and properties: `POSTED_BY` Job -> Company; `REQUIRES_SKILL` Job -> Skill (`kind`: required | nice_to_have);
+    `LOCATED_IN` Job -> Location (`remote`: true/false); `IN_CATEGORY` Job -> Category; `HAS_SENIORITY` Job -> Seniority; `PART_OF` Skill -> Skill (only when the page states it, e.g. "React/Next.js").
   - Identity rules per type, the looser resolution rules (company legal suffixes, skill aliases) listed separately because their merges go into the hand check.
 - **Extraction** (`Application/Features/Graph/ExtractGraphHandler.cs`, job `ExtractGraph(chunkId)`): Phase 1 `Fields` are mapped directly to nodes/edges (company, category,
   region, jobType) **without the LLM**; the LLM only extracts skill requirements and relations from the text, with JSON-schema output validated by `OntologyValidator`

@@ -8,6 +8,7 @@ const COLORS: Record<string, string> = {
   Skill: '#10b981',
   Location: '#8b5cf6',
   Category: '#ec4899',
+  Seniority: '#06b6d4',
 };
 
 const W = 760;

@@ -63,6 +63,39 @@ public static class EntityResolver
         ["remote"] = "anywhere"
     };
 
+    private static readonly Dictionary<string, string> SeniorityAliases = new(StringComparer.Ordinal)
+    {
+        ["sr"] = "senior",
+        ["jr"] = "junior",
+        ["entry level"] = "junior",
+        ["entry"] = "junior",
+        ["mid level"] = "mid",
+        ["middle"] = "mid",
+        ["intermediate"] = "mid",
+        ["staff"] = "lead",
+        ["principal"] = "lead",
+        ["team lead"] = "lead"
+    };
+
+    public const string RuleLlm = "llm";
+
+    /// <summary>
+    /// Cheap, conservative pre-filter for the last-resort model check: two different keys of one type are candidates only when
+    /// the words of one are a strict subset of the words of the other ("stripe" / "stripe payments"). Never decides a merge.
+    /// </summary>
+    public static bool IsMergeCandidate(string keyA, string keyB)
+    {
+        var a = keyA.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
+        var b = keyB.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
+        if (a.Count == 0 || b.Count == 0 || a.SetEquals(b))
+        {
+            return false;
+        }
+
+        var (small, large) = a.Count <= b.Count ? (a, b) : (b, a);
+        return small.IsProperSubsetOf(large) && small.Any(w => w.Length >= 4);
+    }
+
     public static ResolvedEntity Resolve(string type, string name)
     {
         var display = Collapse(name);
@@ -82,6 +115,8 @@ public static class EntityResolver
                 return new ResolvedEntity(type, norm, display, accentChanged ? RuleAccent : RuleExact);
             case NodeTypes.Skill when SkillAliases.TryGetValue(norm, out var skill):
                 return new ResolvedEntity(type, skill, display, RuleAlias);
+            case NodeTypes.Seniority when SeniorityAliases.TryGetValue(norm, out var level):
+                return new ResolvedEntity(type, level, display, RuleAlias);
             case NodeTypes.Location when LocationAliases.TryGetValue(norm, out var place):
                 return new ResolvedEntity(type, place, display, RuleAlias);
             default:

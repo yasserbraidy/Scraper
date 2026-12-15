@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<AiIndexingPolicy>();
         services.AddScoped<Features.Search.HybridSearchService>();
         services.AddScoped<Features.Search.Reranker>();
+        services.AddScoped<Features.Graph.EntityMerger>();
         services.AddScoped<IAiJobHandler, ChunkPageHandler>();
         services.AddScoped<IAiJobHandler, EmbedChunksHandler>();
         services.AddScoped<IAiJobHandler, Features.Graph.ExtractGraphHandler>();
