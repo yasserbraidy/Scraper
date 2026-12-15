@@ -31,6 +31,35 @@ labels are removed, so a page is versioned only when its real content changes.
 Report with the architecture diagram, the life of a URL, crash recovery, the data model, technology choices, benchmark
 and compliance: [docs/report/report.pdf](docs/report/report.pdf) (HTML: `docs/report/report.html`).
 
+## Phase 2: RAG and GraphRAG (Track 1: GraphRAG)
+
+Phase 2 adds cited question answering on top of the crawled data: structure-aware chunking, embeddings in pgvector, hybrid
+(keyword + vector) retrieval, and a knowledge graph in PostgreSQL for multi-hop questions. **Declared track: Track 1, GraphRAG.**
+Plan and stages: [docs/phase2-plan.md](docs/phase2-plan.md). Rules for working on it: [CLAUDE.md](CLAUDE.md).
+
+All model work (chunking, embedding, extraction) runs as queued jobs on the workers (`ai.jobs` queue, same retries, backoff and
+dead-letter handling as crawl jobs). Every call goes through `ILlmClient` / `IEmbeddingClient` (OpenAI implementation), is cached by
+content hash and recorded with its cost (`ai_usage`). Model names, dimensions and prices are in the `Ai` section of
+`appsettings.json`. The API key is read **only from the `OPENAI_API_KEY` environment variable**; export it in your shell before
+`docker compose up` and never put it in `.env` or any file in the repository. `Ai:ExcludedSites` (default `remoteok`, whose robots
+content signals reserve AI use) lists sites whose content is never sent to a model.
+
+### Phase 2 endpoints (all under `/api/v1`, Viewer unless noted)
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /search/hybrid?q=&site=&limit=` | keyword + vector search fused with RRF; both scores per hit |
+| `POST /ask` `{question, mode: "rag"\|"graph", site?, depth?}` | cited answer, refusal when the sources lack it; graph mode also returns the subgraph |
+| `GET /graph/search?q=&type=` | find graph nodes by name |
+| `GET /graph/nodes/{id}/neighbors?depth=` | subgraph within N hops with the evidence (URL + span) of every edge |
+| `GET /graph/stats`, `GET /graph/merges?take=` (Admin) | graph size; random sample of entity merges for the hand check |
+| `GET /ai/usage?days=` | model cost by purpose, model and day; cache hit ratio |
+| `POST /eval/judge` (Admin) | LLM judge used by `scripts/eval.mjs` |
+
+UI: **Ask** (RAG / GraphRAG toggle, numbered citations), **Graph** (neighbourhood explorer, click an edge for its evidence) and
+**AI cost**. Evaluation: [eval/README.md](eval/README.md). Ontology: [graph/ontology.md](graph/ontology.md). Prompts: `prompts/`.
+`scripts/dump-db.sh` writes a database dump; `node scripts/export-merges.mjs` exports 20 entity merges for the hand check.
+
 ## Layout
 
 ```
@@ -163,8 +192,10 @@ version history and diff; or the Changes page.
 
 Every URL is checked against the site's `robots.txt` before it is fetched (cached in Redis), requests carry a descriptive
 User-Agent with a contact address (`Crawler__UserAgent`), and nothing behind logins, paywalls, CAPTCHAs or bot checks is
-crawled. No protection is bypassed. The extractor uses selectors only; no page content is sent to any AI service, and
-nothing is used to train a model.
+crawled. No protection is bypassed. The Phase 1 extractor uses selectors only. In Phase 2, page text of We Work Remotely and Arbeitnow is sent
+to the configured model provider to create embeddings, answer questions and extract graph facts (inference and retrieval, not
+training; nothing is used to train a model). Remote OK is excluded from all AI processing (`Ai:ExcludedSites`) because its
+robots content signals reserve AI use.
 
 | Site | robots.txt | Terms of use (reviewed) | Rate limit | Scope |
 |---|---|---|---|---|
