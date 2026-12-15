@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using Scraper.Application.Abstractions;
 using Scraper.Application.Common;
 using Scraper.Application.Sites;
+using Scraper.Infrastructure.Ai;
 using Scraper.Infrastructure.Crawling;
 using Scraper.Infrastructure.Health;
 using Scraper.Infrastructure.Messaging;
@@ -26,11 +27,12 @@ public static class DependencyInjection
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.Configure<SitesOptions>(configuration.GetSection(SitesOptions.SectionName));
         services.Configure<CrawlerOptions>(configuration.GetSection(CrawlerOptions.SectionName));
+        services.Configure<AiOptions>(configuration.GetSection(AiOptions.SectionName));
 
         // PostgreSQL
         var connectionString = configuration.GetConnectionString("Database")
                                ?? throw new InvalidOperationException("ConnectionStrings:Database is not configured.");
-        services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString, npgsql => npgsql.EnableRetryOnFailure(3)));
+        services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString, npgsql => { npgsql.EnableRetryOnFailure(3); npgsql.UseVector(); }));
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
@@ -41,6 +43,13 @@ public static class DependencyInjection
         services.AddScoped<IDeadLetterRepository, DeadLetterRepository>();
         services.AddScoped<IDocumentReadRepository, DocumentReadRepository>();
         services.AddScoped<ITrackingReadRepository, TrackingReadRepository>();
+        services.AddScoped<IChunkRepository, ChunkRepository>();
+        services.AddScoped<IChunkSearch, ChunkSearch>();
+        services.AddScoped<IGraphRepository, GraphRepository>();
+        services.AddScoped<IAiUsageReadRepository, AiUsageReadRepository>();
+        services.AddScoped<IAiCache, AiCacheStore>();
+        services.AddScoped<IAiUsageRecorder, AiUsageRecorder>();
+        services.AddScoped<IAiDeadLetterRepository, AiDeadLetterRepository>();
 
         // Redis: shared seen set, per-domain token bucket, robots cache, worker heartbeats, locks
         services.AddSingleton<IConnectionMultiplexer>(sp =>
@@ -60,6 +69,16 @@ public static class DependencyInjection
         services.AddSingleton<RabbitMqJobQueue>();
         services.AddSingleton<IJobQueue>(sp => sp.GetRequiredService<RabbitMqJobQueue>());
         services.AddSingleton<RabbitMqJobConsumer>();
+        services.AddSingleton<RabbitMqAiJobQueue>();
+        services.AddSingleton<IAiJobQueue>(sp => sp.GetRequiredService<RabbitMqAiJobQueue>());
+        services.AddSingleton<RabbitMqAiJobConsumer>();
+
+        // Model work: one swappable client per capability (OpenAI today); the key comes from the environment only.
+        services.AddHttpClient(OpenAiHttp.HttpClientName);
+        services.AddSingleton<OpenAiKeyProvider>();
+        services.AddSingleton<OpenAiHttp>();
+        services.AddSingleton<ILlmClient, OpenAiLlmClient>();
+        services.AddSingleton<IEmbeddingClient, OpenAiEmbeddingClient>();
 
         // Fetching and parsing
         services.AddSingleton<ISiteCatalog, JsonSiteCatalog>();

@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.Extensions.Options;
 using Scraper.Application.Abstractions;
+using Scraper.Application.Features.Ai;
 using Scraper.Application.Features.Crawls;
 using Scraper.Application.Features.Processing;
 using Scraper.Infrastructure;
@@ -121,6 +122,7 @@ public sealed class MaintenanceService(
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        var tick = 0;
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             try
@@ -137,11 +139,61 @@ public sealed class MaintenanceService(
                 {
                     logger.LogWarning("Maintenance failed: {Error}", result.Error.Message);
                 }
+
+                // Lost AI jobs are looked for once a minute (a pass every 5 s would flood a backed-up queue with duplicates).
+                if (++tick % 12 == 0)
+                {
+                    await scope.ServiceProvider.GetRequiredService<ISender>().Send(new ReconcileAiIndexCommand(), stoppingToken);
+                }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 logger.LogWarning("Maintenance pass failed: {Message}", ex.Message);
             }
         }
+    }
+}
+
+/// <summary>
+/// Runs one AI job (chunk, embed, extract) and applies the outcome to the queue, exactly like <see cref="CrawlJobProcessor"/>:
+/// the worker holds no state, so any worker can take over any AI job.
+/// </summary>
+public sealed class AiJobProcessor(IServiceScopeFactory scopes, IAiJobQueue queue, ILogger<AiJobProcessor> logger)
+{
+    /// <returns>True when the message can be acknowledged.</returns>
+    public async Task<bool> ProcessAsync(AiJob job, bool redelivered, CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        if (redelivered)
+        {
+            logger.LogWarning("Picked up a redelivered AI job (a previous worker did not finish it): {Key}", job.Key);
+        }
+
+        var result = await scope.ServiceProvider.GetRequiredService<ISender>().Send(new ProcessAiJobCommand(job), ct);
+        var disposition = result.IsSuccess ? result.Value : new JobDisposition.Completed();
+        switch (disposition)
+        {
+            case JobDisposition.Retry retry:
+                await queue.ScheduleAsync(job.NextAttempt(), retry.Delay, ct);
+                break;
+            case JobDisposition.Defer defer:
+                await queue.ScheduleAsync(job, defer.Delay, ct);
+                break;
+            case JobDisposition.Dead dead:
+                await queue.SendToDeadLetterAsync(job, dead.Error, ct);
+                break;
+        }
+
+        return true;
+    }
+}
+
+/// <summary>Consumes the AI queue until the host stops.</summary>
+public sealed class AiConsumerService(RabbitMqAiJobConsumer consumer, AiJobProcessor processor, ILogger<AiConsumerService> logger) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        logger.LogInformation("Worker {Worker} consuming AI jobs", WorkerIdentity.Id);
+        await consumer.RunAsync(processor.ProcessAsync, stoppingToken);
     }
 }

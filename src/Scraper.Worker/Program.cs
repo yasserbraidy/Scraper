@@ -17,7 +17,9 @@ builder.Services
 
 builder.Services.AddSingleton<WorkerStats>();
 builder.Services.AddSingleton<CrawlJobProcessor>();
+builder.Services.AddSingleton<AiJobProcessor>();
 builder.Services.AddHostedService<CrawlConsumerService>();
+builder.Services.AddHostedService<AiConsumerService>();
 builder.Services.AddHostedService<HeartbeatService>();
 builder.Services.AddHostedService<MaintenanceService>();
 
