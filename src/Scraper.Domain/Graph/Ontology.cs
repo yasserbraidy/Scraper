@@ -1,0 +1,56 @@
+namespace Scraper.Domain.Graph;
+
+/// <summary>Node types of the job graph. The names are the values stored in <c>kg_node.type</c>.</summary>
+public static class NodeTypes
+{
+    public const string Job = "Job";
+    public const string Company = "Company";
+    public const string Skill = "Skill";
+    public const string Location = "Location";
+    public const string Category = "Category";
+
+    public static readonly IReadOnlyList<string> All = [Job, Company, Skill, Location, Category];
+}
+
+/// <summary>Edge types of the job graph. The names are the values stored in <c>kg_edge.type</c>.</summary>
+public static class EdgeTypes
+{
+    public const string PostedBy = "POSTED_BY";
+    public const string RequiresSkill = "REQUIRES_SKILL";
+    public const string LocatedIn = "LOCATED_IN";
+    public const string InCategory = "IN_CATEGORY";
+    public const string HqIn = "HQ_IN";
+    public const string RelatedSkill = "RELATED_SKILL";
+}
+
+/// <summary>The ontology: which edge types exist and between which node types they are allowed. Mirrors graph/ontology.md.</summary>
+public static class Ontology
+{
+    private static readonly Dictionary<string, (string Source, string Target)> Edges = new(StringComparer.Ordinal)
+    {
+        [EdgeTypes.PostedBy] = (NodeTypes.Job, NodeTypes.Company),
+        [EdgeTypes.RequiresSkill] = (NodeTypes.Job, NodeTypes.Skill),
+        [EdgeTypes.LocatedIn] = (NodeTypes.Job, NodeTypes.Location),
+        [EdgeTypes.InCategory] = (NodeTypes.Job, NodeTypes.Category),
+        [EdgeTypes.HqIn] = (NodeTypes.Company, NodeTypes.Location),
+        [EdgeTypes.RelatedSkill] = (NodeTypes.Skill, NodeTypes.Skill)
+    };
+
+    public static IReadOnlyCollection<string> EdgeTypeNames => Edges.Keys;
+
+    public static bool IsNodeType(string type) => NodeTypes.All.Contains(type, StringComparer.Ordinal);
+
+    public static bool IsEdgeType(string type) => Edges.ContainsKey(type);
+
+    /// <summary>True when <paramref name="edgeType"/> exists and may connect these two node types, in this direction.</summary>
+    public static bool IsAllowed(string edgeType, string sourceType, string targetType) =>
+        Edges.TryGetValue(edgeType, out var e) && e.Source == sourceType && e.Target == targetType;
+
+    /// <summary>Property names an edge type may carry (anything else is dropped).</summary>
+    public static IReadOnlyList<string> PropertyNames(string edgeType) => edgeType switch
+    {
+        EdgeTypes.RequiresSkill => ["kind"],
+        EdgeTypes.LocatedIn => ["remote"],
+        _ => []
+    };
+}
