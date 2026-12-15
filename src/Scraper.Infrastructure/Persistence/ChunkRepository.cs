@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Scraper.Application.Abstractions;
+using Scraper.Domain.Documents;
 using Scraper.Domain.Entities;
 using Scraper.Domain.Enums;
 
@@ -7,7 +8,20 @@ namespace Scraper.Infrastructure.Persistence;
 
 public sealed class ChunkRepository(AppDbContext db) : IChunkRepository
 {
-    public async Task<ChunkSource?> GetSourceAsync(Guid pageVersionId, CancellationToken ct) =>
+    public async Task<ChunkSource?> GetSourceAsync(Guid pageVersionId, CancellationToken ct)
+    {
+        var source = await QuerySourceAsync(pageVersionId, ct);
+        if (source is null)
+        {
+            return null;
+        }
+
+        var links = await db.PageLinks.AsNoTracking().Where(l => l.PageVersionId == pageVersionId)
+            .Select(l => new ExtractedLink(l.TargetUrl, l.Text)).ToListAsync(ct);
+        return source with { Links = links };
+    }
+
+    private async Task<ChunkSource?> QuerySourceAsync(Guid pageVersionId, CancellationToken ct) =>
         await (from v in db.PageVersions.AsNoTracking()
                join p in db.Pages.AsNoTracking() on v.PageId equals p.Id
                where v.Id == pageVersionId
@@ -29,6 +43,39 @@ public sealed class ChunkRepository(AppDbContext db) : IChunkRepository
 
         await db.PageChunks.AddRangeAsync(chunks, ct);
     }
+
+    public async Task<IReadOnlyList<UnindexedVersion>> ListCurrentVersionsAsync(string? site, int take, Func<UnindexedVersion, bool> accept, CancellationToken ct)
+    {
+        var query = from p in db.Pages.AsNoTracking()
+                    join v in db.PageVersions.AsNoTracking() on p.CurrentVersionId equals (Guid?)v.Id
+                    where p.Status == PageStatus.Active && (site == null || p.SiteKey == site)
+                    orderby p.Url
+                    select new UnindexedVersion(v.Id, p.SiteKey, p.Url);
+
+        var found = new List<UnindexedVersion>();
+        await foreach (var candidate in query.AsAsyncEnumerable().WithCancellation(ct))
+        {
+            if (accept(candidate))
+            {
+                found.Add(candidate);
+                if (found.Count >= take)
+                {
+                    break;
+                }
+            }
+        }
+
+        return found;
+    }
+
+    public async Task<IReadOnlyList<ChunkInfo>> GetCurrentChunksByUrlAsync(string url, string setting, CancellationToken ct) =>
+        (await db.PageChunks.AsNoTracking()
+            .Where(c => c.SourceUrl == url && c.IsCurrent && c.ChunkSetting == setting)
+            .OrderBy(c => c.ChunkIndex)
+            .Select(c => new { c.Id, c.ChunkIndex, c.HeadingPath, c.TokenCount, c.Text })
+            .ToListAsync(ct))
+        .Select(c => new ChunkInfo(c.Id, c.ChunkIndex, c.HeadingPath, c.TokenCount, c.Text.Length <= 160 ? c.Text : c.Text[..160]))
+        .ToList();
 
     public async Task<IReadOnlyList<PageChunk>> GetChunksAsync(Guid pageVersionId, string setting, CancellationToken ct) =>
         await db.PageChunks.AsNoTracking()

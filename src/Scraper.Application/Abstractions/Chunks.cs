@@ -6,13 +6,23 @@ namespace Scraper.Application.Abstractions;
 /// <summary>A page version as the chunker needs it.</summary>
 public sealed record ChunkSource(
     Guid PageId, Guid PageVersionId, int VersionNo, string SiteKey, string Url, string Title,
-    IReadOnlyList<ContentBlock> Blocks, IReadOnlyDictionary<string, string> Fields, bool IsCurrentVersion);
+    IReadOnlyList<ContentBlock> Blocks, IReadOnlyDictionary<string, string> Fields, bool IsCurrentVersion,
+    IReadOnlyList<ExtractedLink>? Links = null);
 
 /// <summary>A current page version that has not been fully indexed yet (found by the reconciler).</summary>
 public sealed record UnindexedVersion(Guid PageVersionId, string SiteKey, string Url);
 
+/// <summary>A current chunk, as listed for evaluation gold sets and debugging.</summary>
+public sealed record ChunkInfo(Guid ChunkId, int ChunkIndex, string HeadingPath, int TokenCount, string Preview);
+
 public interface IChunkRepository
 {
+    /// <summary>All active pages' current versions (optionally one site) that pass <paramref name="accept"/>, at most <paramref name="take"/>. Used to re-index everything.</summary>
+    Task<IReadOnlyList<UnindexedVersion>> ListCurrentVersionsAsync(string? site, int take, Func<UnindexedVersion, bool> accept, CancellationToken ct);
+
+    /// <summary>The current chunks of the page with this URL, in order.</summary>
+    Task<IReadOnlyList<ChunkInfo>> GetCurrentChunksByUrlAsync(string url, string setting, CancellationToken ct);
+
     Task<ChunkSource?> GetSourceAsync(Guid pageVersionId, CancellationToken ct);
 
     /// <summary>

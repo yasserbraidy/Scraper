@@ -14,6 +14,8 @@ Run (needs the stack up and a key exported in the shell for the answer and judge
 EVAL_EMAIL=... EVAL_PASSWORD=... node scripts/eval.mjs --mode rag --sample 10
 ```
 
+Once the pages are indexed, `node scripts/eval-resolve-chunks.mjs` adds `evidence_chunks` (chunk ids of each source page) to every question; picking the chunk that really holds the answer stays a human check.
+
 It writes `results.<mode>.json` and, with `--sample`, `handcheck.<mode>.md` for grading ten answers by hand.
 Metrics: groundedness (`prompts/grounded.v1.md`: every claim supported by the cited snippets), Recall@5 (expected pages among the first five retrieved), correctness (LLM judge, `prompts/judge.v1.md`), refusal
 rate on the unanswerable questions.

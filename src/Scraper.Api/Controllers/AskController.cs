@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Scraper.Api.Common;
+using Scraper.Application.Features.Ai;
 using Scraper.Application.Features.Ask;
 using Scraper.Application.Features.Search;
 
@@ -41,6 +42,17 @@ public sealed class AskController(ISender sender) : ControllerBase
     [Authorize(Policy = Policies.Admin)]
     public async Task<IActionResult> Grounded([FromBody] GroundedRequest request, CancellationToken ct) =>
         this.ToActionResult(await sender.Send(new CheckGroundednessCommand(request.Answer ?? string.Empty, request.Snippets ?? []), ct));
+
+    /// <summary>Queues re-indexing of every current page version (optionally one site). Returns how many were queued; the work happens on the workers.</summary>
+    [HttpPost("ai/reindex")]
+    [Authorize(Policy = Policies.Admin)]
+    public async Task<IActionResult> Reindex([FromQuery] string? site, CancellationToken ct) =>
+        this.ToActionResult(await sender.Send(new ReindexCommand(site), ct));
+
+    /// <summary>The current chunks of a page: their ids are the evidence ids of gold answers.</summary>
+    [HttpGet("chunks")]
+    public async Task<IActionResult> Chunks([FromQuery] string url, CancellationToken ct) =>
+        this.ToActionResult(await sender.Send(new GetChunksByUrlQuery(url ?? string.Empty), ct));
 
     /// <summary>What indexing, answering and judging cost: totals, real versus cache-served, by purpose, model and day.</summary>
     [HttpGet("ai/usage")]

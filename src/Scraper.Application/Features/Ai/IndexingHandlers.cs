@@ -148,3 +148,42 @@ public sealed class ReconcileAiIndexHandler(
         return published;
     }
 }
+
+/// <summary>Queues chunking (and from it embedding and extraction) of every current page version, for example after changing the chunk setting or the embedding model. Enqueue only: no model work happens in the request.</summary>
+public sealed record ReindexCommand(string? Site) : ICommand<int>;
+
+public sealed class ReindexHandler(
+    IChunkRepository chunks,
+    IAiJobQueue queue,
+    ISiteCatalog sites,
+    AiIndexingPolicy policy) : ICommandHandler<ReindexCommand, int>
+{
+    public const int MaxVersions = 20000;
+
+    public async Task<Domain.Common.Result<int>> Handle(ReindexCommand request, CancellationToken ct)
+    {
+        var site = string.IsNullOrWhiteSpace(request.Site) ? null : request.Site;
+        if (site is not null && sites.Find(site) is null)
+        {
+            return Domain.Common.Error.NotFound("ai.unknown_site", $"No site '{site}'.");
+        }
+
+        var accept = (UnindexedVersion v) => sites.Find(v.SiteKey) is { } def && policy.ShouldIndex(def, v.Url);
+        var versions = await chunks.ListCurrentVersionsAsync(site, MaxVersions, accept, ct);
+        foreach (var v in versions)
+        {
+            await queue.PublishAsync(AiJob.Create(AiJobType.ChunkPage, v.PageVersionId), ct);
+        }
+
+        return versions.Count;
+    }
+}
+
+/// <summary>The current chunks of one page (ids, heading paths): the evidence ids for gold answers.</summary>
+public sealed record GetChunksByUrlQuery(string Url) : IQuery<IReadOnlyList<ChunkInfo>>;
+
+public sealed class GetChunksByUrlHandler(IChunkRepository chunks, IOptions<AiOptions> options) : IQueryHandler<GetChunksByUrlQuery, IReadOnlyList<ChunkInfo>>
+{
+    public async Task<Domain.Common.Result<IReadOnlyList<ChunkInfo>>> Handle(GetChunksByUrlQuery request, CancellationToken ct) =>
+        Domain.Common.Result<IReadOnlyList<ChunkInfo>>.Success(await chunks.GetCurrentChunksByUrlAsync(request.Url, options.Value.ChunkSetting, ct));
+}
