@@ -42,7 +42,7 @@ public sealed class AiOptions
     public Dictionary<string, ModelPrice> Prices { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Total attempts (first try included) before an AI job is dead-lettered.</summary>
-    public int MaxAttempts { get; set; } = 5;
+    public int MaxAttempts { get; set; } = 3;
 
     public double BackoffBaseSeconds { get; set; } = 4;
     public double BackoffMaxSeconds { get; set; } = 300;
@@ -53,7 +53,7 @@ public sealed class AiOptions
     /// <summary>Provider request budget shared by all workers (Redis token bucket). 0 disables the limit.</summary>
     public double RequestsPerMinute { get; set; }
 
-    public int RequestTimeoutSeconds { get; set; } = 60;
+    public int RequestTimeoutSeconds { get; set; } = 120;
 
     /// <summary>Calls that would push this month's spend past the budget are refused. 0 disables the guard.</summary>
     public decimal MonthlyBudgetUsd { get; set; }

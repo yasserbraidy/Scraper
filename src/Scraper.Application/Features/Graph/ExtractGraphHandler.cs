@@ -52,7 +52,7 @@ public sealed class ExtractGraphHandler(
     IOptions<AiOptions> options,
     ILogger<ExtractGraphHandler> logger) : IAiJobHandler
 {
-    public const string PromptVersion = "extract.v2";
+    public const string PromptVersion = "extract.v3";
     private const int MaxChunksPerVersion = 12;
     private static readonly string JsonSchema = ExtractionSchema.Build();
 
@@ -97,6 +97,16 @@ public sealed class ExtractGraphHandler(
         if (options.Value.GraphLinkEdges && source.Links is { Count: > 0 })
         {
             edges.AddRange(LinkEdges.Build(source, pageType, page, rows[0]));
+        }
+
+        if (pageType == NodeTypes.Company)
+        {
+            // The ontology has no edge that starts at a Company, so a model could only propose edges the validator must reject.
+            // No model call is made; the page stays searchable by RAG. Link edges (not model output) are still stored.
+            logs.Add(new GraphLogWrite(null, "skipped", $"company profile page: no ontology edge starts at a Company ({source.Url})"));
+            await graph.ApplyVersionAsync(job.PageVersionId, edges, logs, ct);
+            logger.LogInformation("Skipped model extraction for company profile {Url} ({Edges} link edges)", source.Url, edges.Count);
+            return;
         }
 
         var system = PromptTemplates.Load(PromptVersion);

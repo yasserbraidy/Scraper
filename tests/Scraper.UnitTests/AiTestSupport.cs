@@ -1,5 +1,6 @@
 using Scraper.Application.Abstractions;
 using Scraper.Domain.Entities;
+using Scraper.Domain.Enums;
 
 namespace Scraper.UnitTests;
 
@@ -103,6 +104,9 @@ internal sealed class InMemoryAiDeadLetters : IAiDeadLetterRepository
 {
     public List<AiDeadLetter> Rows { get; } = [];
     public Task<AiDeadLetter?> GetByKeyAsync(string jobKey, CancellationToken ct) => Task.FromResult(Rows.FirstOrDefault(r => r.JobKey == jobKey));
+
+    public Task<IReadOnlySet<string>> GetDeadKeysAsync(IReadOnlyCollection<string> jobKeys, CancellationToken ct) =>
+        Task.FromResult<IReadOnlySet<string>>(Rows.Where(r => r.Status == AiDeadLetterStatus.Dead && jobKeys.Contains(r.JobKey)).Select(r => r.JobKey).ToHashSet());
 
     public Task AddAsync(AiDeadLetter job, CancellationToken ct)
     {

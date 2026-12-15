@@ -113,10 +113,12 @@ Ontology document: [graph/ontology.md](../graph/ontology.md) (definition and exa
 - Node types (6): Job, Company, Skill, Location, Category, Seniority.
 - Edge types (6, plus one built from links): `POSTED_BY`, `REQUIRES_SKILL` (`kind`: required | nice_to_have), `LOCATED_IN`, `IN_CATEGORY`,
   `HAS_SENIORITY`, `PART_OF`; bonus `LINKS_TO` comes from the crawler's link table and is never model output.
-- Extraction uses a strict JSON schema generated from the ontology (prompt `prompts/extract.v2.md`) and the output is validated again
+- Extraction uses a strict JSON schema generated from the ontology (prompt `prompts/extract.v3.md`) and the output is validated again
   before storage (endpoint types, verbatim span). Every edge has at least one `kg_evidence` row (chunk, page version, URL, span).
 - Entity resolution: rules `exact`, `suffix`, `alias`, `accent`; last resort `llm` (`prompts/merge.v1.md`), conservative, only for strict
   word-subset candidates. Every merge is a `kg_merge_log` row.
+- Company profile pages (`/company/...`) are not sent to the model: the ontology has no edge that starts at a Company, so they are logged as `skipped` in
+  `kg_extraction_log` (reason and URL). They stay searchable by RAG; graph mode cannot use their text.
 - Update flow: delete the evidence of the old version's chunks, re-extract, delete edges without evidence, then nodes without edges.
 
 Measured on the indexed data (all TODO until indexing has run):

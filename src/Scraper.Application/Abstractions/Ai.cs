@@ -82,5 +82,8 @@ public interface IAiJobHandler
 public interface IAiDeadLetterRepository
 {
     Task<AiDeadLetter?> GetByKeyAsync(string jobKey, CancellationToken ct);
+
+    /// <summary>Of these job keys, the ones that sit in the dead-letter table (still dead, not retried). The reconciler does not queue them again.</summary>
+    Task<IReadOnlySet<string>> GetDeadKeysAsync(IReadOnlyCollection<string> jobKeys, CancellationToken ct);
     Task AddAsync(AiDeadLetter job, CancellationToken ct);
 }

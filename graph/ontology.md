@@ -67,5 +67,8 @@ have no edge left. Running it twice gives the same graph.
 
 ## Known limits
 
+Company profile pages (`/company/<slug>`) are **not extracted**: no edge of this ontology starts at a Company, so a model could only propose
+edges the validator must reject. They are logged as `skipped` (reason and URL) and remain searchable by RAG.
+
 Job pages are shallow (a job points to a company, some skills and a place), so most multi-hop questions have chains of only
 two or three edges. Listing pages (category pages) are not extracted; their links are only used through the bonus `LINKS_TO` edges.

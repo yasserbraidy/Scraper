@@ -14,7 +14,7 @@ Edge types and their allowed direction:
 In "props" give "kind" only for REQUIRES_SKILL and "remote" only for LOCATED_IN; use null for every property that does not apply.
 
 Rules:
-1. Every edge needs a "span": an exact, verbatim quote (copy-paste, at most 200 characters) from the passage that states it. An edge without a verbatim span will be discarded.
+1. Every edge needs a "span": an exact, verbatim quote (copy-paste, at most 200 characters) from the text after "Text:" that states it. Only that text counts as evidence: the page title and the section line above it are context, never quote them. If the fact is only in the title or the section line, do not create the edge. A span that is not found verbatim in the text (ignoring only extra spaces and letter case) will be discarded.
 2. Use short canonical names ("Kubernetes", "Berlin", "Back-End Programming", "Senior"), not sentences.
 3. Only extract what the passage states. Do not infer, do not add skills that are not mentioned.
 4. Skills are technologies, tools, languages, methods; not soft skills or generic words.

@@ -1,3 +1,4 @@
+using Scraper.Domain.Entities;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Scraper.Application.Abstractions;
@@ -211,12 +212,40 @@ public class IndexingTests
         rig.Chunks.Sources[chunked] = rig.Chunks.Sources[chunked] with { PageId = Guid.NewGuid() };
         await rig.Chunking.HandleAsync(AiJob.Create(AiJobType.ChunkPage, chunked), CancellationToken.None);
         rig.Queue.Published.Clear();
-        var handler = new ReconcileAiIndexHandler(rig.Chunks, rig.Queue, new FakeGraph(), Catalog(), new AiIndexingPolicy(rig.Opts), rig.Opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
+        var handler = new ReconcileAiIndexHandler(rig.Chunks, rig.Queue, new FakeGraph(), new InMemoryAiDeadLetters(), Catalog(), new AiIndexingPolicy(rig.Opts), rig.Opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
 
         var result = await handler.Handle(new ReconcileAiIndexCommand(), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Contains(rig.Queue.Published, j => j.Type == AiJobType.ChunkPage && j.PageVersionId == unchunked);
         Assert.Contains(rig.Queue.Published, j => j.Type == AiJobType.EmbedChunks && j.PageVersionId == chunked);
+    }
+
+    /// <summary>A job that was dead-lettered is not queued again by the reconciler (retries stay bounded); other lost work still is.</summary>
+    [Fact]
+    public async Task The_reconciler_does_not_requeue_dead_lettered_jobs()
+    {
+        var rig = new Rig();
+        var dead = rig.AddVersion(1, true, "Failed for good.");
+        var lost = rig.AddVersion(1, true, "Just lost.");
+        rig.Queue.Published.Clear();
+        var letters = new InMemoryAiDeadLetters();
+        letters.Rows.Add(AiDeadLetter.Create(AiJobType.ChunkPage, AiJob.Create(AiJobType.ChunkPage, dead).Key, "{}", 3, "timed out", DateTimeOffset.UtcNow));
+        var handler = new ReconcileAiIndexHandler(rig.Chunks, rig.Queue, new FakeGraph(), letters, Catalog(), new AiIndexingPolicy(rig.Opts), rig.Opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
+
+        await handler.Handle(new ReconcileAiIndexCommand(), CancellationToken.None);
+
+        Assert.DoesNotContain(rig.Queue.Published, j => j.PageVersionId == dead);
+        Assert.Contains(rig.Queue.Published, j => j.Type == AiJobType.ChunkPage && j.PageVersionId == lost);
+    }
+
+    /// <summary>The defaults bound the retries: three attempts in total, and a 120 second request budget for the model.</summary>
+    [Fact]
+    public void Retries_are_bounded_and_the_request_timeout_is_two_minutes()
+    {
+        var options = new AiOptions();
+
+        Assert.Equal(3, options.MaxAttempts);
+        Assert.Equal(120, options.RequestTimeoutSeconds);
     }
 }

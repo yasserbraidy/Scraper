@@ -318,7 +318,7 @@ public class GraphTests
         var queue = new RecordingAiQueue();
         var opts = Microsoft.Extensions.Options.Options.Create(new AiOptions { ChunkSetting = "structure", ExcludedSites = ["remoteok"] });
         var catalog = new GraphCatalog();
-        var handler = new ReconcileAiIndexHandler(new InMemoryChunks(), queue, graph, catalog, new AiIndexingPolicy(opts), opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
+        var handler = new ReconcileAiIndexHandler(new InMemoryChunks(), queue, graph, new InMemoryAiDeadLetters(), catalog, new AiIndexingPolicy(opts), opts, TimeProvider.System, NullLogger<ReconcileAiIndexHandler>.Instance);
 
         await handler.Handle(new ReconcileAiIndexCommand(), CancellationToken.None);
 
@@ -602,7 +602,7 @@ public class GraphTests
         await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
 
         Assert.Equal(ExtractionSchema.Build(), rig.Llm.LastRequest!.JsonSchema);
-        Assert.Equal("extract.v2", rig.Llm.LastRequest.PromptVersion);
+        Assert.Equal("extract.v3", rig.Llm.LastRequest.PromptVersion);
     }
 
     /// <summary>Seniority spellings collapse by alias (Sr and Senior are one level); candidates for the model check are only strict word-subsets.</summary>
@@ -661,5 +661,56 @@ public class GraphTests
         await on.ResolveAsync(EntityResolver.Resolve(NodeTypes.Skill, "k8s"), null, CancellationToken.None); // alias rule already decided it
 
         Assert.Equal(0, offLlm.Calls + onLlm.Calls);
+    }
+
+    // --- company pages skipped; span comparison ---
+
+    /// <summary>A company profile page is not sent to the model: it is logged as skipped with the reason and its URL, and no edge from the model is stored.</summary>
+    [Fact]
+    public async Task A_company_profile_is_skipped_without_a_model_call_and_logged_with_its_url()
+    {
+        const string url = "https://weworkremotely.com/company/acme";
+        var rig = new Rig(GoodOutput, url);
+
+        await rig.Handler.HandleAsync(AiJob.Create(AiJobType.ExtractGraph, rig.Version), CancellationToken.None);
+
+        var (_, edges, logs) = Assert.Single(rig.Graph.Applied);
+        Assert.Equal(0, rig.Llm.Calls);
+        Assert.DoesNotContain(edges, e => e.EdgeType != EdgeTypes.LinksTo);
+        var log = Assert.Single(logs);
+        Assert.Equal("skipped", log.Status);
+        Assert.Contains("company profile", log.Error);
+        Assert.Contains(url, log.Error);
+    }
+
+    private static int AcceptedEdges(string span, string chunk = ChunkText) =>
+        OntologyValidator.Validate(
+            Output(new[] { new { @ref = "n1", type = "Skill", name = "Rust" } }, new[] { new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", span } }),
+            Page, chunk).Edges.Count;
+
+    /// <summary>A span is accepted when it matches the chunk after normalizing whitespace and letter case only.</summary>
+    [Theory]
+    [InlineData("five years of Rust")]
+    [InlineData("FIVE YEARS OF RUST")]
+    [InlineData("five   years\nof\tRust")]
+    [InlineData("  five years of Rust  ")]
+    public void A_span_matches_after_whitespace_and_case_normalization(string span) => Assert.Equal(1, AcceptedEdges(span));
+
+    /// <summary>No fuzzy matching: a different word, changed punctuation, a paraphrase, a quote from the page title or an empty span are all rejected.</summary>
+    [Theory]
+    [InlineData("five years of Go")]
+    [InlineData("five years, of Rust")]
+    [InlineData("five years working with Rust")]
+    [InlineData("Senior Rust Engineer")]
+    [InlineData("Rust and Kubernetes experience")]
+    [InlineData("")]
+    public void Spans_that_are_not_in_the_chunk_even_loosely_are_rejected(string span)
+    {
+        var result = OntologyValidator.Validate(
+            Output(new[] { new { @ref = "n1", type = "Skill", name = "Rust" } }, new[] { new { type = "REQUIRES_SKILL", source = "PAGE", target = "n1", span } }),
+            Page, ChunkText);
+
+        Assert.Empty(result.Edges);
+        Assert.Equal("span_not_in_chunk", Assert.Single(result.Rejections).Reason);
     }
 }

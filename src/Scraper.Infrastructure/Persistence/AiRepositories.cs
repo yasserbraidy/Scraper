@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Scraper.Application.Abstractions;
 using Scraper.Domain.Entities;
+using Scraper.Domain.Enums;
 
 namespace Scraper.Infrastructure.Persistence;
 
@@ -45,6 +46,11 @@ public sealed class AiDeadLetterRepository(AppDbContext db) : IAiDeadLetterRepos
 {
     public Task<AiDeadLetter?> GetByKeyAsync(string jobKey, CancellationToken ct) =>
         db.AiDeadLetters.FirstOrDefaultAsync(d => d.JobKey == jobKey, ct);
+
+    public async Task<IReadOnlySet<string>> GetDeadKeysAsync(IReadOnlyCollection<string> jobKeys, CancellationToken ct) =>
+        jobKeys.Count == 0
+            ? new HashSet<string>()
+            : (await db.AiDeadLetters.AsNoTracking().Where(d => d.Status == AiDeadLetterStatus.Dead && jobKeys.Contains(d.JobKey)).Select(d => d.JobKey).ToListAsync(ct)).ToHashSet();
 
     public async Task AddAsync(AiDeadLetter job, CancellationToken ct) => await db.AiDeadLetters.AddAsync(job, ct);
 }

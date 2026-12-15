@@ -106,6 +106,7 @@ public sealed class ReconcileAiIndexHandler(
     IChunkRepository chunks,
     IAiJobQueue queue,
     IGraphRepository graph,
+    IAiDeadLetterRepository deadLetters,
     ISiteCatalog sites,
     AiIndexingPolicy policy,
     IOptions<AiOptions> options,
@@ -122,19 +123,19 @@ public sealed class ReconcileAiIndexHandler(
         var published = 0;
 
         var accept = (UnindexedVersion v) => sites.Find(v.SiteKey) is { } site && policy.ShouldIndex(site, v.Url);
-        foreach (var v in await chunks.FindVersionsWithoutChunksAsync(setting, olderThan, BatchSize, accept, ct))
+        foreach (var v in await NotDeadAsync(AiJobType.ChunkPage, await chunks.FindVersionsWithoutChunksAsync(setting, olderThan, BatchSize, accept, ct), ct))
         {
             await queue.PublishAsync(AiJob.Create(AiJobType.ChunkPage, v.PageVersionId), ct);
             published++;
         }
 
-        foreach (var v in await chunks.FindVersionsWithoutEmbeddingsAsync(setting, olderThan, BatchSize, ct))
+        foreach (var v in await NotDeadAsync(AiJobType.EmbedChunks, await chunks.FindVersionsWithoutEmbeddingsAsync(setting, olderThan, BatchSize, ct), ct))
         {
             await queue.PublishAsync(AiJob.Create(AiJobType.EmbedChunks, v.PageVersionId), ct);
             published++;
         }
 
-        foreach (var v in await graph.FindVersionsWithoutExtractionAsync(setting, olderThan, BatchSize, ct))
+        foreach (var v in await NotDeadAsync(AiJobType.ExtractGraph, await graph.FindVersionsWithoutExtractionAsync(setting, olderThan, BatchSize, ct), ct))
         {
             await queue.PublishAsync(AiJob.Create(AiJobType.ExtractGraph, v.PageVersionId), ct);
             published++;
@@ -146,6 +147,16 @@ public sealed class ReconcileAiIndexHandler(
         }
 
         return published;
+    }
+
+    /// <summary>
+    /// A job that exhausted its attempts sits in the dead-letter table and is not queued again by the reconciler: retries are
+    /// bounded by MaxAttempts, and a person decides whether to requeue (so a failing job cannot loop and keep costing money).
+    /// </summary>
+    private async Task<IReadOnlyList<UnindexedVersion>> NotDeadAsync(AiJobType type, IReadOnlyList<UnindexedVersion> versions, CancellationToken ct)
+    {
+        var dead = await deadLetters.GetDeadKeysAsync(versions.Select(v => AiJob.Create(type, v.PageVersionId).Key).ToList(), ct);
+        return dead.Count == 0 ? versions : versions.Where(v => !dead.Contains(AiJob.Create(type, v.PageVersionId).Key)).ToList();
     }
 }
 
