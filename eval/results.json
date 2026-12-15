@@ -1,7 +1,7 @@
 {
   "ranAt": {
     "rag": "2026-12-15T21:03:51.160Z",
-    "graph": "2026-12-15T21:05:15.386Z"
+    "graph": "2026-12-15T22:00:49.465Z"
   },
   "modes": {
     "rag": {
@@ -51,37 +51,37 @@
     },
     "graph": {
       "n": 30,
-      "recallAt5": 0.4294871794871795,
-      "correctness": 0.11538461538461539,
+      "recallAt5": 0.5641025641025641,
+      "correctness": 0.23076923076923078,
       "refusalRate": 1,
       "groundedness": 0.46153846153846156,
       "falseRefusalRate": 0.5,
       "byCategory": {
         "single-fact": {
           "n": 10,
-          "recallAt5": 0.4,
-          "correctness": 0.1,
+          "recallAt5": 0.6,
+          "correctness": 0.2,
           "refusalRate": null,
-          "groundedness": 0
+          "groundedness": 0.3333333333333333
         },
         "multi-source": {
           "n": 6,
-          "recallAt5": 0.27777777777777773,
+          "recallAt5": 0.3611111111111111,
           "correctness": 0,
           "refusalRate": null,
-          "groundedness": 0.5
+          "groundedness": 0
         },
         "multi-hop": {
           "n": 8,
-          "recallAt5": 0.4375,
-          "correctness": 0.125,
+          "recallAt5": 0.5625,
+          "correctness": 0.25,
           "refusalRate": null,
           "groundedness": 0.5714285714285714
         },
         "listing": {
           "n": 2,
           "recallAt5": 1,
-          "correctness": 0.5,
+          "correctness": 1,
           "refusalRate": null,
           "groundedness": 0.5
         },
@@ -105,9 +105,9 @@
         "refusalRate": null
       },
       "graph": {
-        "recallAt5": 0.4,
-        "correctness": 0.1,
-        "groundedness": 0,
+        "recallAt5": 0.6,
+        "correctness": 0.2,
+        "groundedness": 0.3333333333333333,
         "refusalRate": null
       }
     },
@@ -120,9 +120,9 @@
         "refusalRate": null
       },
       "graph": {
-        "recallAt5": 0.27777777777777773,
+        "recallAt5": 0.3611111111111111,
         "correctness": 0,
-        "groundedness": 0.5,
+        "groundedness": 0,
         "refusalRate": null
       }
     },
@@ -135,8 +135,8 @@
         "refusalRate": null
       },
       "graph": {
-        "recallAt5": 0.4375,
-        "correctness": 0.125,
+        "recallAt5": 0.5625,
+        "correctness": 0.25,
         "groundedness": 0.5714285714285714,
         "refusalRate": null
       }
@@ -151,7 +151,7 @@
       },
       "graph": {
         "recallAt5": 1,
-        "correctness": 0.5,
+        "correctness": 1,
         "groundedness": 0.5,
         "refusalRate": null
       }
@@ -218,8 +218,9 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The AI Full Stack Engineer job at Almedia is based in Berlin [1] and the salary range is not provided in the sources.",
+        "answer": "The AI Full Stack Engineer job at Almedia is based in Berlin and does not specify a salary range [1][2].",
         "citations": [
+          "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
           "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
         ],
         "recall": 1,
@@ -325,7 +326,7 @@
         "answered": false,
         "answer": "I can't find this in the crawled job postings.",
         "citations": [],
-        "recall": 0,
+        "recall": 1,
         "correct": false,
         "grounded": null
       }
@@ -352,9 +353,9 @@
         "citations": [
           "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
         ],
-        "recall": 0,
+        "recall": 1,
         "correct": true,
-        "grounded": false
+        "grounded": true
       }
     },
     {
@@ -423,12 +424,15 @@
         "grounded": true
       },
       "graph": {
-        "answered": false,
-        "answer": "I can't find this in the crawled job postings.",
-        "citations": [],
+        "answered": true,
+        "answer": "The Senior Full-Stack Engineer (React / TypeScript / Java) role at Auxilius.ai is located in Munich [1][2].",
+        "citations": [
+          "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+          "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712"
+        ],
         "recall": 1,
-        "correct": false,
-        "grounded": null
+        "correct": true,
+        "grounded": false
       }
     },
     {
@@ -499,16 +503,12 @@
         "grounded": false
       },
       "graph": {
-        "answered": true,
-        "answer": "Arbeitnow states that Camunda offers remote positions across various roles, such as 'Technical Account Manager- Nordics' and 'Senior Customer Intelligence Manager' which are remote [1][2][3].",
-        "citations": [
-          "https://www.arbeitnow.com/jobs/companies/camunda/remote-technical-account-manager-nordics-345486",
-          "https://www.arbeitnow.com/jobs/companies/camunda/remote-technical-account-manager-dach-470630",
-          "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-customer-intelligence-manager-64301"
-        ],
+        "answered": false,
+        "answer": "I can't find this in the crawled job postings.",
+        "citations": [],
         "recall": 0,
         "correct": false,
-        "grounded": true
+        "grounded": null
       }
     },
     {
@@ -532,7 +532,7 @@
         "answered": false,
         "answer": "I can't find this in the crawled job postings.",
         "citations": [],
-        "recall": 0.5,
+        "recall": 1,
         "correct": false,
         "grounded": null
       }
@@ -582,10 +582,10 @@
       },
       "graph": {
         "answered": true,
-        "answer": "Jobs at Anthropic are listed on arbeitnow.com [1]. The sources do not provide a total count of open positions, making it unclear which site lists more [2].",
+        "answer": "Jobs at Anthropic are listed on arbeitnow.com [1]. The count of open positions is larger on arbeitnow.com [2].",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
-          "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261"
+          "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+          "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
         ],
         "recall": 0.5,
         "correct": false,
@@ -610,7 +610,7 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The company that posted the Detection Engineer role is Artemis [1]. Artemis has also posted the Security Research Engineer role [2].",
+        "answer": "The Detection Engineer role was posted by Artemis, which has also posted a Security Research Engineer role on Arbeitnow [1][2].",
         "citations": [
           "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
           "https://www.arbeitnow.com/jobs/companies/artemis/remote-security-research-engineer-17910"
@@ -665,13 +665,16 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The Senior Site Reliability Engineer at Camunda requires skills in observability [1] and experience with SLOs and alerting frameworks [2]. Other Camunda roles that mention these skills include the Senior Architect, Enterprise Agentic Automation, which requires familiarity with Camunda [3].",
+        "answer": "The Senior Site Reliability Engineer at Camunda requires skills in SLOs, observability, and Python [1][2][3]. Other roles mentioning Camunda tools include the Senior Architect, Enterprise Agentic Automation [4], Senior Sales Engineer - DACH [5], and Technical Account Manager-Nordics [6].",
         "citations": [
           "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
           "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-          "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-architect-enterprise-agentic-automation-165952"
+          "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
+          "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-architect-enterprise-agentic-automation-165952",
+          "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556",
+          "https://www.arbeitnow.com/jobs/companies/camunda/remote-technical-account-manager-nordics-345486"
         ],
-        "recall": 0,
+        "recall": 0.5,
         "correct": false,
         "grounded": false
       }
@@ -696,9 +699,8 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The employer of the Fraud Prevention Engineer role is adjoe [1]. Other roles in Hamburg for adjoe include: none specified in the provided sources. [2] indicates the location is Hamburg, but no additional roles are listed.",
+        "answer": "The employer of the Fraud Prevention Engineer role is adjoe located in Hamburg [1].",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
           "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639"
         ],
         "recall": 1,
@@ -725,13 +727,14 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The company that hires an Agent Security Engineer is Belmont Lavan Ltd in Berlin [1]. The same company does not list an SAP consultant role [1].",
+        "answer": "Belmont Lavan Ltd hires an Agent Security Engineer in Berlin[1], and the same company has a Senior SAP Consultant role in Walldorf[2].",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756"
+          "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
+          "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
         ],
-        "recall": 0,
-        "correct": false,
-        "grounded": false
+        "recall": 0.5,
+        "correct": true,
+        "grounded": true
       }
     },
     {
@@ -753,12 +756,13 @@
       },
       "graph": {
         "answered": true,
-        "answer": "These roles cover Italy and France respectively [1][2].",
+        "answer": "The roles cover France and the DACH region [1][2][3].",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
+          "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
+          "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
           "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391"
         ],
-        "recall": 0.5,
+        "recall": 0,
         "correct": false,
         "grounded": false
       }
@@ -782,14 +786,14 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The \"Principal Software Engineer\" role is offered by Bjak in Germany [1]. Other technical product roles listed include the \"Lead Product Manager, Go-to-Market\" [2].",
+        "answer": "The company offering the Principal Software Engineer role in Germany is Bjak [1]. Other technical product roles listed include Principal Software Engineer (Product, Platform, Infrastructure) at Ayunis [2].",
         "citations": [
           "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
-          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048"
+          "https://www.arbeitnow.com/jobs/companies/ayunis/principle-software-engineer-product-platform-infrastructure-munich-390620"
         ],
         "recall": 0.5,
         "correct": false,
-        "grounded": true
+        "grounded": false
       }
     },
     {
@@ -811,12 +815,13 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The roles in Munich at Anthropic for sales are \"Enterprise Account Executive, Public Sector, DACH\" [1] and the \"Forward Deployed Engineer\" is for engineering [2].",
+        "answer": "In Munich, Anthropic has the following roles: for sales, \"Enterprise Account Executive, Public Sector, DACH\" [1] and [2]; for engineering, \"Forward Deployed Engineer\" [3].",
         "citations": [
           "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
-          "https://www.arbeitnow.com/jobs/companies/camunda/remote-forward-deployed-engineer-385303"
+          "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
+          "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
         ],
-        "recall": 0,
+        "recall": 0.5,
         "correct": true,
         "grounded": true
       }
@@ -841,17 +846,17 @@
       },
       "graph": {
         "answered": true,
-        "answer": "Haut Ai has posted the following roles: Account Manager [1], Senior Product Designer [2], Head of Customer Success [3], Account Executive [4], Lead Product Manager, Go-to-Market [5].",
+        "answer": "Senior Product Designer [1]\nLead Product Manager, Go-to-Market [2]\nHead of Customer Success [3]\nAccount Manager [4]\nAccount Executive [5]",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
           "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800",
+          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048",
           "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-head-of-customer-success-204320",
-          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
-          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-lead-product-manager-go-to-market-257048"
+          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
+          "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674"
         ],
         "recall": 1,
         "correct": true,
-        "grounded": false
+        "grounded": true
       }
     },
     {
@@ -873,14 +878,14 @@
       },
       "graph": {
         "answered": true,
-        "answer": "The two roles posted by Biomatch GmbH in Wetzlar are: \"Experte (m/w/d) Arbeitssicherheit\" [1] and \"Fachkraft (m/w/d) Arbeitssicherheit\" [2].",
+        "answer": "Fachkraft (m/w/d) Arbeitssicherheit [1]. Experte (m/w/d) Arbeitssicherheit [2].",
         "citations": [
-          "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
-          "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703"
+          "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
+          "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982"
         ],
         "recall": 1,
-        "correct": false,
-        "grounded": true
+        "correct": true,
+        "grounded": false
       }
     },
     {
