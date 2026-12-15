@@ -120,3 +120,97 @@ Gate: **tripped** by the new dead letter (a timeout, not a code error) and by th
 ## State left
 
 Worker stopped. Nothing from steps 3 to 5 of the pipeline was run (no eval, cost report or dump). The full 360-page import has not been run.
+
+---
+
+# Run 4: company pages skipped, bounded retries, fixed gate metric
+
+Data: Phase 1 sample export (`docs/sample-data/*.ndjson`); `page_links` is empty (the export has no links), so the `LINKS_TO` bonus was **not measured**. **Smoke test, not final** (gold answers are not human-checked).
+
+## Changes made before the run (commit `5269fad`)
+
+- Company profile pages (`/company/...`) are not sent to the model. `kg_extraction_log` gets a `skipped` row with the reason and the page URL. They remain searchable by RAG.
+- `Ai:RequestTimeoutSeconds` 60 -> 120 and `Ai:MaxAttempts` 5 -> 3 (exponential backoff unchanged). The reconciler no longer queues a job that sits in `ai_dead_letters` with status Dead, so retries cannot loop.
+- Span check unchanged in behaviour: exact match after whitespace and case normalisation only. New tests cover accepted variants (case, extra spaces, newlines, tabs) and rejected ones (different word, changed punctuation, paraphrase, title text, empty span).
+- Prompt `extract.v3`: a span must come from the text after "Text:"; the page title and section line are context, not evidence.
+- Gate metric (`scripts/pipeline-gate.sh`, `scripts/pipeline-gate.sql`): rejected model edge proposals / (rejected + accepted) on **job pages only**, dead letters created **after the run start**, cost since the run start.
+- `dotnet build` 0 errors, `dotnet test` 234 passed.
+
+## The 13 old dead letters (transaction bug), cleared once
+
+All `ExtractGraph`, 5 attempts, error `InvalidOperationException: The configured execution strategy 'NpgsqlRetryingExecutionStrategy' does not support user-initiated transactions`. Job keys:
+d53a3d49..., 6d7cb417..., 130333ec..., a3639a1e..., fa464dcc..., c99f9c86..., 9269a0fa..., fe3432af..., f0a3d23f..., b7f5424a..., afcca800..., 1d87497c..., df52a92d... (key prefix `ExtractGraph:<page version id without dashes>`).
+The timeout dead letter from run 3 (`ExtractGraph:fc684a2e...`, "The model request timed out") was cleared with them. Total 14 rows deleted once; those 20 pilot page versions were requeued once by `reindex.mjs`.
+
+## Commands and observations
+
+| # | Command | Observation |
+|---|---|---|
+| 1 | `docker compose up -d --build` | api and worker rebuilt, health 200 |
+| 2 | `node --env-file=.env scripts/reindex.mjs` (run start 2026-12-15T19:44:09Z) | `Queued 20 page versions.` |
+| 3 | wait 200 s, `scripts/pipeline-gate.sh` | **GATE PASS** (table below) |
+| 4 | `node scripts/import-sample.mjs` (full sample, one transaction) | pages 1132 -> 1472 (+340), page_versions 1141 -> 1534 (+393); the 20 pilot pages and their 28 versions were already there |
+| 5 | verification SQL | below |
+| 6 | wait 240 s, gate again | **GATE FAIL**; `docker compose stop worker` |
+
+### Gate on the 20-page pilot (10 job pages, 10 company pages)
+
+| Metric | Observed |
+|---|---|
+| company pages skipped (no model call) | 10 |
+| chunks / embeddings | 125 / 125 |
+| kg_node / kg_edge / kg_evidence | 104 / 114 / 167 |
+| job-page proposals: rejected / accepted | 14 / 147, **rate 8.7 %** |
+| new dead letters since the run start | 0 |
+| cost since the run start | $0.01526 |
+
+### Import verification (full sample)
+
+| Site | Pages | Versions | Active | With current version |
+|---|---|---|---|---|
+| weworkremotely | 120 | 160 | 120 | 120 |
+| arbeitnow | 120 | 131 | 120 | 120 |
+| remoteok | 120 | 131 | 120 | 120 |
+| bookhaven-catalog / -js / -static / chaos-lab | 736 / 161 / 211 / 4 | unchanged (736 / 161 / 211 / 4) | all | all |
+
+- The 34 distinct source URLs of `eval/questions.json`: **34 found, 34 Active with an existing current version**.
+- Pages with a dangling `current_version_id`: 0. Pages with more than one version: 30. Imported pages whose `current_version_no` is not the highest version number: 0. Existing Phase 1 rows were not modified.
+
+### Gate at the second check (about 4 minutes after the import; indexing unfinished)
+
+| Metric | Observed |
+|---|---|
+| job pages with chunks | 121 |
+| chunks / embeddings | 1632 / 1030 (embedding still in progress) |
+| company pages skipped | 97 |
+| kg_node / kg_edge / kg_evidence | 361 / 466 / 628 |
+| job-page proposals: rejected / accepted | 132 / 546, **rate 19.5 %** (limit 10 %) |
+| new dead letters since the run start | 0 |
+| cost since the run start / total in `ai_usage` | $0.0783 / $0.1004 |
+| jobs left in `ai.jobs` | 375 (worker stopped) |
+
+**Gate failed on the rejection rate only.** No dead letters, edges > 0, cost far below $2. Worker stopped as agreed; no retry was made and no further model calls happened.
+
+## Rejections on job pages (observed, read-only)
+
+| Site | Reason | Count |
+|---|---|---|
+| arbeitnow | span_not_in_chunk | 86 |
+| weworkremotely | span_not_in_chunk | 23 |
+| arbeitnow | endpoint_types_not_allowed (e.g. `Job -LOCATED_IN-> Company`) | 15 |
+| arbeitnow | unknown_node_ref | 5 |
+| weworkremotely | unknown_node_ref | 2 |
+| arbeitnow | invalid_json | 1 |
+
+Check of the cached model replies of the last 40 minutes against the stored chunk texts (job pages, same whitespace/case normalisation as the validator): 759 spans, **99 not found in any chunk text**. Of those, 20 appear in a chunk's heading path or in the page title (HAS_SENIORITY 13, IN_CATEGORY 5, LOCATED_IN 2), i.e. the model still quotes the title although `extract.v3` says not to. The other 79 are not found anywhere: examples are `mid/senior`, `have built with rag`, `such as c#`, `using typescript`, i.e. paraphrases or fragments from a different spelling. This check mixes replies from the last 40 minutes (including `extract.v2` ones for the pilot pages), so it is an approximation, not the validator's own count.
+
+## Suspicious / to know
+
+- The "rate" is per edge proposal on job pages; arbeitnow pages (33 of the 41 job pages with log rows at that moment) account for 107 of the 132 rejections.
+- 17 job pages had not been extracted yet when the worker was stopped; the rate may move as the rest finish.
+- `LINKS_TO` bonus not measured (no `page_links`).
+- Total cost so far: **$0.1004** in `ai_usage` (embeddings partly cached; chat calls priced by prefix since the pricing fix).
+
+## State left
+
+Worker **stopped**, 375 jobs waiting in `ai.jobs`. Not run: `eval-resolve-chunks.mjs`, `eval.mjs --mode rag --sample 10`, `eval.mjs --mode graph`, `cost-report.mjs`, `dump-db.sh`. `db/dump.sql` in the working tree is stale (taken before indexing) and is not committed. `eval/results.json` and `report/cost.md` were not regenerated.
