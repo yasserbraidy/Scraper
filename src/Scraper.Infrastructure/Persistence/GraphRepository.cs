@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Scraper.Application.Abstractions;
+using Scraper.Application.Features.Graph;
 using Scraper.Domain.Graph;
 
 namespace Scraper.Infrastructure.Persistence;
@@ -17,6 +18,7 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     private sealed record IdRow(Guid Value);
     private sealed record EdgeRow(Guid Id, Guid SourceId, Guid TargetId, string Type, string Props);
     private sealed record EdgeDepthRow(Guid EdgeId, int Depth);
+    private sealed record SeedEdgeRow(Guid Seed, Guid EdgeId, int Depth, int Rank);
     private sealed record EvidenceRow(Guid EdgeId, Guid ChunkId, string SourceUrl, string Span);
     private sealed record NodeInfoRow(Guid Id, string Type, string Name);
     private sealed record HitRow(Guid Id, string Type, string Name, int Degree);
@@ -156,21 +158,28 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     public async Task<SubgraphDto> TraverseAsync(IReadOnlyList<Guid> seeds, int depth, int maxEdges, CancellationToken ct)
     {
         var seedArray = seeds.ToArray();
-        var reached = await db.Database.SqlQuery<EdgeDepthRow>(
+        // Every seed is walked on its own and keeps its nearest maxEdges edges; GraphRanking.FairShare then merges them so that a
+        // hub seed cannot use the whole budget.
+        var perSeed = await db.Database.SqlQuery<SeedEdgeRow>(
             $"""
-             WITH RECURSIVE reach(node_id, depth, via_edge) AS (
-                 SELECT s, 0, NULL::uuid FROM unnest({seedArray}) AS s
+             WITH RECURSIVE reach(seed, node_id, depth, via_edge) AS (
+                 SELECT s, s, 0, NULL::uuid FROM unnest({seedArray}) AS s
                UNION
-                 SELECT CASE WHEN e.source_id = r.node_id THEN e.target_id ELSE e.source_id END, r.depth + 1, e.id
+                 SELECT r.seed, CASE WHEN e.source_id = r.node_id THEN e.target_id ELSE e.source_id END, r.depth + 1, e.id
                  FROM reach r
                  JOIN kg_edge e ON e.source_id = r.node_id OR e.target_id = r.node_id
                  WHERE r.depth < {depth} AND e.id IS DISTINCT FROM r.via_edge
+             ),
+             per_seed AS (
+                 SELECT seed, via_edge, min(depth) AS depth FROM reach WHERE via_edge IS NOT NULL GROUP BY seed, via_edge
+             ),
+             ranked AS (
+                 SELECT seed, via_edge, depth, row_number() OVER (PARTITION BY seed ORDER BY depth, via_edge) AS rn FROM per_seed
              )
-             SELECT via_edge AS "EdgeId", min(depth) AS "Depth"
-             FROM reach WHERE via_edge IS NOT NULL
-             GROUP BY via_edge ORDER BY min(depth), via_edge
-             LIMIT {maxEdges}
+             SELECT seed AS "Seed", via_edge AS "EdgeId", depth AS "Depth", rn::int AS "Rank" FROM ranked WHERE rn <= {maxEdges}
              """).ToListAsync(ct);
+        var reached = GraphRanking.FairShare(perSeed.Select(r => new SeedEdge(r.Seed, r.EdgeId, r.Depth, r.Rank)), maxEdges)
+            .Select(r => new EdgeDepthRow(r.EdgeId, r.Depth)).ToList();
 
         if (reached.Count == 0)
         {
@@ -185,6 +194,7 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
                 $"SELECT v.edge_id AS \"EdgeId\", v.chunk_id AS \"ChunkId\", v.source_url AS \"SourceUrl\", v.span AS \"Span\" FROM kg_evidence v WHERE v.edge_id = ANY({edgeIds}) ORDER BY v.source_url")
             .ToListAsync(ct)).ToLookup(v => v.EdgeId);
         var depthOf = reached.ToDictionary(r => r.EdgeId, r => r.Depth);
+        var position = reached.Select((r, i) => (r.EdgeId, i)).ToDictionary(x => x.EdgeId, x => x.i);
 
         var nodeDepth = seeds.ToDictionary(s => s, _ => 0);
         foreach (var e in edgeRows.OrderBy(e => depthOf[e.Id]))
@@ -196,7 +206,7 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
         var nodes = await NodesAsync(nodeDepth.Keys.ToArray(), ct);
         return new SubgraphDto(
             nodes.Select(n => new GraphNodeDto(n.Id, n.Type, n.Name, nodeDepth[n.Id])).OrderBy(n => n.Depth).ThenBy(n => n.Name, StringComparer.Ordinal).ToList(),
-            edgeRows.OrderBy(e => depthOf[e.Id]).Select(e => new GraphEdgeDto(
+            edgeRows.OrderBy(e => position[e.Id]).Select(e => new GraphEdgeDto(
                 e.Id, e.SourceId, e.TargetId, e.Type, e.Props, depthOf[e.Id],
                 evidence[e.Id].Select(v => new GraphEvidenceDto(v.ChunkId, v.SourceUrl, v.Span)).ToList())).ToList(),
             seeds);

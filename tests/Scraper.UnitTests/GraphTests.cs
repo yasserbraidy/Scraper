@@ -713,4 +713,60 @@ public class GraphTests
         Assert.Empty(result.Edges);
         Assert.Equal("span_not_in_chunk", Assert.Single(result.Rejections).Reason);
     }
+
+    // --- fair share of the fact budget between seeds ---
+
+    private static List<SeedEdge> Edges(Guid seed, int count, int firstDepth = 1) =>
+        Enumerable.Range(1, count).Select(i => new SeedEdge(seed, Guid.NewGuid(), firstDepth, i)).ToList();
+
+    /// <summary>A hub seed with hundreds of edges does not push the edges of a specific seed out of the budget: each seed gets an equal share.</summary>
+    [Fact]
+    public void A_hub_seed_does_not_use_the_whole_fact_budget()
+    {
+        var hub = Edges(Guid.NewGuid(), 200);
+        var specific = Edges(Guid.NewGuid(), 4);
+
+        var picked = GraphRanking.FairShare(hub.Concat(specific), 10);
+
+        Assert.Equal(10, picked.Count);
+        Assert.Equal(4, picked.Count(p => specific.Any(e => e.EdgeId == p.EdgeId)));
+        Assert.Equal(6, picked.Count(p => hub.Any(e => e.EdgeId == p.EdgeId)));
+    }
+
+    /// <summary>With one seed the order is the old one: nearest edges first, up to the budget.</summary>
+    [Fact]
+    public void A_single_seed_keeps_nearest_edges_first()
+    {
+        var seed = Guid.NewGuid();
+        var near = new SeedEdge(seed, Guid.NewGuid(), 1, 1);
+        var mid = new SeedEdge(seed, Guid.NewGuid(), 1, 2);
+        var far = new SeedEdge(seed, Guid.NewGuid(), 2, 3);
+
+        var picked = GraphRanking.FairShare([far, mid, near], 2);
+
+        Assert.Equal([near.EdgeId, mid.EdgeId], picked.Select(p => p.EdgeId));
+    }
+
+    /// <summary>An edge reached from two seeds is returned once, with its smallest depth.</summary>
+    [Fact]
+    public void An_edge_reached_from_two_seeds_is_returned_once()
+    {
+        var shared = Guid.NewGuid();
+        var a = new SeedEdge(Guid.NewGuid(), shared, 2, 3);
+        var b = new SeedEdge(Guid.NewGuid(), shared, 1, 1);
+
+        var picked = GraphRanking.FairShare([a, b], 10);
+
+        var only = Assert.Single(picked);
+        Assert.Equal(shared, only.EdgeId);
+        Assert.Equal(1, only.Depth);
+    }
+
+    /// <summary>A zero budget returns nothing, and no edges returns nothing.</summary>
+    [Fact]
+    public void An_empty_budget_or_no_edges_returns_nothing()
+    {
+        Assert.Empty(GraphRanking.FairShare(Edges(Guid.NewGuid(), 3), 0));
+        Assert.Empty(GraphRanking.FairShare([], 5));
+    }
 }
