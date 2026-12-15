@@ -19,6 +19,7 @@ public sealed class SiteDefinition
 {
     private Regex[]? _include;
     private Regex[]? _exclude;
+    private Regex[]? _aiIndex;
 
     public string Key { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
@@ -42,6 +43,12 @@ public sealed class SiteDefinition
     /// <summary>Regexes on the normalized URL. Empty include list means "everything on an allowed host".</summary>
     public List<string> IncludePatterns { get; set; } = [];
     public List<string> ExcludePatterns { get; set; } = [];
+
+    /// <summary>
+    /// Regexes on the normalized URL of the pages worth chunking and embedding (detail pages). Listing pages change on every
+    /// crawl and only repeat what the detail pages say, so they are left out. Empty means every page is indexed.
+    /// </summary>
+    public List<string> AiIndexPatterns { get; set; } = [];
 
     /// <summary>CSS selector of the main content area (falls back to main, article, then body).</summary>
     public string? ContentSelector { get; set; }
@@ -83,6 +90,13 @@ public sealed class SiteDefinition
         }
 
         return _include.Length == 0 || _include.Any(r => r.IsMatch(normalizedUrl));
+    }
+
+    /// <summary>True when the page should be chunked and embedded (see <see cref="AiIndexPatterns"/>).</summary>
+    public bool IsIndexedForAi(string normalizedUrl)
+    {
+        _aiIndex ??= IncludeCompile(AiIndexPatterns);
+        return _aiIndex.Length == 0 || _aiIndex.Any(r => r.IsMatch(normalizedUrl));
     }
 
     private static Regex[] IncludeCompile(IEnumerable<string> patterns) =>
