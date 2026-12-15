@@ -44,3 +44,14 @@ public enum FetchMode { Http = 0, Browser = 1 }
 public enum DeadLetterStatus { Dead = 0, Retried = 1 }
 
 public enum ContentBlockType { Heading, Paragraph, List, Table, Code, Quote }
+
+/// <summary>What a model call does.</summary>
+public enum AiOperation { Embed, Chat }
+
+/// <summary>Why a model call was made; used to split the cost report.</summary>
+public enum AiPurpose { Index, Extract, Ask, Eval, Judge }
+
+/// <summary>Kinds of queued model work.</summary>
+public enum AiJobType { ChunkPage, EmbedChunks, ExtractGraph, ReconcileGraph }
+
+public enum AiDeadLetterStatus { Dead, Retried }
