@@ -1,0 +1,84 @@
+// Evaluation runner (Part B):  node scripts/eval.mjs [--mode rag|graph] [--only q01,q02] [--no-judge] [--sample 10]
+//
+// For every question in eval/questions.json it calls POST /api/v1/ask and reports
+//   Recall@5 (expected source pages found in the first 5 retrieved), answer correctness (LLM judge, POST /api/v1/eval/judge)
+//   and the refusal rate on the unanswerable questions. Results go to eval/results.<mode>.json; --sample N also writes
+//   eval/handcheck.<mode>.md with N random answers to grade by hand (the judge is checked against the human).
+//
+// Credentials come from the environment only (EVAL_EMAIL/EVAL_PASSWORD, or SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD); this
+// script never reads .env or any key file. API_URL defaults to http://localhost:8080.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { recallAtK, summarize, sample, pct } from './eval-metrics.mjs';
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : (args[i + 1] ?? true); };
+const mode = opt('mode', 'rag');
+const only = opt('only', null)?.split(',');
+const judgeOn = !args.includes('--no-judge');
+const handN = Number(opt('sample', 0));
+const base = process.env.API_URL ?? 'http://localhost:8080';
+const email = process.env.EVAL_EMAIL ?? process.env.SEED_ADMIN_EMAIL;
+const password = process.env.EVAL_PASSWORD ?? process.env.SEED_ADMIN_PASSWORD;
+if (!email || !password) {
+  console.error('Set EVAL_EMAIL and EVAL_PASSWORD (or SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD) in the environment.');
+  process.exit(2);
+}
+
+const login = await fetch(`${base}/api/v1/auth/login`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
+}).then((r) => r.json());
+const token = (login.payload ?? login).accessToken;
+if (!token) { console.error('Login failed.'); process.exit(2); }
+const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
+const post = async (path, body) => {
+  const res = await fetch(`${base}/api/v1${path}`, { method: 'POST', headers, body: JSON.stringify(body) });
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok && json.status !== false, payload: json.payload, message: json.message };
+};
+
+const questions = JSON.parse(readFileSync(new URL('../eval/questions.json', import.meta.url), 'utf8'))
+  .filter((q) => !only || only.includes(q.id));
+const results = [];
+for (const q of questions) {
+  const asked = await post('/ask', { question: q.question, mode });
+  const expected = q.category !== 'unanswerable';
+  const r = { id: q.id, category: q.category, question: q.question, expectedAnswer: q.expected_answer, verified: q.verified, expected };
+  if (!asked.ok) {
+    Object.assign(r, { error: asked.message, answered: false, answer: '', recall: expected ? 0 : null, correct: expected ? false : null });
+  } else {
+    const a = asked.payload;
+    Object.assign(r, {
+      answered: a.answered, answer: a.answer, citations: a.citations.map((c) => c.url),
+      retrievedTop5: a.sources.slice(0, 5).map((s) => s.url), recall: recallAtK(q.source_urls, a.sources.map((s) => s.url), 5),
+    });
+    if (!expected) r.correct = null;
+    else if (!a.answered) r.correct = false;
+    else if (judgeOn) {
+      const j = await post('/eval/judge', { question: q.question, expected: q.expected_answer, actual: a.answer });
+      r.correct = j.ok ? j.payload.correct : null;
+      r.judgeReason = j.ok ? j.payload.reason : j.message;
+    } else r.correct = null;
+  }
+  results.push(r);
+  console.log(`${q.id} ${q.category.padEnd(13)} answered=${r.answered} recall=${r.recall ?? '-'} correct=${r.correct ?? '-'}`);
+}
+
+const summary = summarize(results);
+writeFileSync(new URL(`../eval/results.${mode}.json`, import.meta.url), JSON.stringify({ mode, ranAt: new Date().toISOString(), summary, results }, null, 2));
+console.log(`\nMode ${mode}: ${summary.n} questions`);
+console.log(`Recall@5          ${pct(summary.recallAt5)}`);
+console.log(`Correctness       ${pct(summary.correctness)} (judge)`);
+console.log(`Refusal rate      ${pct(summary.refusalRate)} on unanswerable`);
+console.log(`False refusals    ${pct(summary.falseRefusalRate)} on answerable`);
+for (const [c, s] of Object.entries(summary.byCategory)) {
+  console.log(`  ${c.padEnd(13)} n=${s.n} recall=${pct(s.recallAt5)} correct=${pct(s.correctness)} refusal=${pct(s.refusalRate)}`);
+}
+
+if (handN > 0) {
+  const picked = sample(results.filter((r) => r.expected), handN);
+  const md = ['# Hand-check sample', '', 'Grade each answer yourself (correct / wrong) and compare with the judge.', '',
+    ...picked.flatMap((r) => [`## ${r.id} (${r.category})`, `Question: ${r.question}`, `Expected: ${r.expectedAnswer}`, `Answer: ${r.answer || '(refused)'}`,
+      `Judge: ${r.correct} ${r.judgeReason ?? ''}`, 'Human: [ ] correct  [ ] wrong', ''])];
+  writeFileSync(new URL(`../eval/handcheck.${mode}.md`, import.meta.url), md.join('\n'));
+  console.log(`\nWrote eval/handcheck.${mode}.md (${picked.length} answers to grade by hand)`);
+}
