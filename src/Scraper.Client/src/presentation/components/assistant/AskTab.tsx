@@ -30,6 +30,8 @@ export function AskTab({ active }: { active: boolean }) {
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const next = useRef(1);
+  /** Turns whose answer just arrived: only those are "typed" on screen, answers of older turns appear at once. */
+  const fresh = useRef(new Set<string>());
 
   const turns = convs.current?.turns ?? [];
 
@@ -52,7 +54,10 @@ export function AskTab({ active }: { active: boolean }) {
     ask.mutate(
       { question: q, mode: m, site: m === 'rag' && site ? site : undefined },
       {
-        onSuccess: (result) => convs.patchTurn(convId, id, { result }),
+        onSuccess: (result) => {
+          fresh.current.add(`${convId}-${id}`);
+          convs.patchTurn(convId, id, { result });
+        },
         onError: (err) => convs.patchTurn(convId, id, { error: err instanceof ApiError || err instanceof Error ? err.message : 'Something went wrong.' }),
       },
     );
@@ -170,7 +175,13 @@ export function AskTab({ active }: { active: boolean }) {
           {turns.map((t) => (
             <div key={t.id} className="chat-turn">
               <p className="chat-q">{t.question}</p>
-              {t.result && <AnswerView result={t.result} idPrefix={`chat-${convs.currentId}-${t.id}`} compact />}
+              {t.result && <AnswerView
+                  result={t.result}
+                  idPrefix={`chat-${convs.currentId}-${t.id}`}
+                  compact
+                  typing={fresh.current.has(`${convs.currentId}-${t.id}`)}
+                  onTyped={() => fresh.current.delete(`${convs.currentId}-${t.id}`)}
+                />}
               {t.error && !t.result && (
                 <p className="alert alert-error" role="alert">
                   <Icon name="alert" />

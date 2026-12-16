@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { splitAnswer } from '../../domain/answer';
+import { useEffect, useState } from 'react';
+import { splitAnswer, type AnswerPart } from '../../domain/answer';
 import { evidencePath } from '../../domain/graphElements';
 import type { AskResponse } from '../../domain/models';
 import { Badge } from './common';
@@ -30,13 +30,39 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** Splits the answer parts into the units that are revealed one by one while it is "typed": words (with their spaces) and citation markers. */
+export function revealUnits(parts: AnswerPart[]): AnswerPart[] {
+  return parts.flatMap((p) => (p.kind === 'text' ? (p.text.match(/\s*\S+\s*|\s+/g) ?? []).map((w): AnswerPart => ({ kind: 'text', text: w })) : [p]));
+}
+
+/** How many units are visible: all of them at once when not typing (or when the user prefers reduced motion), else growing until about 2.5 s have passed. */
+export function useTyping(total: number, typing: boolean, onDone?: () => void): number {
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [shown, setShown] = useState(typing && !reduced ? 0 : total);
+  useEffect(() => {
+    if (!typing || reduced || shown >= total) return;
+    const step = Math.max(1, Math.ceil(total / 70));
+    const timer = setTimeout(() => setShown((s) => Math.min(total, s + step)), 35);
+    return () => clearTimeout(timer);
+  }, [typing, reduced, shown, total]);
+  const done = !typing || reduced || shown >= total;
+  useEffect(() => {
+    if (typing && done) onDone?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
+  return done ? total : shown;
+}
+
 /**
  * One answer with its citations. The full page also draws the subgraph and the evidence path;
  * the compact form (chat popup) leaves them out and only says how many edges were used.
  */
-export function AnswerView({ result, idPrefix, compact }: { result: AskResponse; idPrefix: string; compact?: boolean }) {
+export function AnswerView({ result, idPrefix, compact, typing, onTyped }: { result: AskResponse; idPrefix: string; compact?: boolean; typing?: boolean; onTyped?: () => void }) {
   const edges = result.subgraph?.edges.length ?? 0;
   const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
+  const units = revealUnits(splitAnswer(result.answered ? result.answer : '', result.citations));
+  const shown = useTyping(units.length, Boolean(typing) && result.answered, onTyped);
+  const writing = Boolean(typing) && result.answered && shown < units.length;
   async function copy() {
     const done = await copyText(result.answer);
     setCopied(done ? 'ok' : 'failed');
@@ -60,9 +86,9 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
           </Badge>
         )}
       </div>
-      <p className={result.answered ? 'answer' : 'answer refusal'}>
+      <p className={(result.answered ? 'answer' : 'answer refusal') + (writing ? ' typing' : '')}>
         {result.answered
-          ? splitAnswer(result.answer, result.citations).map((p, i) =>
+          ? units.slice(0, shown).map((p, i) =>
               p.kind === 'text' ? (
                 <span key={i}>{p.text}</span>
               ) : p.citation ? (
@@ -75,7 +101,7 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
             )
           : result.answer}
       </p>
-      {result.citations.length > 0 && (
+      {!writing && result.citations.length > 0 && (
         <ol className="citations">
           {result.citations.map((c) => (
             <li key={c.number} id={`${idPrefix}-cite-${c.number}`}>
@@ -87,7 +113,7 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
           ))}
         </ol>
       )}
-      {result.answered && (
+      {!writing && result.answered && (
         <div className="answer-tools">
           <button type="button" className="small" onClick={() => void copy()}>
             {copied === 'ok' ? 'Copied' : copied === 'failed' ? 'Could not copy: select the text instead' : 'Copy answer'}

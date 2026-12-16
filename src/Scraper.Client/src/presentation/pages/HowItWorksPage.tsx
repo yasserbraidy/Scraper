@@ -146,7 +146,7 @@ function TryIt({ ask, total }: { ask: ReturnType<typeof useAsk>; total?: number 
           </li>
           <li>
             <h3>4 · The answer</h3>
-            <AnswerView result={r} idPrefix="trace" compact />
+            <AnswerView result={r} idPrefix="trace" compact typing />
             <p className="muted">
               Model <code>{r.stats.model || 'none (not called)'}</code> · {!r.stats.model ? 'no charge' : r.stats.cacheHit ? 'served from the cache, free' : 'a paid call'}
               {r.stats.removedClaims + r.stats.removedCitations > 0 && ` · ${r.stats.removedClaims} unsupported sentence(s) and ${r.stats.removedCitations} citation(s) removed by the checker`}
