@@ -1,6 +1,8 @@
 export interface Series {
   name: string;
   tone: 'ok' | 'bad' | 'warn' | 'accent' | 'info';
+  /** The latest value, shown next to the name in the legend. */
+  value?: number;
 }
 
 const W = 600;
@@ -13,6 +15,7 @@ export function Legend({ series }: { series: Series[] }) {
         <span key={s.name}>
           <i className={`dot dot-${s.tone}`} />
           {s.name}
+          {s.value !== undefined && <b className="legend-value">{s.value}</b>}
         </span>
       ))}
     </div>
@@ -61,6 +64,8 @@ export function Lines({ data, series, caption }: { data: number[][]; series: Ser
     data.map((row, i) => `${i === 0 ? 'M' : 'L'}${(i * step).toFixed(1)},${(H - 4 - ((row[k] ?? 0) / max) * (H - 12)).toFixed(1)}`).join(' ');
   return (
     <div className="chart">
+      <span className="chart-y chart-y-top">{max}</span>
+      <span className="chart-y chart-y-bottom">0</span>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Queue chart">
         {[0.25, 0.5, 0.75].map((f) => (
           <line key={f} x1={0} x2={W} y1={H * f} y2={H * f} className="grid" />
@@ -70,7 +75,6 @@ export function Lines({ data, series, caption }: { data: number[][]; series: Ser
       </svg>
       <div className="axis">
         <span>{caption[0]}</span>
-        <span>max {max}</span>
         <span>{caption[1]}</span>
       </div>
     </div>

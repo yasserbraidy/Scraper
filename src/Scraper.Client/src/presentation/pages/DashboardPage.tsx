@@ -17,7 +17,7 @@ import { isAdmin } from '../../domain/roles';
 import type { Crawl, CrawlMode } from '../../domain/models';
 import { Badge, Empty, ErrorBox, Icon, Loading, PageHeader, Panel, type IconName } from '../components/common';
 import { AiSummaryCards } from '../components/aiStats';
-import { Legend, Lines, StackedBars } from '../components/charts';
+import { Legend, Lines, StackedBars, type Series } from '../components/charts';
 import { formatDateTime, shortId } from '../components/format';
 
 export function DashboardPage() {
@@ -117,11 +117,22 @@ function SystemPanel() {
   );
 }
 
+/** Seconds as a short span, e.g. 45 s or 2 min. */
+function ago(seconds: number): string {
+  return seconds < 90 ? `${seconds} s` : `${Math.round(seconds / 60)} min`;
+}
+
 function ChartsRow() {
   const throughput = useThroughput(30, 60);
   const health = useHealth();
   const history = useQueueHistory(health.data);
   const t = throughput.data;
+  const latest = history[history.length - 1];
+  const queueSeries: Series[] = [
+    { name: 'Ready', tone: 'accent', value: latest?.ready },
+    { name: 'Retrying', tone: 'warn', value: latest?.retrying },
+    { name: 'Workers', tone: 'ok', value: latest?.workers },
+  ];
   return (
     <div className="charts">
       <Panel
@@ -141,13 +152,13 @@ function ChartsRow() {
       </Panel>
       <Panel
         title="Queue and workers"
-        subtitle="Sampled every few seconds while this page is open"
-        actions={<Legend series={[{ name: 'Ready', tone: 'accent' }, { name: 'Retrying', tone: 'warn' }, { name: 'Workers', tone: 'ok' }]} />}
+        subtitle="A new reading every 3 seconds while this page is open; the scale on the left is jobs (or workers)"
+        actions={<Legend series={queueSeries} />}
       >
         <Lines
           data={history.map((s) => [s.ready, s.retrying, s.workers])}
-          series={[{ name: 'Ready', tone: 'accent' }, { name: 'Retrying', tone: 'warn' }, { name: 'Workers', tone: 'ok' }]}
-          caption={[history.length > 1 ? `${history.length} samples` : 'collecting…', 'now']}
+          series={queueSeries}
+          caption={[history.length > 1 ? `${ago(history.length * 3)} ago` : 'collecting…', 'now']}
         />
       </Panel>
     </div>

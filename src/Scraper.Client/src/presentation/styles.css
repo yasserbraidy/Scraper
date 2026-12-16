@@ -2481,3 +2481,29 @@ button.primary:focus-visible {
 .chat-bar .icon-btn {
   flex: none;
 }
+
+/* ───────── Queue chart axis and legend values ───────── */
+.chart {
+  position: relative;
+}
+.chart-y {
+  position: absolute;
+  left: 0.35rem;
+  z-index: 1;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-y-top {
+  top: 0.2rem;
+}
+.chart-y-bottom {
+  bottom: 1.9rem;
+}
+.legend-value {
+  margin-left: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
