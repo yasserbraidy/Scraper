@@ -15,8 +15,8 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 | Unit tests | `node --test scripts/*.test.mjs`: **25 of 25 passed**, rerun on 2026-12-16 after the fresh-crawl changes. 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); the .NET code was not changed by the fresh-crawl run and the tests were not rerun. Client checks: not rerun for this report |
 | Data | fresh crawl on 2026-12-16 with the compliant crawler: arbeitnow (max 160 pages) and weworkremotely (max 140 pages), Full mode, about 7 minutes (`docs/run-log.md`, Run 7). Remote OK was not crawled and stays excluded from AI |
 | Indexing | done: **3,668 current chunks** (arbeitnow 1,892, weworkremotely 1,776), 2,109 graph nodes, 4,161 edges (808 of them `LINKS_TO` from the link table), 5,497 evidence rows. 0 dead letters, 0 chunks without an embedding at the end |
-| Real model calls (embedding, extraction, answer, judge) | done: 8,304 paid calls, **$1.91** in total (`report/cost.md`) |
-| Final eval | both modes run once on the fresh database: `eval/results.rag.json` (12:36 UTC), `eval/results.graph.json` (12:39 UTC), `eval/results.json` |
+| Real model calls (embedding, extraction, answer, judge) | done: 8,318 paid calls, **$1.91** in total (`report/cost.md`) |
+| Final eval | both modes run on the fresh database and **rerun at 13:19 UTC on the final `eval/questions.json`** (after the q02, q07, q08 corrections): `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json`. Most model answers and judge verdicts of the rerun were served from the cache (the ledger shows 83 of 89 new ask calls as cache hits), so it is **not an independent second sample**; the first run's files are in `eval/prev/` (RAG correct 15 of 26 there, 16 now: only q02 changed) |
 | Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md`. **After the eval run I corrected three gold entries** (q02 replaced because "50 - 150 $" was an hourly rate for a contractor role, not a salary; q07 reworded to "location" because the answer is a country; q08 gold text fixed to the stored "Populierestraat 18/A,9550Herzele" instead of "A,9550Herzele"). **The result files and every number in section 5 come from the run before these three edits**: q02's row is the old Cinder question, q07 and q08 were scored against the old wording or gold. The eval was not rerun, so the numbers need a rerun to match the final question file |
 | Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`. Those 10 answers are from the earlier snapshot run and its old questions, **not from this run**; the judge was not re-checked against a human on the fresh run |
 | Graph view (Cytoscape.js) | built and type-checked; checked in a browser only against mocked data, not with the real graph |
@@ -104,9 +104,9 @@ Configured (`appsettings.json`, section `Ai`; **placeholder prices until confirm
 | Answer, extraction, judge | `gpt-4o-mini` | $0.15 / $0.60 |
 
 The ledger records the model name the API returns (`report/cost.md`, "By model"): chat calls appear as `gpt-4o-mini-2024-07-18`
-(7,131 calls, none from cache, $1.90); 7,223 further rows appear under `gpt-4o-mini` (7,211 cache hits; the other 12 are not cache hits and cost
-$0.0000, not investigated); embeddings as `text-embedding-3-small` (6,682 calls, 5,521 cache hits, so 1,161 paid, $0.0111). Paid calls:
-7,131 + 12 + 1,161 = 8,304, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
+(7,143 calls, none from cache, $1.90); 7,359 further rows appear under `gpt-4o-mini` (7,347 cache hits; the other 12 are not cache hits and cost
+$0.0000, not investigated); embeddings as `text-embedding-3-small` (6,712 calls, 5,549 cache hits, so 1,163 paid, $0.0111). Paid calls:
+7,143 + 12 + 1,163 = 8,318, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
 300 requests per minute shared by all workers; `Ai:ExcludedSites` = `remoteok`.
 
 **Alternatives: none was run.** One named alternative per role, each only considered, never tried, so none of these is a measured result:
@@ -124,17 +124,17 @@ $0.0000, not investigated); embeddings as `text-embedding-3-small` (6,682 calls,
 | Purpose | Calls | Cache hits | Cost (USD) |
 |---|---:|---:|---:|
 | Extract (ExtractGraph) | 13,257 | 6,991 | $1.74 |
-| Ask (answers and re-ranking) | 549 | 232 | $0.1252 |
-| Judge (judge, groundedness, merge check) | 702 | 81 | $0.0318 |
+| Ask (answers and re-ranking) | 638 | 315 | $0.1270 |
+| Judge (judge, groundedness, merge check) | 791 | 162 | $0.0321 |
 | Index (EmbedChunks, node embeddings) | 6,528 | 5,428 | $0.0110 |
-| **Total** | 21,036 (8,304 paid) | 12,732 (60.5 %) | **$1.91** |
+| **Total** | 21,214 (8,318 paid) | 12,896 (60.8 %) | **$1.91** |
 
 - **Total project spend including indexing is $1.91, above the 1 USD cap** (and well below the $10 monthly budget guard). The cap was already crossed in the snapshot
   work ($1.20, ontology re-extraction in Round 2, `docs/graph-diagnosis.md`); the fresh crawl added about $0.71 (rounded).
 - Where the $1.91 went: the snapshot work $1.20 (ledger $1.2035 before this run); the fresh run from $1.2035 to $1.91 (about $0.71): indexing the fresh pages took the ledger from $1.2035 to $1.8757 (about $0.67, which includes about $0.03 of demo rehearsal questions asked in the app and the retries described below), and both evals added about $0.03 ($1.8757 to $1.91).
-  The 2026-12-16 row of `report/cost.md` is $0.7397 because it also holds the snapshot-day evals. The up-front estimate was $0.6 to $0.8 (`docs/run-log.md`, Run 7).
+  The 2026-12-16 row of `report/cost.md` is $0.7418 (the rerun of both evals added about $0.002) because it also holds the snapshot-day evals. The up-front estimate was $0.6 to $0.8 (`docs/run-log.md`, Run 7).
 - **Rate-limit incident:** with 3 workers (prefetch 4 each) the OpenAI rate limit was hit and **55 AI jobs were dead-lettered** (53 ExtractGraph, 2 EmbedChunks). I deleted those 55 `ai_dead_letters` rows by hand, ran one worker, and the reconciler re-queued them; all finished (`docs/run-log.md`, Run 7). The retries show in the cost.
-- Cache hit ratio over the whole ledger: 12,732 of 21,036 calls (60.5 %). The fresh crawl re-used cached results for pages whose content had not changed; a clean cache ratio for the fresh run alone was not measured.
+- Cache hit ratio over the whole ledger: 12,896 of 21,214 calls (60.8 %). The fresh crawl re-used cached results for pages whose content had not changed; a clean cache ratio for the fresh run alone was not measured.
 
 ## 4. Ontology, extraction and the merge check
 
@@ -214,17 +214,17 @@ False refusal = an answerable question that got "I can't find this" (26 answerab
 
 | Category | n | RAG recall | RAG correct | RAG false refusals | Graph recall | Graph correct | Graph false refusals |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| single-fact | 10 | 100.0 % | 90.0 % | 0 of 10 | 80.0 % | 60.0 % | 2 of 10 |
+| single-fact | 10 | 100.0 % | 100.0 % | 0 of 10 | 80.0 % | 60.0 % | 2 of 10 |
 | multi-source | 6 | 75.0 % | 66.7 % | 1 of 6 | 58.3 % | 33.3 % | 3 of 6 |
 | multi-hop | 8 | 56.3 % | 12.5 % | 1 of 8 | 81.3 % | 12.5 % | 0 of 8 |
 | listing | 2 | 41.7 % | 50.0 % | 1 of 2 | 58.3 % | 100.0 % | 0 of 2 |
 | unanswerable (refusal rate) | 4 | | **75 % (3 of 4)** | | | 100 % (4 of 4) | |
-| **All answerable (26)** | 26 | **76.3 %** | **57.7 %** (15 of 26) | **11.5 %** (3 of 26) | **73.7 %** | **42.3 %** (11 of 26) | **19.2 %** (5 of 26) |
+| **All answerable (26)** | 26 | **76.3 %** | **61.5 %** (16 of 26) | **11.5 %** (3 of 26) | **73.7 %** | **42.3 %** (11 of 26) | **19.2 %** (5 of 26) |
 
 Groundedness RAG / Graph: 70.8 % / 66.7 % overall; by category single-fact 100.0 / 87.5, multi-source 80.0 / 66.7, multi-hop 28.6 / 37.5,
 listing 0.0 / 100.0.
 
-Reading it: **RAG is ahead on single-fact (9 against 6 of 10 correct), multi-source (4 against 2 of 6) and overall (15 against 11 of 26)**, and has fewer false refusals (3 against 5).
+Reading it: **RAG is ahead on single-fact (10 against 6 of 10 correct), multi-source (4 against 2 of 6) and overall (16 against 11 of 26)**, and has fewer false refusals (3 against 5).
 Graph is ahead on listing (2 of 2 against 1 of 2, n = 2) and on multi-hop **recall** (81.3 % against 56.3 %), but **multi-hop correctness is a tie at 1 of 8**: in this run Graph does not win multi-hop on correctness.
 Graph refuses all 4 unanswerable questions; **RAG answered one of them (q27)**, see failure 1. Graph refused 5 answerable questions (q01, q04, q11, q12, q14); RAG refused 3 (q13, q24, q25).
 Count questions on company pages (q04, q08, q09, q11, q12, q13): RAG got 4 of 6 correct, Graph 0 of 6. A one-question difference is noise: n is small and each mode ran once.

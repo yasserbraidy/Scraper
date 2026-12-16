@@ -1,10 +1,10 @@
 {
   "mode": "rag",
-  "ranAt": "2026-12-16T12:36:51.977Z",
+  "ranAt": "2026-12-16T13:19:05.766Z",
   "summary": {
     "n": 30,
     "recallAt5": 0.7628205128205129,
-    "correctness": 0.5769230769230769,
+    "correctness": 0.6153846153846154,
     "refusalRate": 0.75,
     "groundedness": 0.7083333333333334,
     "falseRefusalRate": 0.11538461538461539,
@@ -12,7 +12,7 @@
       "single-fact": {
         "n": 10,
         "recallAt5": 1,
-        "correctness": 0.9,
+        "correctness": 1,
         "refusalRate": null,
         "groundedness": 1
       },
@@ -78,31 +78,30 @@
     {
       "id": "q02",
       "category": "single-fact",
-      "question": "What salary range does the Cinder Expert Network role at Cinder offer?",
-      "expectedAnswer": "50 - 150 $",
+      "question": "What salary range does the Enterprise Account Executive - Germany role at Ashby offer?",
+      "expectedAnswer": "230.000 - 300.000 €",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "This is a broad estimate for an expert based in New York, NY.[1][2]",
+      "answer": "The salary range for the Enterprise Account Executive - Germany role at Ashby is €230K – €300K, which includes commission and equity [1].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783"
+        "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "https://weworkremotely.com/remote-jobs/samsara-enterprise-customer-success-manager-1",
-        "https://weworkremotely.com/remote-jobs/databricks-lakebase-associate-director-public-sector",
-        "https://weworkremotely.com/remote-jobs/6sense-director-business-solutions"
+        "https://www.arbeitnow.com/jobs/companies/camunda/enterprise-account-executive-ii-germany-294276",
+        "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "https://www.arbeitnow.com/jobs/companies/camunda/enterprise-account-executive-ii-germany-294276",
+        "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.24458166565196526,
-      "sourceCount": 8,
+      "topDistance": 0.23790791493464236,
+      "sourceCount": 10,
       "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The answer does not provide the specific salary range of 50 - 150 $."
+      "groundedReason": "All claims in the answer are supported by the cited snippets.",
+      "correct": true,
+      "judgeReason": "The answer provides the same salary range with slightly different wording and includes additional details."
     },
     {
       "id": "q03",
@@ -220,7 +219,7 @@
     {
       "id": "q07",
       "category": "single-fact",
-      "question": "In which city is the Mobile UI Designer role at Bjak located?",
+      "question": "In which location is the Mobile UI Designer role at Bjak based?",
       "expectedAnswer": "Germany",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
@@ -238,18 +237,18 @@
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.29427670460638966,
+      "topDistance": 0.28344568280546945,
       "sourceCount": 10,
       "grounded": true,
       "groundedReason": "All claims in the answer are supported by the cited snippet.",
       "correct": true,
-      "judgeReason": "The answer correctly mentions that the role is based in Germany."
+      "judgeReason": "The answer accurately states that candidates must be based in Germany."
     },
     {
       "id": "q08",
       "category": "single-fact",
       "question": "Where is Acera headquartered according to We Work Remotely, and how many jobs does it have posted?",
-      "expectedAnswer": "A,9550Herzele; 2 jobs posted.",
+      "expectedAnswer": "Populierestraat 18/A,9550Herzele; 2 jobs posted.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
@@ -272,7 +271,7 @@
       "grounded": true,
       "groundedReason": "All claims are supported by the cited snippets.",
       "correct": true,
-      "judgeReason": "It contains the correct headquarters and job posting information."
+      "judgeReason": "The answer states the same facts as the expected answer."
     },
     {
       "id": "q09",
