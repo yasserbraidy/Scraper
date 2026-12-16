@@ -77,27 +77,54 @@ function UsageTable({ title, rows, mono }: { title: string; rows: AiUsageGroup[]
   );
 }
 
+type Metric = 'cost' | 'calls';
+
+/** One bar per day: what it cost (default) or how many calls ran. Hover or focus a bar for the exact numbers. */
 function DayChart({ rows }: { rows: AiUsageGroup[] }) {
+  const [metric, setMetric] = useState<Metric>('cost');
   if (rows.length === 0) return null;
   const sorted = [...rows].sort((a, b) => a.key.localeCompare(b.key));
-  const max = Math.max(...sorted.map((r) => r.totals.calls), 1);
+  const value = (r: AiUsageGroup) => (metric === 'cost' ? r.totals.costUsd : r.totals.calls);
+  const max = Math.max(...sorted.map(value), 0);
+  const total = sorted.reduce((s, r) => s + value(r), 0);
+  const fmt = (v: number) => (metric === 'cost' ? usd(v) : num(v));
+  const labelled = sorted.length <= 16;
   return (
     <section className="panel">
       <div className="panel-head">
         <div>
-          <h2>Calls per day</h2>
-          <div className="sub">Paid calls (solid) and calls served from the cache (light)</div>
+          <h2>{metric === 'cost' ? 'Cost per day' : 'Calls per day'}</h2>
+          <div className="sub">
+            {metric === 'cost' ? 'What each day cost (cache hits are free)' : 'Paid calls (solid) and calls served from the cache (light)'} · {fmt(total)} in total
+          </div>
+        </div>
+        <div role="group" aria-label="Chart metric" className="segmented">
+          <button type="button" className={metric === 'cost' ? 'on' : ''} aria-pressed={metric === 'cost'} onClick={() => setMetric('cost')}>
+            Cost
+          </button>
+          <button type="button" className={metric === 'calls' ? 'on' : ''} aria-pressed={metric === 'calls'} onClick={() => setMetric('calls')}>
+            Calls
+          </button>
         </div>
       </div>
       <div className="panel-body">
         <div className="day-chart">
           {sorted.map((r) => {
             const paid = r.totals.calls - r.totals.cacheHits;
+            const pct = max > 0 ? (value(r) / max) * 100 : 0;
             return (
-              <div key={r.key} className="day" title={`${r.key}: ${num(paid)} paid, ${num(r.totals.cacheHits)} cached, ${usd(r.totals.costUsd)}`}>
+              <div key={r.key} className="day" tabIndex={0} aria-label={`${r.key}: ${usd(r.totals.costUsd)}, ${num(paid)} paid calls, ${num(r.totals.cacheHits)} from cache`}>
+                <div className="day-tip" role="tooltip">
+                  <strong>{r.key}</strong>
+                  <span>Cost <b>{usd(r.totals.costUsd)}</b></span>
+                  <span>Paid calls <b>{num(paid)}</b></span>
+                  <span>From cache <b>{num(r.totals.cacheHits)}</b></span>
+                  <span>Tokens <b>{short(r.totals.inputTokens)} in / {short(r.totals.outputTokens)} out</b></span>
+                </div>
+                {labelled && <span className="day-value">{metric === 'cost' ? usd(r.totals.costUsd) : short(r.totals.calls)}</span>}
                 <div className="day-bar">
-                  <span className="cached" style={{ height: `${(r.totals.cacheHits / max) * 100}%` }} />
-                  <span className="paid" style={{ height: `${(paid / max) * 100}%` }} />
+                  {metric === 'calls' && max > 0 && <span className="cached" style={{ height: `${(r.totals.cacheHits / max) * 100}%` }} />}
+                  <span className="paid" style={{ height: `${metric === 'calls' && max > 0 ? (paid / max) * 100 : pct}%`, minHeight: value(r) > 0 ? 3 : 0 }} />
                 </div>
                 <small>{r.key.slice(5)}</small>
               </div>

@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { MAX_CONVERSATIONS, normalize, titleOf, type Conversation } from './conversations';
+
+const conv = (id: string, updatedAt: number, turns: Conversation['turns'] = []): Conversation => ({ id, title: id, updatedAt, turns });
+
+describe('conversations', () => {
+  /** A long first question is cut to a readable title and whitespace is collapsed. */
+  it('titles a conversation after its first question', () => {
+    expect(titleOf('  Which   jobs need Kubernetes? ')).toBe('Which jobs need Kubernetes?');
+    expect(titleOf('x'.repeat(100))).toHaveLength(58);
+  });
+
+  /** The list is newest first and capped, so old conversations do not grow storage without limit. */
+  it('sorts newest first and keeps at most the cap', () => {
+    const many = Array.from({ length: MAX_CONVERSATIONS + 5 }, (_, i) => conv(`c${i}`, i));
+    const out = normalize(many);
+    expect(out).toHaveLength(MAX_CONVERSATIONS);
+    expect(out[0].id).toBe(`c${MAX_CONVERSATIONS + 4}`);
+  });
+
+  /** A question whose answer never arrived (page closed) is shown as an error, not as an endless spinner. */
+  it('turns an unanswered question into an error after a reload', () => {
+    const out = normalize([conv('a', 1, [{ id: 1, question: 'q', mode: 'rag' }])]);
+    expect(out[0].turns[0].error).toContain('No answer');
+  });
+});

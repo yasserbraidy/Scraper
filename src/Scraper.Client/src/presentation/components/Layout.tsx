@@ -52,6 +52,10 @@ function Shell() {
             <Icon name="docs" />
             Documents
           </NavLink>
+          <NavLink to="/how-it-works">
+            <Icon name="book" />
+            How it works
+          </NavLink>
           <span className="nav-label">Assistant</span>
           <button type="button" className={`nav-action${assistant.open ? ' on' : ''}`} aria-pressed={assistant.open} onClick={assistant.toggle}>
             <Icon name="spark" />

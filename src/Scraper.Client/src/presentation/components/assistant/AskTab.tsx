@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAsk, useSites } from '../../../application/hooks';
-import type { AskMode, AskResponse } from '../../../domain/models';
+import type { AskMode } from '../../../domain/models';
 import { ApiError } from '../../../infrastructure/api/httpClient';
 import { AnswerView } from '../AnswerView';
 import { Icon, Loading } from '../common';
-
-interface Turn {
-  id: number;
-  question: string;
-  mode: AskMode;
-  result?: AskResponse;
-  error?: string;
-}
+import { useConversations } from './conversations';
 
 const SUGGESTIONS = ['Which Arbeitnow jobs need Kubernetes?', 'What does Camunda want in a Senior SRE?', 'Which companies hire in Berlin?'];
 
@@ -20,40 +13,44 @@ const MODE_HINT: Record<AskMode, string> = {
   graph: 'GraphRAG follows links between companies, skills and places, so it suits multi-step questions.',
 };
 
-/** The chat: questions answered only from the crawled pages, each claim cited. */
+const when = (t: number) => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+/** The chat: questions answered only from the crawled pages, each claim cited. Conversations are kept in this browser. */
 export function AskTab({ active }: { active: boolean }) {
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [view, setView] = useState<'chat' | 'history'>('chat');
   const [question, setQuestion] = useState('');
   const [mode, setMode] = useState<AskMode>('rag');
   const [site, setSite] = useState('');
   const sites = useSites();
   const ask = useAsk();
-  const next = useRef(1);
+  const convs = useConversations();
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  const next = useRef(1);
+
+  const turns = convs.current?.turns ?? [];
 
   useEffect(() => {
-    if (active) input.current?.focus();
-  }, [active]);
+    if (active && view === 'chat') input.current?.focus();
+  }, [active, view]);
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: 'end' });
-  }, [turns, ask.isPending]);
+  }, [turns.length, ask.isPending, view]);
 
   function send(text: string, m: AskMode = mode) {
     const q = text.trim();
     if (!q || ask.isPending) return;
-    const id = next.current++;
-    setTurns((t) => [...t, { id, question: q, mode: m }]);
+    const id = Math.max(next.current, ...turns.map((t) => t.id + 1));
+    next.current = id + 1;
+    const convId = convs.addTurn({ id, question: q, mode: m }, convs.currentId);
     setQuestion('');
+    setView('chat');
     ask.mutate(
       { question: q, mode: m, site: m === 'rag' && site ? site : undefined },
       {
-        onSuccess: (result) => setTurns((t) => t.map((x) => (x.id === id ? { ...x, result } : x))),
-        onError: (err) =>
-          setTurns((t) =>
-            t.map((x) => (x.id === id ? { ...x, error: err instanceof ApiError || err instanceof Error ? err.message : 'Something went wrong.' } : x)),
-          ),
+        onSuccess: (result) => convs.patchTurn(convId, id, { result }),
+        onError: (err) => convs.patchTurn(convId, id, { error: err instanceof ApiError || err instanceof Error ? err.message : 'Something went wrong.' }),
       },
     );
   }
@@ -68,42 +65,83 @@ export function AskTab({ active }: { active: boolean }) {
 
   return (
     <>
-      <div className="chat-body" aria-live="polite">
-        {turns.length === 0 && (
-          <div className="chat-empty">
-            <p>Ask about jobs, companies, skills or places. Answers come only from the crawled pages. Try:</p>
-            {SUGGESTIONS.map((s) => (
-              <button key={s} type="button" className="chip-btn" onClick={() => send(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
-        )}
-        {turns.map((t) => (
-          <div key={t.id} className="chat-turn">
-            <p className="chat-q">{t.question}</p>
-            {t.result && <AnswerView result={t.result} idPrefix={`chat-${t.id}`} compact />}
-            {t.error && (
-              <p className="alert alert-error" role="alert">
-                <Icon name="alert" />
-                {t.error}
-              </p>
-            )}
-            {!t.result && !t.error && <Loading label="Retrieving and answering…" />}
-          </div>
-        ))}
-        {last?.result && !ask.isPending && (
-          <div className="chat-actions">
-            <button type="button" className="small" onClick={() => send(last.question, otherMode)}>
-              Try again with {otherMode === 'graph' ? 'GraphRAG' : 'RAG'}
-            </button>
-            <button type="button" className="small" onClick={() => setTurns([])}>
-              New conversation
-            </button>
-          </div>
-        )}
-        <div ref={end} />
+      <div className="chat-bar">
+        <button type="button" className={`small${view === 'history' ? ' on' : ''}`} onClick={() => setView(view === 'history' ? 'chat' : 'history')}>
+          <Icon name="queue" />
+          History{convs.list.length > 0 ? ` (${convs.list.length})` : ''}
+        </button>
+        <span className="chat-title">{view === 'history' ? 'Past conversations' : (convs.current?.title ?? 'New conversation')}</span>
+        <button type="button" className="small" onClick={() => { convs.startNew(); setView('chat'); }}>
+          + New
+        </button>
       </div>
+
+      {view === 'history' ? (
+        <div className="chat-body">
+          {convs.list.length === 0 && <p className="muted">No conversations yet. They are kept in this browser.</p>}
+          <ul className="history">
+            {convs.list.map((c) => (
+              <li key={c.id} className={c.id === convs.currentId ? 'on' : undefined}>
+                <button
+                  type="button"
+                  className="history-open"
+                  onClick={() => {
+                    convs.open(c.id);
+                    setView('chat');
+                  }}
+                >
+                  <strong>{c.title}</strong>
+                  <small>
+                    {c.turns.length} {c.turns.length === 1 ? 'question' : 'questions'} · {when(c.updatedAt)}
+                  </small>
+                </button>
+                <button type="button" className="icon-btn" aria-label={`Delete “${c.title}”`} title="Delete" onClick={() => convs.remove(c.id)}>
+                  <Icon name="close" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {convs.list.length > 0 && (
+            <button type="button" className="small" onClick={convs.clearAll}>
+              Delete all conversations
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="chat-body" aria-live="polite">
+          {turns.length === 0 && (
+            <div className="chat-empty">
+              <p>Ask about jobs, companies, skills or places. Answers come only from the crawled pages. Try:</p>
+              {SUGGESTIONS.map((s) => (
+                <button key={s} type="button" className="chip-btn" onClick={() => send(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+          {turns.map((t) => (
+            <div key={t.id} className="chat-turn">
+              <p className="chat-q">{t.question}</p>
+              {t.result && <AnswerView result={t.result} idPrefix={`chat-${convs.currentId}-${t.id}`} compact />}
+              {t.error && (
+                <p className="alert alert-error" role="alert">
+                  <Icon name="alert" />
+                  {t.error}
+                </p>
+              )}
+              {!t.result && !t.error && <Loading label="Retrieving and answering…" />}
+            </div>
+          ))}
+          {last?.result && !ask.isPending && (
+            <div className="chat-actions">
+              <button type="button" className="small" onClick={() => send(last.question, otherMode)}>
+                Try again with {otherMode === 'graph' ? 'GraphRAG' : 'RAG'}
+              </button>
+            </div>
+          )}
+          <div ref={end} />
+        </div>
+      )}
 
       <form className="chat-form" onSubmit={submit}>
         <textarea

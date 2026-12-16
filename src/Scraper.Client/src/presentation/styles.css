@@ -1744,3 +1744,300 @@ label.inline {
 .usage-table .hit {
   gap: 0.35rem;
 }
+
+/* ───────── Conversation history ───────── */
+.chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.chat-bar .chat-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.chat-bar button.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.history li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.history li.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.history-open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 0.65rem 0.8rem;
+  font-weight: 400;
+}
+.history-open strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-open small {
+  color: var(--muted);
+}
+
+/* Day chart: every bar highlights on hover or focus and shows a tooltip with the exact numbers. */
+.day {
+  position: relative;
+  cursor: default;
+  border-radius: 6px;
+  outline: none;
+}
+.day:hover,
+.day:focus-visible {
+  background: var(--accent-soft);
+}
+.day:hover .paid,
+.day:focus-visible .paid {
+  filter: brightness(1.15);
+}
+.day-value {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.day-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  min-width: 11rem;
+  padding: 0.6rem 0.75rem;
+  gap: 0.2rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.day:hover .day-tip,
+.day:focus-visible .day-tip {
+  display: grid;
+}
+.day-tip span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.day:first-child .day-tip {
+  left: 0;
+  transform: none;
+}
+.day:last-child .day-tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.day-chart {
+  height: 200px;
+  padding-top: 3rem;
+  overflow: visible;
+}
+
+/* ───────── How it works ───────── */
+.learn-section {
+  margin-bottom: 1.25rem;
+}
+.learn-head {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.25rem 1.25rem 0;
+}
+.learn-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.learn-head p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  max-width: 70ch;
+}
+.learn-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.flows {
+  display: grid;
+  gap: 1.25rem;
+}
+.flow-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.flow-graph .flow-label {
+  color: var(--warn);
+}
+.flow-index .flow-label {
+  color: var(--ok);
+}
+.flow-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+.flow-steps li {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.flow-steps li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  z-index: 1;
+}
+.flow-n {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.flow-icon {
+  font-size: 1.3rem;
+}
+.flow-steps small {
+  color: var(--muted);
+  line-height: 1.35;
+}
+.trace {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.trace > li {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.trace h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.trace p {
+  margin: 0.3rem 0;
+}
+.trace-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.trace-hits li {
+  display: grid;
+  grid-template-columns: auto 1fr 90px;
+  gap: 0.75rem;
+  align-items: center;
+}
+.trace-hits a {
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+.trace-hits small {
+  display: block;
+  color: var(--muted);
+}
+.trace-rank {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.compare > div {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.compare h3 {
+  margin: 0 0 0.4rem;
+}
+.plain-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.glossary {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+.glossary dt {
+  font-weight: 700;
+}
+.glossary dd {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+}

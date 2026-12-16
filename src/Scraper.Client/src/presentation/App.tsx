@@ -9,6 +9,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { DocumentPage } from './pages/DocumentPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { CrawlPage } from './pages/CrawlPage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LoginPage } from './pages/LoginPage';
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
         <Route path="search" element={<OpenAssistant tab="search" />} />
         <Route path="ask" element={<OpenAssistant tab="ask" />} />
         <Route path="graph" element={<OpenAssistant tab="graph" />} />
+        <Route path="how-it-works" element={<HowItWorksPage />} />
         <Route path="ai-cost" element={<AiCostPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="documents/:id" element={<DocumentPage />} />
