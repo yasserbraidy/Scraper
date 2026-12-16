@@ -8,6 +8,26 @@ namespace Scraper.Infrastructure.Persistence;
 
 public sealed class ChunkRepository(AppDbContext db) : IChunkRepository
 {
+    public async Task<(IReadOnlyList<ChunkVector> Items, int Total)> GetCurrentVectorsAsync(string setting, string? site, int take, CancellationToken ct)
+    {
+        var query = from c in db.PageChunks.AsNoTracking()
+                    join e in db.ChunkEmbeddings.AsNoTracking() on c.Id equals e.ChunkId
+                    where c.IsCurrent && c.ChunkSetting == setting && (site == null || c.SiteKey == site)
+                    select new { c, e };
+        var total = await query.CountAsync(ct);
+        // Chunk ids are random, so ordering by id is an unbiased sample.
+        var rows = await query.OrderBy(x => x.c.Id).Take(take)
+            .Select(x => new ChunkVector(x.c.Id, x.c.SiteKey, x.c.SourceUrl, x.c.HeadingPath, x.e.Vector)).ToListAsync(ct);
+        return (rows, total);
+    }
+
+    public async Task<ChunkDetail?> GetChunkDetailAsync(Guid chunkId, CancellationToken ct) =>
+        await (from c in db.PageChunks.AsNoTracking()
+               join e in db.ChunkEmbeddings.AsNoTracking() on c.Id equals e.ChunkId
+               where c.Id == chunkId
+               select new ChunkDetail(c.Id, c.SiteKey, c.SourceUrl, c.HeadingPath, c.Text, c.TokenCount, e.Model, e.Vector))
+            .FirstOrDefaultAsync(ct);
+
     public async Task<ChunkSource?> GetSourceAsync(Guid pageVersionId, CancellationToken ct)
     {
         var source = await QuerySourceAsync(pageVersionId, ct);

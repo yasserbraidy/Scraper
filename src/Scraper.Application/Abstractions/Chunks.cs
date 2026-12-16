@@ -15,8 +15,19 @@ public sealed record UnindexedVersion(Guid PageVersionId, string SiteKey, string
 /// <summary>A current chunk, as listed for evaluation gold sets and debugging.</summary>
 public sealed record ChunkInfo(Guid ChunkId, int ChunkIndex, string HeadingPath, int TokenCount, string Preview);
 
+/// <summary>A current chunk with its embedding, for the vector-space map.</summary>
+public sealed record ChunkVector(Guid ChunkId, string SiteKey, string Url, string HeadingPath, float[] Vector);
+
+/// <summary>One chunk in full: its text and its embedding.</summary>
+public sealed record ChunkDetail(Guid ChunkId, string SiteKey, string Url, string HeadingPath, string Text, int TokenCount, string Model, float[] Vector);
+
 public interface IChunkRepository
 {
+    /// <summary>Up to <paramref name="take"/> current embedded chunks of a setting (optionally one site), and how many there are in all.</summary>
+    Task<(IReadOnlyList<ChunkVector> Items, int Total)> GetCurrentVectorsAsync(string setting, string? site, int take, CancellationToken ct);
+
+    Task<ChunkDetail?> GetChunkDetailAsync(Guid chunkId, CancellationToken ct);
+
     /// <summary>All active pages' current versions (optionally one site) that pass <paramref name="accept"/>, at most <paramref name="take"/>. Used to re-index everything.</summary>
     Task<IReadOnlyList<UnindexedVersion>> ListCurrentVersionsAsync(string? site, int take, Func<UnindexedVersion, bool> accept, CancellationToken ct);
 

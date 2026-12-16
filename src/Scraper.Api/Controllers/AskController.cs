@@ -58,4 +58,14 @@ public sealed class AskController(ISender sender) : ControllerBase
     [HttpGet("ai/usage")]
     public async Task<IActionResult> Usage([FromQuery] int days = 30, CancellationToken ct = default) =>
         this.ToActionResult(await sender.Send(new GetAiUsageQuery(days), ct));
+
+    /// <summary>A 2D map of the embedded chunks (PCA of their vectors), optionally one site: the shape of the data retrieval searches.</summary>
+    [HttpGet("ai/map")]
+    public async Task<IActionResult> Map([FromQuery] string? site, [FromQuery] int take = 500, CancellationToken ct = default) =>
+        this.ToActionResult(await sender.Send(new GetEmbeddingMapQuery(site, take), ct));
+
+    /// <summary>One chunk with its text and embedding.</summary>
+    [HttpGet("ai/chunks/{id:guid}")]
+    public async Task<IActionResult> ChunkDetail(Guid id, CancellationToken ct) =>
+        this.ToActionResult(await sender.Send(new GetChunkDetailQuery(id), ct));
 }

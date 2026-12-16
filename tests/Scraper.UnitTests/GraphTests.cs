@@ -958,4 +958,35 @@ public class GraphTests
         Assert.Equal([a], AliasMatcher.Match("a senior site reliabilty engineer role", aliases));
         Assert.Empty(AliasMatcher.Match("pytorch", aliases));
     }
+
+    // --- vector map ---
+
+    /// <summary>PCA puts points that differ along one direction far apart on the first axis, and reports that this axis explains almost all the variation.</summary>
+    [Fact]
+    public void Pca_separates_two_clusters_on_the_first_axis()
+    {
+        var rows = new List<float[]>();
+        for (var i = 0; i < 10; i++)
+        {
+            rows.Add([10 + i * 0.01f, 0, 0, i * 0.001f]);
+            rows.Add([-10 - i * 0.01f, 0, 0, -i * 0.001f]);
+        }
+
+        var (x, _, ex, _) = Scraper.Domain.Documents.Pca.Project2D(rows);
+
+        Assert.True(ex > 0.99);
+        Assert.True(Math.Abs(x[0] - x[1]) > 15);
+        Assert.Equal(Math.Sign(x[0]), Math.Sign(x[2]));
+        Assert.NotEqual(Math.Sign(x[0]), Math.Sign(x[1]));
+    }
+
+    /// <summary>No rows (or identical rows) give an empty or flat result instead of failing.</summary>
+    [Fact]
+    public void Pca_handles_empty_and_identical_input()
+    {
+        Assert.Empty(Scraper.Domain.Documents.Pca.Project2D([]).X);
+        var flat = Scraper.Domain.Documents.Pca.Project2D([new float[] { 1, 2 }, new float[] { 1, 2 }]);
+        Assert.All(flat.X, v => Assert.Equal(0, v));
+        Assert.Equal(0, flat.ExplainedX);
+    }
 }

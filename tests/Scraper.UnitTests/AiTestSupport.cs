@@ -149,6 +149,22 @@ internal sealed class InMemoryChunks : IChunkRepository
     public List<PageChunk> Chunks { get; } = [];
     public List<ChunkEmbedding> Embeddings { get; } = [];
 
+    public Task<(IReadOnlyList<ChunkVector> Items, int Total)> GetCurrentVectorsAsync(string setting, string? site, int take, CancellationToken ct)
+    {
+        var items = (from c in Chunks
+                     join e in Embeddings on c.Id equals e.ChunkId
+                     where c.IsCurrent && c.ChunkSetting == setting && (site is null || c.SiteKey == site)
+                     select new ChunkVector(c.Id, c.SiteKey, c.SourceUrl, c.HeadingPath, e.Vector)).ToList();
+        return Task.FromResult<(IReadOnlyList<ChunkVector>, int)>((items.Take(take).ToList(), items.Count));
+    }
+
+    public Task<ChunkDetail?> GetChunkDetailAsync(Guid chunkId, CancellationToken ct)
+    {
+        var c = Chunks.FirstOrDefault(x => x.Id == chunkId);
+        var e = Embeddings.FirstOrDefault(x => x.ChunkId == chunkId);
+        return Task.FromResult(c is null || e is null ? null : new ChunkDetail(c.Id, c.SiteKey, c.SourceUrl, c.HeadingPath, c.Text, c.TokenCount, e.Model, e.Vector));
+    }
+
     public Task<ChunkSource?> GetSourceAsync(Guid pageVersionId, CancellationToken ct) => Task.FromResult(Sources.GetValueOrDefault(pageVersionId));
 
     public Task ReplaceChunksAsync(ChunkSource source, string setting, IReadOnlyList<PageChunk> chunks, CancellationToken ct)
