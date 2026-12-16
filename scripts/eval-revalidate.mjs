@@ -18,7 +18,8 @@ const esc = (s) => s.replace(/'/g, "''");
 const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ');
 
 /** Tokens that must still be present for the expected answer to be true. */
-function tokensOf(expected) {
+function tokensOf(expectedRaw) {
+  const expected = expectedRaw.replace(/We Work Remotely|Arbeitnow/g, ' '); // site names are not facts of a page
   const out = new Set();
   for (const m of expected.matchAll(/\d[\d.,]*/g)) out.add(m[0].replace(/[.,]+$/, ''));
   for (const m of expected.matchAll(/\b[A-Z][\w&'-]*(?:\s+[A-Z(][\w&'()/-]*)*/g)) {

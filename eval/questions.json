@@ -771,11 +771,11 @@
   {
     "id": "q12",
     "category": "multi-source",
-    "question": "Compare the number of jobs Acera and CircleCI have posted on We Work Remotely.",
-    "expected_answer": "Acera has 2 jobs posted, CircleCI 7; CircleCI has 5 more.",
+    "question": "How many jobs does Acera have posted on We Work Remotely, and when was Acera's DeFi Trader role posted on Arbeitnow?",
+    "expected_answer": "2 jobs on We Work Remotely; the DeFi Trader role on Arbeitnow was posted on 2026-12-04.",
     "source_urls": [
       "https://weworkremotely.com/company/acera",
-      "https://weworkremotely.com/company/circleci"
+      "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
     ],
     "gold_status": "verified against stored chunks (auto)",
     "evidence_chunks": [
@@ -816,185 +816,161 @@
         "preview": "2 active • Latest post about 2 hours ago\n- All\n- Management and Finance\n- All Other Remote\n- View Company ProfileRemote Market Mentor (Training)NewBoosted listi"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "85f35a9c-3689-41d1-91a1-f92836d03478",
-        "headingPath": "CircleCI",
-        "preview": "×\nBack to all jobs"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "efc571e6-6fd0-47b6-a5ed-4aa4e36d9c85",
+        "headingPath": "DeFi Trader > Details",
+        "preview": "company: Acera\nposted: 2026-12-04 17:41:17"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "8108cbb3-9883-4983-9ec2-9ff260a3cee6",
-        "headingPath": "CircleCI > CircleCI",
-        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "f1e12ac0-c9c9-4398-baba-c546c25cfbdf",
+        "headingPath": "DeFi Trader > DeFi Trader",
+        "preview": "Acera\nRemote\n2026-12-04 17:41:17\nRemote\n2026-12-04 17:41:17\nACERA is a company operating in the digital asset and financial markets environment, with an interes"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "56cb5975-38e7-4671-8760-9e31d55d2adf",
-        "headingPath": "CircleCI > CircleCI > About",
-        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "0fe954c1-869b-4c39-9cd8-4feff5a8c2fd",
+        "headingPath": "DeFi Trader > DeFi Trader > About the Role",
+        "preview": "As a DeFi Trader, you will help develop ACERA's trading activity in decentralized markets, paying special attention to performance, risk management, and identif"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "fdb757d2-91ab-42bc-97f3-5a02143a9793",
-        "headingPath": "CircleCI > CircleCI",
-        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "83fbaf86-bf1c-4d1c-94f5-7fd3ceb4c048",
+        "headingPath": "DeFi Trader > DeFi Trader > Key Responsibilities",
+        "preview": "• Monitor decentralized finance markets, digital assets and trading activity across relevant blockchain networks.\n• Analyze token prices, trading volumes, liqui"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "bfe702e7-dafa-4ef6-a5ac-bd89f2b76096",
-        "headingPath": "CircleCI > CircleCI > About",
-        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "593f4f9b-d30d-4d5b-8efe-4f82750a37c5",
+        "headingPath": "DeFi Trader > DeFi Trader > Requirements",
+        "preview": "• Understanding of cryptocurrency markets and decentralized finance concepts.\n• Familiarity with decentralized exchanges, crypto wallets, liquidity pools, and s"
       },
       {
-        "url": "https://weworkremotely.com/company/circleci",
-        "chunkId": "9f1e2129-d691-42a1-93c2-d2c8b261e86c",
-        "headingPath": "CircleCI > CircleCI > Active Job Listings",
-        "preview": "7 active • Latest post 4 days ago\n- All\n- Customer Support\n- Sales and Marketing\n- Full-Stack Programming\n- More\n- View Company ProfileTechnical Success Manager"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "5b361efe-ae10-4fa1-b558-5aeaa5e4e02d",
+        "headingPath": "DeFi Trader > DeFi Trader > What We Offer",
+        "preview": "• A salary of $44,000–$56,000 per year.\n• Remote working arrangements.\n• Opportunities to develop expertise in decentralized finance and digital asset markets.\n"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "0fdcb406-ac5c-4e8a-8677-b2f47811b46b",
+        "headingPath": "DeFi Trader > DeFi Trader > Equal Opportunity Statement",
+        "preview": "ACERA is proud to be an equal opportunity employer.\nWe do not tolerate discrimination based on any legally protected characteristics, such as race, religion, sk"
       }
     ]
   },
   {
     "id": "q13",
     "category": "multi-source",
-    "question": "Compare the number of jobs Formidable and GitLab have posted on We Work Remotely.",
-    "expected_answer": "Formidable has 2 jobs posted, GitLab 59; GitLab has 57 more.",
+    "question": "What salary range does We Work Remotely list for Acera's DeFi Trader role, and in which location is Acera's DeFi Trader role on Arbeitnow?",
+    "expected_answer": "$50,000 - $74,999 USD on We Work Remotely; Remote on Arbeitnow.",
     "source_urls": [
-      "https://weworkremotely.com/company/formidable",
-      "https://weworkremotely.com/company/gitlab"
+      "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+      "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
     ],
     "gold_status": "verified against stored chunks (auto)",
     "evidence_chunks": [
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "f921a299-1d29-4dd7-8a17-446c51db0325",
-        "headingPath": "Formidable",
-        "preview": "×\nBack to all jobs"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "4f5d83fb-2cbb-46e1-b482-d543d6e7887f",
+        "headingPath": "DeFi Trader > Details",
+        "preview": "category: All Other Remote\ncompany: Acera\njobType: Full-Time\nregion: Anywhere in the World"
       },
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "eeeaf8c6-7204-4eb9-9216-6e6fa94e9684",
-        "headingPath": "Formidable > Formidable",
-        "preview": "New York, United States | Jobs Posted 2\nwww.formidable.services"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "c970fe23-4e18-4603-bcc4-0ded9c152667",
+        "headingPath": "DeFi Trader > DeFi Trader",
+        "preview": "ACERA is a company focused on digital asset markets, cryptocurrency trading, decentralized finance and financial market research.\nWe combine analytical thinking"
       },
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "b6de4e05-209b-4787-8327-802a5ff37396",
-        "headingPath": "Formidable > Formidable > About",
-        "preview": "Formidable is an executive search firm and talent consultancy serving clients in the following sectors: built environment & urban development, democracy reform "
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "a2354afa-be63-4d52-84b3-b79505bd248e",
+        "headingPath": "DeFi Trader > DeFi Trader > About us",
+        "preview": "ACERA is a company operating in the field of digital assets and financial markets, specializing in decentralized finance (DeFi), blockchain technology, and mark"
       },
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "d3e58798-a6e9-44db-9cae-7504fc1f15cf",
-        "headingPath": "Formidable > Formidable",
-        "preview": "New York, United States | Jobs Posted 2\nwww.formidable.services"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "0eec9e1c-0fed-4040-b976-cac18c405743",
+        "headingPath": "DeFi Trader > DeFi Trader > Main Responsibilities",
+        "preview": "- Monitoring decentralized financial markets, digital assets, and trading activity in the relevant blockchain networks.\n- Analyzing token prices, trading volume"
       },
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "0045fcbf-7816-4558-9e10-408a6ca6d608",
-        "headingPath": "Formidable > Formidable > About",
-        "preview": "Formidable is an executive search firm and talent consultancy serving clients in the following sectors: built environment & urban development, democracy reform "
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "58d8e6b1-d911-4d0c-a3b6-0dcdf390c0bd",
+        "headingPath": "DeFi Trader > DeFi Trader > Requirements",
+        "preview": "- Understanding of cryptocurrency markets and the concepts of decentralized finance.\n- Knowledge of decentralized exchanges, crypto wallets, liquidity pools, an"
       },
       {
-        "url": "https://weworkremotely.com/company/formidable",
-        "chunkId": "13df4f87-6cdb-4ff9-9928-a4d9fa2ebf3b",
-        "headingPath": "Formidable > Formidable > Active Job Listings",
-        "preview": "2 active • Latest post 7 days ago\n- All\n- All Other Remote\n- Sales and Marketing\n- View Company ProfileGeneral Counsel 7d Formidable HQ: New York, United States"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "2c85a1e3-4573-47db-ba65-ebdc6f9f9390",
+        "headingPath": "DeFi Trader > DeFi Trader > What We Offer",
+        "preview": "- A salary ranging from $44,000 to $56,000 per year.\n- A remote work format.\n- The opportunity to gain experience in the field of decentralized finance and digi"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "8a2ea65d-66a4-48d9-ae7a-e4f75588926a",
-        "headingPath": "GitLab",
-        "preview": "×\nBack to all jobs"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "c32f7e52-5136-4054-8147-85838918f8e7",
+        "headingPath": "DeFi Trader > DeFi Trader > Equal Opportunity Statement",
+        "preview": "ACERA is proud to provide equal opportunities to all employees.\nWe do not tolerate discrimination based on any legally protected characteristics, such as race, "
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "136e2d4e-2306-4905-90a9-44565c933d83",
-        "headingPath": "GitLab > GitLab",
-        "preview": "TOP 100\nRemote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, United Kingdom | Jobs Posted 59"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "405c4130-9c58-46e8-81c7-95ef7d69a49a",
+        "headingPath": "DeFi Trader > DeFi Trader > Equal Opportunity Statement > Acera",
+        "preview": "View company\nJobs posted: 2"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "fa20eb76-d7df-48e4-9dd9-0e33a430ecfe",
-        "headingPath": "GitLab > GitLab > About",
-        "preview": "We're sure there's lots more to know about GitLab , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "93ca55e5-b68c-40fe-8f20-7d63a3358c84",
+        "headingPath": "DeFi Trader > DeFi Trader > About the job",
+        "preview": "- Apply before Jan 7th, 2027\n- Job type Full-Time\n- Salary $50,000 - $74,999 USD\n- Category All Other Remote\n- Region Anywhere in the World\n- Skills Analytics C"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "2bbfa91c-9b2c-4112-9b20-51f6b963da1f",
-        "headingPath": "GitLab > GitLab",
-        "preview": "TOP 100\nRemote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, United Kingdom | Jobs Posted 59"
+        "url": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "chunkId": "3c1d209f-2752-4212-ade5-7332c93518e4",
+        "headingPath": "DeFi Trader > DeFi Trader > Related Jobs Remote All Other Remote jobs→",
+        "preview": "- View Company ProfileHealthcare Sales Specialist NewBoosted listing Oasis Marketing Solutions HQ: Pearland, TX BoostedFeatured Contract $25,000 - $48,999 USD �"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "156bca3b-5629-4bf3-b30f-caed4d267226",
-        "headingPath": "GitLab > GitLab > About",
-        "preview": "We're sure there's lots more to know about GitLab , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "efc571e6-6fd0-47b6-a5ed-4aa4e36d9c85",
+        "headingPath": "DeFi Trader > Details",
+        "preview": "company: Acera\nposted: 2026-12-04 17:41:17"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "088cedab-7aa0-4664-b3b8-6f75effe459e",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "59 active • Latest post 3 days ago\n- All\n- Back-End Programming\n- Full-Stack Programming\n- All Other Remote\n- More\n- View Company ProfileIntermediate Backend En"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "f1e12ac0-c9c9-4398-baba-c546c25cfbdf",
+        "headingPath": "DeFi Trader > DeFi Trader",
+        "preview": "Acera\nRemote\n2026-12-04 17:41:17\nRemote\n2026-12-04 17:41:17\nACERA is a company operating in the digital asset and financial markets environment, with an interes"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "a3c6a355-560f-4b56-8a48-f5d08402e333",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileFullstack Engineer (Typescript), AI Engineering: Duo Client SDK 5d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Ita"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "0fe954c1-869b-4c39-9cd8-4feff5a8c2fd",
+        "headingPath": "DeFi Trader > DeFi Trader > About the Role",
+        "preview": "As a DeFi Trader, you will help develop ACERA's trading activity in decentralized markets, paying special attention to performance, risk management, and identif"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "ea0c0b73-f6a4-43be-9470-3e17d64e1738",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileEnterprise Account Executive - South Korea 8d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Re"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "83fbaf86-bf1c-4d1c-94f5-7fd3ceb4c048",
+        "headingPath": "DeFi Trader > DeFi Trader > Key Responsibilities",
+        "preview": "• Monitor decentralized finance markets, digital assets and trading activity across relevant blockchain networks.\n• Analyze token prices, trading volumes, liqui"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "9429660e-a60c-4c09-8646-fe2ac0272b81",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileDirector of Engineering, Database Excellence 11d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain;"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "593f4f9b-d30d-4d5b-8efe-4f82750a37c5",
+        "headingPath": "DeFi Trader > DeFi Trader > Requirements",
+        "preview": "• Understanding of cryptocurrency markets and decentralized finance concepts.\n• Familiarity with decentralized exchanges, crypto wallets, liquidity pools, and s"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "4f0dc20b-1d04-4959-92fa-724efa2008cc",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileData Scientist, Enterprise Analytics 13d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote,"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "5b361efe-ae10-4fa1-b558-5aeaa5e4e02d",
+        "headingPath": "DeFi Trader > DeFi Trader > What We Offer",
+        "preview": "• A salary of $44,000–$56,000 per year.\n• Remote working arrangements.\n• Opportunities to develop expertise in decentralized finance and digital asset markets.\n"
       },
       {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "878e0cf2-bd4b-4213-90e0-a1aaeb98c94d",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileCandidate Experience Specialist, Contractor (EMEA) 16d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, "
-      },
-      {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "0c810724-208a-4d3a-a113-94a9d301f9e3",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileCommercial Account Executive - Mid-Market, East 18d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spa"
-      },
-      {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "e47bb52b-ba15-4bdd-8eb2-1fd833557347",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileBusiness Development Representative, Australia 21d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spai"
-      },
-      {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "ab912f61-ad83-4bb9-8bfb-64b71a0f44b2",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileBusiness Development Representative 23d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, "
-      },
-      {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "0c9e56b4-c669-4d1a-b46e-8705bc2c5011",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileBackend Engineer (Python),AI Engineering: Agent Foundations 25d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy;"
-      },
-      {
-        "url": "https://weworkremotely.com/company/gitlab",
-        "chunkId": "ec88c1a6-3cd9-40f8-8ece-0f683641cb62",
-        "headingPath": "GitLab > GitLab > Active Job Listings",
-        "preview": "- View Company ProfileSr. Manager, Support Engineering (Public Sector) 26d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Sp"
+        "url": "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "chunkId": "0fdcb406-ac5c-4e8a-8677-b2f47811b46b",
+        "headingPath": "DeFi Trader > DeFi Trader > Equal Opportunity Statement",
+        "preview": "ACERA is proud to be an equal opportunity employer.\nWe do not tolerate discrimination based on any legally protected characteristics, such as race, religion, sk"
       }
     ]
   },

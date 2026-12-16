@@ -1,13 +1,13 @@
 {
   "mode": "graph",
-  "ranAt": "2026-12-16T13:19:24.813Z",
+  "ranAt": "2026-12-16T13:28:13.706Z",
   "summary": {
     "n": 30,
-    "recallAt5": 0.7371794871794872,
+    "recallAt5": 0.7756410256410257,
     "correctness": 0.4230769230769231,
     "refusalRate": 1,
-    "groundedness": 0.6666666666666666,
-    "falseRefusalRate": 0.19230769230769232,
+    "groundedness": 0.6818181818181818,
+    "falseRefusalRate": 0.15384615384615385,
     "byCategory": {
       "single-fact": {
         "n": 10,
@@ -18,10 +18,10 @@
       },
       "multi-source": {
         "n": 6,
-        "recallAt5": 0.5833333333333334,
+        "recallAt5": 0.75,
         "correctness": 0.3333333333333333,
         "refusalRate": null,
-        "groundedness": 0.6666666666666666
+        "groundedness": 0.75
       },
       "multi-hop": {
         "n": 8,
@@ -333,62 +333,65 @@
     {
       "id": "q12",
       "category": "multi-source",
-      "question": "Compare the number of jobs Acera and CircleCI have posted on We Work Remotely.",
-      "expectedAnswer": "Acera has 2 jobs posted, CircleCI 7; CircleCI has 5 more.",
+      "question": "How many jobs does Acera have posted on We Work Remotely, and when was Acera's DeFi Trader role posted on Arbeitnow?",
+      "expectedAnswer": "2 jobs on We Work Remotely; the DeFi Trader role on Arbeitnow was posted on 2026-12-04.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
-      "error": "The model returned an answer in an unexpected format.",
-      "answered": false,
-      "answer": "",
-      "recall": 0,
+      "answered": true,
+      "answer": "Acera has 6 jobs posted on We Work Remotely [1][2][3][4][5][6]. The DeFi Trader role was posted 8 days ago on Arbeitnow [7].",
+      "citations": [
+        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-secops-engineer",
+        "https://weworkremotely.com/remote-jobs/qr-8-ltd-eu-economic-and-financial-policy-specialist",
+        "https://weworkremotely.com/remote-jobs/ergomed-proposals-manager-pharmacovigilance",
+        "https://weworkremotely.com/remote-jobs/the-judge-group-seasonal-tax-reviewer-signer",
+        "https://weworkremotely.com/remote-jobs/visualutions-inc-credit-balance-analyst-100-work-from-home",
+        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-qa-automation-engineer-2",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-secops-engineer",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
+      ],
+      "recall": 0.5,
+      "retrieval": "graph:5-entities",
+      "topDistance": null,
+      "sourceCount": 30,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the provided snippets.",
       "correct": false,
-      "grounded": null
+      "judgeReason": "The number of jobs posted on We Work Remotely is incorrect."
     },
     {
       "id": "q13",
       "category": "multi-source",
-      "question": "Compare the number of jobs Formidable and GitLab have posted on We Work Remotely.",
-      "expectedAnswer": "Formidable has 2 jobs posted, GitLab 59; GitLab has 57 more.",
+      "question": "What salary range does We Work Remotely list for Acera's DeFi Trader role, and in which location is Acera's DeFi Trader role on Arbeitnow?",
+      "expectedAnswer": "$50,000 - $74,999 USD on We Work Remotely; Remote on Arbeitnow.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "GitLab has posted 15 jobs on We Work Remotely [1][2][3][4][5][6][7][8][9][10][11]. Formidable has posted 10 jobs [12][13][14][15][16][17][18][19].",
+      "answer": "Acera's DeFi Trader role has a salary range of $50,000 - $74,999 USD [1]. The location listed for Acera's DeFi Trader role on Arbeitnow is Populierestraat 18/A, 9550 Herzele [2].",
       "citations": [
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-qa-automation-engineer-2",
-        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-secops-engineer",
-        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-microsoft-dynamics-365-developer",
-        "https://weworkremotely.com/remote-jobs/formidable-general-counsel",
-        "https://weworkremotely.com/company/formidable",
-        "https://weworkremotely.com/remote-jobs/dataannotation-tech-ft-pt-remote-ai-prompt-engineering-evaluation-will-train",
-        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-data-scientist-3",
-        "https://weworkremotely.com/remote-jobs/alina-telehealth-hr-compliance-specialist"
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://weworkremotely.com/remote-jobs/qr-8-ltd-eu-economic-and-financial-policy-specialist"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-qa-automation-engineer-2",
-        "https://weworkremotely.com/company/gitlab",
+        "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
         "https://weworkremotely.com/remote-jobs/proxify-ab-senior-secops-engineer",
-        "https://weworkremotely.com/company/gitlab"
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
       ],
-      "recall": 0.5,
-      "retrieval": "graph:2-entities",
+      "recall": 1,
+      "retrieval": "graph:5-entities",
       "topDistance": null,
       "sourceCount": 30,
       "grounded": true,
-      "groundedReason": "All claims are supported by the snippets.",
+      "groundedReason": "All claims in the answer are supported by the snippets.",
       "correct": false,
-      "judgeReason": "The job counts for both companies are incorrect."
+      "judgeReason": "The location listed is incorrect; it should be Remote."
     },
     {
       "id": "q14",

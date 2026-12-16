@@ -1,13 +1,13 @@
 {
   "mode": "rag",
-  "ranAt": "2026-12-16T13:19:05.766Z",
+  "ranAt": "2026-12-16T13:27:59.807Z",
   "summary": {
     "n": 30,
-    "recallAt5": 0.7628205128205129,
+    "recallAt5": 0.7820512820512822,
     "correctness": 0.6153846153846154,
     "refusalRate": 0.75,
-    "groundedness": 0.7083333333333334,
-    "falseRefusalRate": 0.11538461538461539,
+    "groundedness": 0.68,
+    "falseRefusalRate": 0.07692307692307693,
     "byCategory": {
       "single-fact": {
         "n": 10,
@@ -18,10 +18,10 @@
       },
       "multi-source": {
         "n": 6,
-        "recallAt5": 0.75,
+        "recallAt5": 0.8333333333333334,
         "correctness": 0.6666666666666666,
         "refusalRate": null,
-        "groundedness": 0.8
+        "groundedness": 0.6666666666666666
       },
       "multi-hop": {
         "n": 8,
@@ -361,55 +361,60 @@
     {
       "id": "q12",
       "category": "multi-source",
-      "question": "Compare the number of jobs Acera and CircleCI have posted on We Work Remotely.",
-      "expectedAnswer": "Acera has 2 jobs posted, CircleCI 7; CircleCI has 5 more.",
+      "question": "How many jobs does Acera have posted on We Work Remotely, and when was Acera's DeFi Trader role posted on Arbeitnow?",
+      "expectedAnswer": "2 jobs on We Work Remotely; the DeFi Trader role on Arbeitnow was posted on 2026-12-04.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "CircleCI has posted 7 jobs on We Work Remotely [1]. The number of jobs posted by Acera is not available in the provided sources [1].",
+      "answer": "Acera has 2 jobs posted on We Work Remotely [1]. The DeFi Trader role was posted on Arbeitnow on an unspecified date [2].",
       "citations": [
-        "https://weworkremotely.com/company/circleci"
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/circleci",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
         "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab"
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader"
       ],
       "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.40535068956630904,
-      "sourceCount": 10,
+      "topDistance": 0.2697133330501361,
+      "sourceCount": 8,
       "grounded": false,
-      "groundedReason": "Claims about CircleCI's job postings and Acera's data are not fully supported.",
+      "groundedReason": "The answer makes a claim about the posting date that is not supported by the snippets.",
       "correct": false,
-      "judgeReason": "The answer does not state the number of jobs Acera has posted."
+      "judgeReason": "The answer does not provide the posting date for the DeFi Trader role."
     },
     {
       "id": "q13",
       "category": "multi-source",
-      "question": "Compare the number of jobs Formidable and GitLab have posted on We Work Remotely.",
-      "expectedAnswer": "Formidable has 2 jobs posted, GitLab 59; GitLab has 57 more.",
+      "question": "What salary range does We Work Remotely list for Acera's DeFi Trader role, and in which location is Acera's DeFi Trader role on Arbeitnow?",
+      "expectedAnswer": "$50,000 - $74,999 USD on We Work Remotely; Remote on Arbeitnow.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
-      "answered": false,
-      "answer": "I can't find this in the crawled job postings.",
-      "citations": [],
+      "answered": true,
+      "answer": "Acera's DeFi Trader role is listed as remote on Arbeitnow [1][2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978"
+      ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
-        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://www.arbeitnow.com/jobs/companies/acera/remote-defi-trader-165978",
+        "https://weworkremotely.com/remote-jobs/acera-defi-trader",
         "https://weworkremotely.com/company/gitlab"
       ],
-      "recall": 0.5,
+      "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.3454440537320449,
-      "sourceCount": 10,
-      "grounded": null,
+      "topDistance": 0.2588373852545063,
+      "sourceCount": 8,
+      "grounded": false,
+      "groundedReason": "The specific claim about the role being remote is not supported by the snippets.",
       "correct": false,
-      "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
+      "judgeReason": "The answer does not provide the salary range mentioned in the expected answer."
     },
     {
       "id": "q14",

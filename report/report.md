@@ -15,8 +15,8 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 | Unit tests | `node --test scripts/*.test.mjs`: **25 of 25 passed**, rerun on 2026-12-16 after the fresh-crawl changes. 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); the .NET code was not changed by the fresh-crawl run and the tests were not rerun. Client checks: not rerun for this report |
 | Data | fresh crawl on 2026-12-16 with the compliant crawler: arbeitnow (max 160 pages) and weworkremotely (max 140 pages), Full mode, about 7 minutes (`docs/run-log.md`, Run 7). Remote OK was not crawled and stays excluded from AI |
 | Indexing | done: **3,668 current chunks** (arbeitnow 1,892, weworkremotely 1,776), 2,109 graph nodes, 4,161 edges (808 of them `LINKS_TO` from the link table), 5,497 evidence rows. 0 dead letters, 0 chunks without an embedding at the end |
-| Real model calls (embedding, extraction, answer, judge) | done: 8,318 paid calls, **$1.91** in total (`report/cost.md`) |
-| Final eval | both modes run on the fresh database and **rerun at 13:19 UTC on the final `eval/questions.json`** (after the q02, q07, q08 corrections): `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json`. Most model answers and judge verdicts of the rerun were served from the cache (the ledger shows 83 of 89 new ask calls as cache hits), so it is **not an independent second sample**; the first run's files are in `eval/prev/` (RAG correct 15 of 26 there, 16 now: only q02 changed) |
+| Real model calls (embedding, extraction, answer, judge) | done: 8,332 paid calls, **$1.92** in total (`report/cost.md`) |
+| Final eval | both modes run on the fresh database and **rerun at 13:28 UTC on the final `eval/questions.json`** (after q12 and q13 were replaced by cross-site questions): `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json`. Most model answers and judge verdicts of a rerun come from the cache (83 of the 89 new ask calls of this rerun were cache hits), so a rerun is **not an independent sample**; the previous runs are in `eval/prev/` (`results.*.json` before the q02/q07/q08 corrections, `results.*.v2.json` before the cross-site replacement) |
 | Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md`. **After the eval run I corrected three gold entries** (q02 replaced because "50 - 150 $" was an hourly rate for a contractor role, not a salary; q07 reworded to "location" because the answer is a country; q08 gold text fixed to the stored "Populierestraat 18/A,9550Herzele" instead of "A,9550Herzele"). **The result files and every number in section 5 come from the run before these three edits**: q02's row is the old Cinder question, q07 and q08 were scored against the old wording or gold. The eval was not rerun, so the numbers need a rerun to match the final question file |
 | Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`. Those 10 answers are from the earlier snapshot run and its old questions, **not from this run**; the judge was not re-checked against a human on the fresh run |
 | Graph view (Cytoscape.js) | built and type-checked; checked in a browser only against mocked data, not with the real graph |
@@ -104,9 +104,9 @@ Configured (`appsettings.json`, section `Ai`; **placeholder prices until confirm
 | Answer, extraction, judge | `gpt-4o-mini` | $0.15 / $0.60 |
 
 The ledger records the model name the API returns (`report/cost.md`, "By model"): chat calls appear as `gpt-4o-mini-2024-07-18`
-(7,143 calls, none from cache, $1.90); 7,359 further rows appear under `gpt-4o-mini` (7,347 cache hits; the other 12 are not cache hits and cost
-$0.0000, not investigated); embeddings as `text-embedding-3-small` (6,712 calls, 5,549 cache hits, so 1,163 paid, $0.0111). Paid calls:
-7,143 + 12 + 1,163 = 8,318, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
+(7,155 calls, none from cache, $1.91); 7,499 further rows appear under `gpt-4o-mini` (7,487 cache hits; the other 12 are not cache hits and cost
+$0.0000, not investigated); embeddings as `text-embedding-3-small` (6,742 calls, 5,577 cache hits, so 1,165 paid, $0.0111). Paid calls:
+7,155 + 12 + 1,165 = 8,332, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
 300 requests per minute shared by all workers; `Ai:ExcludedSites` = `remoteok`.
 
 **Alternatives: none was run.** One named alternative per role, each only considered, never tried, so none of these is a measured result:
@@ -124,17 +124,17 @@ $0.0000, not investigated); embeddings as `text-embedding-3-small` (6,712 calls,
 | Purpose | Calls | Cache hits | Cost (USD) |
 |---|---:|---:|---:|
 | Extract (ExtractGraph) | 13,257 | 6,991 | $1.74 |
-| Ask (answers and re-ranking) | 638 | 315 | $0.1270 |
-| Judge (judge, groundedness, merge check) | 791 | 162 | $0.0321 |
+| Ask (answers and re-ranking) | 727 | 398 | $0.1292 |
+| Judge (judge, groundedness, merge check) | 884 | 247 | $0.0326 |
 | Index (EmbedChunks, node embeddings) | 6,528 | 5,428 | $0.0110 |
-| **Total** | 21,214 (8,318 paid) | 12,896 (60.8 %) | **$1.91** |
+| **Total** | 21,396 (8,332 paid) | 13,064 (61.1 %) | **$1.92** |
 
-- **Total project spend including indexing is $1.91, above the 1 USD cap** (and well below the $10 monthly budget guard). The cap was already crossed in the snapshot
-  work ($1.20, ontology re-extraction in Round 2, `docs/graph-diagnosis.md`); the fresh crawl added about $0.71 (rounded).
-- Where the $1.91 went: the snapshot work $1.20 (ledger $1.2035 before this run); the fresh run from $1.2035 to $1.91 (about $0.71): indexing the fresh pages took the ledger from $1.2035 to $1.8757 (about $0.67, which includes about $0.03 of demo rehearsal questions asked in the app and the retries described below), and both evals added about $0.03 ($1.8757 to $1.91).
-  The 2026-12-16 row of `report/cost.md` is $0.7418 (the rerun of both evals added about $0.002) because it also holds the snapshot-day evals. The up-front estimate was $0.6 to $0.8 (`docs/run-log.md`, Run 7).
+- **Total project spend including indexing is $1.92, above the 1 USD cap** (and well below the $10 monthly budget guard). The cap was already crossed in the snapshot
+  work ($1.20, ontology re-extraction in Round 2, `docs/graph-diagnosis.md`); the fresh crawl and its evals added about $0.72 (rounded).
+- Where the $1.92 went: the snapshot work $1.20 (ledger $1.2035 before this run); the fresh run from $1.2035 to $1.92 (about $0.72): indexing the fresh pages took the ledger from $1.2035 to $1.8757 (about $0.67, which includes about $0.03 of demo rehearsal questions asked in the app and the retries described below), and both evals added about $0.03 ($1.8757 to $1.91).
+  The 2026-12-16 row of `report/cost.md` is $0.7444 (the two reruns of both evals added about $0.005 together) because it also holds the snapshot-day evals. The up-front estimate was $0.6 to $0.8 (`docs/run-log.md`, Run 7).
 - **Rate-limit incident:** with 3 workers (prefetch 4 each) the OpenAI rate limit was hit and **55 AI jobs were dead-lettered** (53 ExtractGraph, 2 EmbedChunks). I deleted those 55 `ai_dead_letters` rows by hand, ran one worker, and the reconciler re-queued them; all finished (`docs/run-log.md`, Run 7). The retries show in the cost.
-- Cache hit ratio over the whole ledger: 12,896 of 21,214 calls (60.8 %). The fresh crawl re-used cached results for pages whose content had not changed; a clean cache ratio for the fresh run alone was not measured.
+- Cache hit ratio over the whole ledger: 13,064 of 21,396 calls (61.1 %). The fresh crawl re-used cached results for pages whose content had not changed; a clean cache ratio for the fresh run alone was not measured.
 
 ## 4. Ontology, extraction and the merge check
 
@@ -170,7 +170,7 @@ Graph mode at each stage, one run each (`docs/graph-diagnosis.md`; the "snapshot
 | After the FairShare fix | 56.4 % | 23.1 % | 46.2 % | 50.0 % |
 | After the ontology change (`extract.v5`) | 82.7 % | 46.2 % | 57.9 % | 26.9 % |
 | Snapshot final run, restored database | 82.2 % | 50.0 % | 61.1 % | 30.8 % |
-| **Fresh crawl, new question set** | 73.7 % | 42.3 % | 66.7 % | 19.2 % |
+| **Fresh crawl, new question set** | 77.6 % | 42.3 % | 68.2 % | 15.4 % |
 
 Per category, recall / correct, FairShare fix to ontology change (`docs/graph-diagnosis.md`): single-fact 60 / 20 to 100 / 60;
 multi-source 36.1 / 0 to 91.7 / 16.7; multi-hop 56.3 / 25 to 50 / 50; listing 100 / 100 to 100 / 50.
@@ -204,6 +204,7 @@ result file.
 a question is kept only if every source page was re-fetched on 2026-12-16 and its expected values are in the stored chunk text. Of the 30 questions of the snapshot, **q10 was kept as it was, 2 (q04 and q12 of the snapshot, now q04 and q11) kept their wording with a new expected answer** because the live counts changed (q04 Coinbase: 41 jobs in the snapshot, 58 now), 23 answerable ones were replaced
 because their source pages were not re-fetched (Arbeitnow job pages turn over fast), and the 4 unanswerable ones were kept. The replacements are built from templates (salary, city, posting date,
 company page count, "other roles of the same company", "other companies in the same city", listing), so they are simpler and more uniform than the hand-written snapshot questions.
+**Cross-site questions:** the assignment asks for multi-source questions that need two different sites. Only **one company, Acera, has pages re-fetched on 2026-12-16 on both sites** (We Work Remotely company page and two job pages; one Arbeitnow job page), so q12 and q13 (two We Work Remotely company-count comparisons) were replaced by two questions about Acera's DeFi Trader role that need both sites (q12: job count on We Work Remotely plus posting date on Arbeitnow; q13: salary on We Work Remotely plus location on Arbeitnow). The target was 3 cross-site questions; **only 2 could be built, both on the same company**. Companies that exist on both sites (ElevenLabs, Fivetran, Anthropic, Celonis) were not re-fetched on both sides today.
 The snapshot questions and results stay in `eval/questions.snapshot.json` and `eval/results.*.snapshot.json`.
 **Gold status: all 30 are "verified against stored chunks (auto)", none is human checked.** Metrics (`scripts/eval.mjs`, definitions in `eval/README.md`): Recall@5 of the expected pages (counted on the
 first five retrieved chunks), correctness by an LLM judge (`prompts/judge.v1.md`, model `gpt-4o-mini`), groundedness (every claim supported by
@@ -215,24 +216,25 @@ False refusal = an answerable question that got "I can't find this" (26 answerab
 | Category | n | RAG recall | RAG correct | RAG false refusals | Graph recall | Graph correct | Graph false refusals |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | single-fact | 10 | 100.0 % | 100.0 % | 0 of 10 | 80.0 % | 60.0 % | 2 of 10 |
-| multi-source | 6 | 75.0 % | 66.7 % | 1 of 6 | 58.3 % | 33.3 % | 3 of 6 |
+| multi-source | 6 | 83.3 % | 66.7 % | 0 of 6 | 75.0 % | 33.3 % | 2 of 6 |
 | multi-hop | 8 | 56.3 % | 12.5 % | 1 of 8 | 81.3 % | 12.5 % | 0 of 8 |
 | listing | 2 | 41.7 % | 50.0 % | 1 of 2 | 58.3 % | 100.0 % | 0 of 2 |
 | unanswerable (refusal rate) | 4 | | **75 % (3 of 4)** | | | 100 % (4 of 4) | |
-| **All answerable (26)** | 26 | **76.3 %** | **61.5 %** (16 of 26) | **11.5 %** (3 of 26) | **73.7 %** | **42.3 %** (11 of 26) | **19.2 %** (5 of 26) |
+| **All answerable (26)** | 26 | **78.2 %** | **61.5 %** (16 of 26) | **7.7 %** (2 of 26) | **77.6 %** | **42.3 %** (11 of 26) | **15.4 %** (4 of 26) |
 
-Groundedness RAG / Graph: 70.8 % / 66.7 % overall; by category single-fact 100.0 / 87.5, multi-source 80.0 / 66.7, multi-hop 28.6 / 37.5,
+Groundedness RAG / Graph: 68.0 % / 68.2 % overall; by category single-fact 100.0 / 87.5, multi-source 66.7 / 75.0, multi-hop 28.6 / 37.5,
 listing 0.0 / 100.0.
 
-Reading it: **RAG is ahead on single-fact (10 against 6 of 10 correct), multi-source (4 against 2 of 6) and overall (16 against 11 of 26)**, and has fewer false refusals (3 against 5).
+Reading it: **RAG is ahead on single-fact (10 against 6 of 10 correct), multi-source (4 against 2 of 6) and overall (16 against 11 of 26)**, and has fewer false refusals (2 against 4).
 Graph is ahead on listing (2 of 2 against 1 of 2, n = 2) and on multi-hop **recall** (81.3 % against 56.3 %), but **multi-hop correctness is a tie at 1 of 8**: in this run Graph does not win multi-hop on correctness.
-Graph refuses all 4 unanswerable questions; **RAG answered one of them (q27)**, see failure 1. Graph refused 5 answerable questions (q01, q04, q11, q12, q14); RAG refused 3 (q13, q24, q25).
-Count questions on company pages (q04, q08, q09, q11, q12, q13): RAG got 4 of 6 correct, Graph 0 of 6. A one-question difference is noise: n is small and each mode ran once.
+Graph refuses all 4 unanswerable questions; **RAG answered one of them (q27)**, see failure 1. Graph refused 4 answerable questions (q01, q04, q11, q14); RAG refused 2 (q24, q25).
+Count questions on company pages (q04, q08, q09, q11): RAG got 4 of 4 correct, Graph 0 of 4.
+**Cross-site questions (q12, q13): both modes got both wrong** (failure 4); the two modes are tied at 0 of 2 there. A one-question difference is noise: n is small and each mode ran once.
 
 Bonus comparisons: re-ranking (`Ai:RerankTop` 0 against a positive value): **not measured**; `Ai:RerankTop` is 0 (off) in `appsettings.json`, so both final runs used no re-ranking. Link edges (`Ai:GraphLinkEdges`):
 **not measured as a comparison**: the fresh crawl filled `page_links`, so 808 `LINKS_TO` edges now exist, but no run was made with and without them.
 
-### Three failures
+### Four failures
 
 **1. q27, RAG answered an unanswerable question with another company's facts** (source: `eval/results.rag.json`).
 Question: "What is the company's parental leave policy at Exa?" (nothing about Exa's leave is in the data). RAG answered "Exa offers Paid Parental Leave (8 weeks) ... [1] [2]". Both citations are `weworkremotely.com/remote-jobs/mercer-advisors-tax-manager...`
@@ -251,6 +253,11 @@ RAG answered "$190K – $240K", Graph "190,000 - 240,000 USD"; both were judged 
 Both modes named Taskray correctly and then reported the range of the question's own role instead of the Director of Product role. RAG's top five chunks were the question's own page (`remote-staff-applied-ai-scientist-449442`) and two other applied-scientist pages, so the Director of Product page was not retrieved;
 for Graph the cause was not investigated. Root cause for RAG (inference from the retrieved list): the question's own role dominates retrieval, and the second role in a "same company" question is not searched for separately.
 In the graph there is no per-salary check that the `HAS_SALARY` edge belongs to the Director of Product job. Graph mode also false-refused a plain salary question (q01, "Data Analyst - Logistics" at All Your BI, expected 68.000 - 75.000 €) although the graph holds a `HAS_SALARY` edge of 68,000 to 75,000 EUR for that job; the cause was not investigated.
+
+**4. q12 and q13, the two cross-site questions, both wrong in both modes** (source: `eval/results.rag.json`, `eval/results.graph.json`).
+q12 "How many jobs does Acera have posted on We Work Remotely, and when was Acera's DeFi Trader role posted on Arbeitnow?" Gold: 2 jobs; posted 2026-12-04. RAG cited both sites (the We Work Remotely job page and the Arbeitnow page) and said the date is "unspecified" (judged wrong, not grounded); Graph said "6 jobs" and "posted 8 days ago", whose citations are all We Work Remotely pages (the count is wrong, and "8 days" is the relative age from the We Work Remotely listing, not the Arbeitnow date).
+q13 "What salary range does We Work Remotely list for Acera's DeFi Trader role, and in which location is Acera's DeFi Trader role on Arbeitnow?" Gold: $50,000 - $74,999 USD; Remote. RAG answered only the location (remote) and no salary; Graph gave the right salary but named the company's headquarters address (Herzele) as the Arbeitnow location, which the judge marked wrong.
+Root cause (inference, not tested): with one fact needed from each site, the first five chunks come mostly from one page, and the graph has no edge for "posting date" or for count of jobs per company, so the second half of each question is missed. Limit, not fixed.
 
 ## 6. API and UI delivered
 
@@ -275,7 +282,7 @@ for inference. `OPENAI_API_KEY` is read only from the process environment. The t
 
 Limitations of the results above:
 
-1. **Company pages carry no graph facts beyond a headquarters edge, and job counts are not extracted** (`docs/graph-diagnosis.md`, "not extracted by design"). On the 6 company-page count questions of this set (q04, q08, q09, q11, q12, q13) Graph mode was correct on 0 and RAG on 4.
+1. **Company pages carry no graph facts beyond a headquarters edge, and job counts are not extracted** (`docs/graph-diagnosis.md`, "not extracted by design"). On the 4 company-page count questions of this set (q04, q08, q09, q11) Graph mode was correct on 0 and RAG on 4.
 2. **Seniority is the weakest extraction** on the snapshot (43.6 % of `HAS_SENIORITY` proposals rejected before the change, 67 of 123 after, `docs/graph-diagnosis.md`); not re-measured on the fresh pages.
 3. **No gold answer is human checked.** 30 of 30 are checked by script only, which proves that the facts exist in the stored text, not that the question is well posed. The questions are template-built and uniform.
 4. **Correctness is judged by an LLM** (`gpt-4o-mini`). The only human check is **9 of 10 agreement** on 10 RAG answers from the earlier snapshot run (`eval/handcheck.rag.md`, old questions); the one disagreement was a lenient judge (q15 of the snapshot).
@@ -292,7 +299,7 @@ Limitations of the results above:
 
 ## 8. What I would do next
 
-1. Add a job-count property on Company and extract it from company pages. It targets the count questions where Graph got 0 of 6 correct (section 5).
+1. Add a job-count property on Company and extract it from company pages. It targets the count questions where Graph got 0 of 4 correct (section 5).
 2. Diversify RAG retrieval so the first five chunks cover several pages, search for the second role of a "same company" question separately (failures 2 and 3), and add an entity check to citations so another company's page cannot support an answer about Exa (failure 1).
 3. Find out why graph mode returned no second role for q17 and refused q01 although the edges exist (fact budget, seed linking); neither was investigated.
 4. Hand check the 30 auto-verified gold answers (list in `eval/changed-questions.md`), and grade a fresh sample from this run in both modes to re-measure the judge (the 10 graded so far are RAG only and from the snapshot run).
