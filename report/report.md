@@ -12,12 +12,12 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 
 | Item | Status |
 |---|---|
-| Unit tests | 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); `node --test scripts/*.test.mjs`: 25 passed (`docs/run-log.md`, Run 2). **Neither was rerun for the fresh-crawl run**, which changed data and eval scripts, not the .NET code. Client checks: not rerun for this report |
+| Unit tests | `node --test scripts/*.test.mjs`: **25 of 25 passed**, rerun on 2026-12-16 after the fresh-crawl changes. 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); the .NET code was not changed by the fresh-crawl run and the tests were not rerun. Client checks: not rerun for this report |
 | Data | fresh crawl on 2026-12-16 with the compliant crawler: arbeitnow (max 160 pages) and weworkremotely (max 140 pages), Full mode, about 7 minutes (`docs/run-log.md`, Run 7). Remote OK was not crawled and stays excluded from AI |
 | Indexing | done: **3,668 current chunks** (arbeitnow 1,892, weworkremotely 1,776), 2,109 graph nodes, 4,161 edges (808 of them `LINKS_TO` from the link table), 5,497 evidence rows. 0 dead letters, 0 chunks without an embedding at the end |
 | Real model calls (embedding, extraction, answer, judge) | done: 8,304 paid calls, **$1.91** in total (`report/cost.md`) |
 | Final eval | both modes run once on the fresh database: `eval/results.rag.json` (12:36 UTC), `eval/results.graph.json` (12:39 UTC), `eval/results.json` |
-| Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md` |
+| Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md`. **After the eval run I corrected three gold entries** (q02 replaced because "50 - 150 $" was an hourly rate for a contractor role, not a salary; q07 reworded to "location" because the answer is a country; q08 gold text fixed to the stored "Populierestraat 18/A,9550Herzele" instead of "A,9550Herzele"). **The result files and every number in section 5 come from the run before these three edits**: q02's row is the old Cinder question, q07 and q08 were scored against the old wording or gold. The eval was not rerun, so the numbers need a rerun to match the final question file |
 | Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`. Those 10 answers are from the earlier snapshot run and its old questions, **not from this run**; the judge was not re-checked against a human on the fresh run |
 | Graph view (Cytoscape.js) | built and type-checked; checked in a browser only against mocked data, not with the real graph |
 
@@ -109,7 +109,15 @@ $0.0000, not investigated); embeddings as `text-embedding-3-small` (6,682 calls,
 7,131 + 12 + 1,161 = 8,304, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
 300 requests per minute shared by all workers; `Ai:ExcludedSites` = `remoteok`.
 
-**Alternatives: none was run.** No other model was tried for any role, so there is no measured reason for or against one.
+**Alternatives: none was run.** One named alternative per role, each only considered, never tried, so none of these is a measured result:
+
+| Role | Used | Alternative named | Why it was not used (not run) |
+|---|---|---|---|
+| Embedding | `text-embedding-3-small` | `text-embedding-3-large` | about 6.5 times the price per token ($0.13 against $0.02 per 1M, list price) for an index that is already small; whether it would raise Recall@5 was not tested |
+| Answer, extraction, judge | `gpt-4o-mini` | `gpt-4o` | much higher price per token, and the 1 USD budget cap was already crossed with the small model; whether it extracts or judges better was not tested |
+| Vector store | pgvector (HNSW, cosine) in the existing PostgreSQL | a dedicated vector database such as Qdrant | one more service to run (`docker-compose.yml` has none) and re-indexing would no longer be transactional with the chunk rows; it was not tried |
+
+**Phase 1 data:** no change to the Phase 1 data was needed. Phase 1 already stores each page version as typed blocks (heading, paragraph, list, table), not as flat text, so the chunker reads them directly; Phase 2 only added tables (chunks, embeddings, graph) and the AI queue (`docs/phase2-plan.md`, section 0).
 
 ### Cost (`report/cost.md`)
 
@@ -186,6 +194,7 @@ Before the extension (`docs/run-log.md`, Run 5): job pages 1592 accepted, 422 re
 Entity resolution on the fresh database: **87 merge decisions** in `kg_merge_log` (exact 64, alias 9, llm 14); none was hand-graded.
 Snapshot (`docs/run-log.md`, Run 5, before the extension): **10 merge decisions** (8 `alias`, 2 `llm`: DACH-Raum to DACH, MS PowerPoint to
 PowerPoint). The planned hand check of 20 merges was not possible because only 10 existed, and the 10 were not hand-graded.
+A hand check of 20 random merges is prepared in `eval/merge-check.md` (generator `scripts/merge-check.mjs`) but **not yet graded by a person**. Generating it showed that 14 of the 20 are `Job` nodes with listing-card text in their name ("... 18d Native Camp HQ: Japan ..."); the extraction does not clean job names.
 Update-flow demonstration (change a page, re-crawl, answer and graph change): not recorded in any
 result file.
 

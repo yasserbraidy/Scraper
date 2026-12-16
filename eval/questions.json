@@ -62,30 +62,90 @@
   {
     "id": "q02",
     "category": "single-fact",
-    "question": "What salary range does the Cinder Expert Network role at Cinder offer?",
-    "expected_answer": "50 - 150 $",
+    "question": "What salary range does the Enterprise Account Executive - Germany role at Ashby offer?",
+    "expected_answer": "230.000 - 300.000 €",
     "source_urls": [
-      "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783"
+      "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197"
     ],
     "gold_status": "verified against stored chunks (auto)",
     "evidence_chunks": [
       {
-        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "chunkId": "1e2d6550-d17f-42c4-87fd-011805705289",
-        "headingPath": "Cinder Expert Network > Details",
-        "preview": "company: Cinder\nposted: 2026-12-14 10:40:15"
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "7e512445-b8a4-4296-b761-3a54f6f7ab18",
+        "headingPath": "Enterprise Account Executive - Germany > Details",
+        "preview": "company: Ashby\nposted: 2026-11-07 16:40:11"
       },
       {
-        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "chunkId": "cce79cae-2c4a-4ebc-b9c2-890df89305a5",
-        "headingPath": "Cinder Expert Network > Cinder Expert Network",
-        "preview": "Cinder\nRemote\n50 - 150 $\n2026-12-14 10:40:15\n50 - 150 $\nRemote\n2026-12-14 10:40:15\nCinder builds safety infrastructure for some of the most important AI and int"
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "aec470a3-5cc4-4246-8845-77d2845e3df6",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany",
+        "preview": "Ashby\nGermany\n230.000 - 300.000 €\n2026-11-07 16:40:11\n230.000 - 300.000 €\nGermany\n2026-11-07 16:40:11"
       },
       {
-        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
-        "chunkId": "cd7760cd-2400-460f-8643-3906503d9e0e",
-        "headingPath": "Cinder Expert Network > Cinder Expert Network",
-        "preview": "- New York, NY • $50 – $150 per hour • Rates will vary based on experience, expertise, and location. What is shown here is a broad estimate for an expert based "
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "5e87cba1-810d-499d-8c71-1140b7b17c83",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > Why Join Sales at Ashby",
+        "preview": "Sales at Ashby is a unique opportunity to sell a product customers genuinely love during an AI-fueled market expansion.\nOver 5,000 companies rely on Ashby, incl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "910b653b-079e-49af-95fb-0fe5d2d34748",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > Why Join Sales at Ashby",
+        "preview": "For sales reps, that means a large market full of legacy tools, and a product portfolio that creates room for both new business and expansion.\nThis is a chance "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "27115e52-81ca-4e20-b5f1-73b3997ed918",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role",
+        "preview": "TA tools in the Enterprise represent a huge market opportunity, a $1B+ TAM, and the incumbents are legacy players.\nWe are displacing a collection of tools (ATS,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "7afe2b18-b60c-4baa-b0d5-7dc849da944c",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role > You could be a great fit if:",
+        "preview": "- 📣 You demonstrate mastery of clear communication. You ask questions with precision and can explain complex concepts in simple terms.\n- 💰 You have strong tra"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "db1486ac-4b6f-4f83-a5b5-53054d7b8389",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role > You could be a great fit if:",
+        "preview": "- 🤓 You enjoy becoming an expert and tailoring discussions to address each prospect’s unique challenges.\n- ⚡️ Your peers describe you as action-oriented and pe"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "4c290d1f-26c3-4606-94aa-c48117fe4301",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role > Requirements:",
+        "preview": "- 🤝 You have 5+ years of full-cycle closing experience and have closed many >$100,000 ACV opportunities\n- 📢 You have experience selling complex platform techn"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "ba45a418-9145-4f29-9df6-6137f90ee47b",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role > Bonus Points:",
+        "preview": "- 🤝 You have experience selling to Talent or People leaders"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "13f274c0-c22c-44da-8c5f-ed76e43da30a",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > About this Role > You shouldn't apply if:",
+        "preview": "- 💼 You're more of a relationship builder who focuses on selling into the install base and aren't excited about a new business focused role.\n- 🎯 You expect Ma"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "9300a33e-1fde-430a-a742-922648776b30",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > Interview Process",
+        "preview": "Our interview process is thorough — we aim to ensure each person that joins the team is the right fit for Ashby and will provide ample information for you to as"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "f09119ff-756d-4941-9fd7-9b2e24522d23",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > Benefits",
+        "preview": "- Compelling benefits offerings, location dependent\n- 10-year exercise window for stock options. You shouldn’t feel pressure to purchase stock options if you le"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ashby/enterprise-account-executive-germany-146197",
+        "chunkId": "830a7d69-19bd-46b9-9a44-c385c3018877",
+        "headingPath": "Enterprise Account Executive - Germany > Enterprise Account Executive - Germany > Benefits",
+        "preview": "We confirm that this advertisement is for an active, existing vacancy within our organization.\nPlease be advised that we may use artificial intelligence-driven "
       }
     ]
   },
@@ -326,7 +386,7 @@
   {
     "id": "q07",
     "category": "single-fact",
-    "question": "In which city is the Mobile UI Designer role at Bjak located?",
+    "question": "In which location is the Mobile UI Designer role at Bjak based?",
     "expected_answer": "Germany",
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035"
@@ -411,7 +471,7 @@
     "id": "q08",
     "category": "single-fact",
     "question": "Where is Acera headquartered according to We Work Remotely, and how many jobs does it have posted?",
-    "expected_answer": "A,9550Herzele; 2 jobs posted.",
+    "expected_answer": "Populierestraat 18/A,9550Herzele; 2 jobs posted.",
     "source_urls": [
       "https://weworkremotely.com/company/acera"
     ],
