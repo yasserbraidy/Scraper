@@ -97,7 +97,7 @@ docker compose up --build
 - Sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` (admin) or `SEED_VIEWER_EMAIL` / `SEED_VIEWER_PASSWORD` (viewer).
 
 Set `CRAWLER_USER_AGENT` in `.env` to a descriptive User-Agent with a contact address, for example
-`ScraperBot/1.0 (+https://github.com/yasserbraidy/Scraper; mailto:you@example.com)`.
+`ScraperBot/1.0 (+https://github.com/yasserbraidy/Scraper/issues)`.
 
 ## Run on a new machine
 
