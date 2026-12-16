@@ -1265,7 +1265,7 @@ pre.raw {
 }
 
 /* Phase 2: Ask, Graph, AI cost */
-.ask-options { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.ask-options { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.6rem; color: var(--muted); font-size: 0.85rem; }
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .segmented button { border: 0; background: transparent; color: var(--muted); padding: 0.4rem 0.9rem; font: inherit; cursor: pointer; }
 .segmented button.on { background: var(--accent); color: var(--accent-text); }
@@ -1290,3 +1290,200 @@ pre.raw {
 
 .evidence-path { display: grid; gap: 0.6rem; padding-left: 1.2rem; font-size: 0.9rem; }
 .evidence-path q { display: block; color: var(--muted); }
+
+/* ───────── Chat popup (right edge, every page) ───────── */
+.chat-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+.chat-dock {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  min-width: min(380px, 100vw);
+  max-width: min(520px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.16);
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.chat-head small {
+  display: block;
+  color: var(--muted);
+}
+.chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding: 1rem;
+}
+.chat-empty {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+.chat-empty p {
+  margin: 0 0 0.25rem;
+}
+.chip-btn {
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 400;
+}
+.chat-turn {
+  display: grid;
+  gap: 0.6rem;
+}
+.chat-q {
+  justify-self: end;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--accent);
+  color: var(--accent-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-turn .answer-view {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.chat-turn .answer {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.chat-form {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.chat-form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 3rem;
+  max-height: 10rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.chat-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.chat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.chat-controls .primary {
+  margin-left: auto;
+}
+.answer-view {
+  display: grid;
+  gap: 0.8rem;
+}
+
+/* ───────── Layout polish ───────── */
+td .url {
+  display: block;
+  max-width: 44rem;
+}
+td:not(:first-child) {
+  white-space: nowrap;
+}
+.toolbar button,
+.toolbar input,
+.toolbar select {
+  min-height: 2.35rem;
+}
+.toolbar label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.graph-canvas {
+  height: clamp(360px, 62vh, 640px);
+}
+.graph-view {
+  display: grid;
+  gap: 0.5rem;
+}
+.graph-legend {
+  flex-wrap: wrap;
+}
+.node-hits button {
+  transition: border-color 0.15s, background 0.15s;
+}
+.node-hits button.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.node-hits small {
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+@media (max-width: 600px) {
+  .chat-dock {
+    min-width: 100vw;
+  }
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav {
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+    order: 3;
+  }
+}
+
+/* The first column of a table (URL, title) takes the free width and never collapses to a few characters;
+   the other columns stay on one line and the table scrolls sideways on narrow screens. */
+td:first-child {
+  min-width: 18rem;
+}
+td .url {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

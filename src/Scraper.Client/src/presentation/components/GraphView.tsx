@@ -30,7 +30,7 @@ export function GraphView({ graph, onSelectNode }: { graph: Subgraph; onSelectNo
     const instance = cytoscape({
       container: box.current,
       elements: toElements(graph),
-      layout: { name: 'concentric', concentric: (n) => 10 - (n.data('depth') as number), levelWidth: () => 1, padding: 24, animate: false },
+      layout: { name: 'concentric', concentric: (n) => 10 - (n.data('depth') as number), levelWidth: () => 1, minNodeSpacing: 60, padding: 32, animate: false },
       style: [
         { selector: 'node', style: { label: 'data(label)', 'font-size': 10, 'text-valign': 'top', 'text-margin-y': -4, 'background-color': (n) => COLORS[n.data('type') as string] ?? '#6b7280', width: 16, height: 16, 'text-wrap': 'ellipsis', 'text-max-width': '120px' } },
         { selector: 'node[depth = 0]', style: { width: 24, height: 24 } },

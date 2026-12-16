@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import { Icon } from './common';
 import { useTheme } from '../theme';
+import { ChatDock } from './ChatDock';
 
 export function Layout() {
   const { user, logout } = useAuth();
@@ -90,6 +91,7 @@ export function Layout() {
           . Postings remain the property of their publishers.
         </footer>
       </main>
+      <ChatDock />
     </div>
   );
 }

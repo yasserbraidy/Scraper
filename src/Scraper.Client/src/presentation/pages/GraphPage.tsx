@@ -9,7 +9,9 @@ export function GraphPage() {
   const [node, setNode] = useState<string | null>(null);
   const [depth, setDepth] = useState(2);
   const hits = useGraphSearch(q);
-  const graph = useNeighbors(node, depth);
+  // With no explicit pick, the best match is drawn at once.
+  const active = node ?? hits.data?.[0]?.id ?? null;
+  const graph = useNeighbors(active, depth);
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -26,7 +28,7 @@ export function GraphPage() {
             <Icon name="search" />
             <input type="search" aria-label="Node name" placeholder="A company, skill or place, e.g. Kubernetes" value={draft} onChange={(e) => setDraft(e.target.value)} />
           </div>
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="primary">
             Find
           </button>
         </div>
@@ -43,17 +45,18 @@ export function GraphPage() {
       </form>
       {hits.isError && <ErrorBox error={hits.error} />}
       {hits.data && hits.data.length === 0 && <Empty>No node matches “{q}”.</Empty>}
-      {hits.data && hits.data.length > 0 && (
+      {hits.data && hits.data.length > 1 && (
         <ul className="node-hits">
           {hits.data.map((h) => (
             <li key={h.id}>
-              <button type="button" className={node === h.id ? 'on' : ''} onClick={() => setNode(h.id)}>
+              <button type="button" className={active === h.id ? 'on' : ''} onClick={() => setNode(h.id)}>
                 {h.name} <small>{h.type} · {h.degree} edges</small>
               </button>
             </li>
           ))}
         </ul>
       )}
+      {!q && <Empty icon="link">Search for a company, skill or place to draw its neighbourhood in the graph.</Empty>}
       {graph.isLoading && <Loading />}
       {graph.isError && <ErrorBox error={graph.error} />}
       {graph.data && <GraphView graph={graph.data} onSelectNode={setNode} />}
