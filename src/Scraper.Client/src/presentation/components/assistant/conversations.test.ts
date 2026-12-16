@@ -29,4 +29,11 @@ describe('conversations', () => {
     const out = trim([conv('a', 1, [{ id: 1, question: 'q', mode: 'rag' }])]);
     expect(out[0].turns[0].error).toBeUndefined();
   });
+
+  /** A saved turn that has both an answer and the stale error keeps only the answer. */
+  it('drops a stale error when the turn has an answer', () => {
+    const result = { answered: true } as never;
+    const out = normalize([conv('a', 1, [{ id: 1, question: 'q', mode: 'rag', result, error: 'No answer: the page was closed before it arrived.' }])]);
+    expect(out[0].turns[0].error).toBeUndefined();
+  });
 });

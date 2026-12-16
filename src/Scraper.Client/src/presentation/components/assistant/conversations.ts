@@ -34,7 +34,11 @@ export function trim(list: Conversation[]): Conversation[] {
 export function normalize(list: Conversation[]): Conversation[] {
   return trim(list).map((c) => ({
       ...c,
-      turns: c.turns.map((t) => (t.result || t.error ? t : { ...t, error: 'No answer: the page was closed before it arrived.' })),
+      turns: c.turns.map((t) => {
+        // An earlier bug saved this message next to a real answer: the answer wins.
+        if (t.result) return t.error ? { ...t, error: undefined } : t;
+        return t.error ? t : { ...t, error: 'No answer: the page was closed before it arrived.' };
+      }),
     }));
 }
 

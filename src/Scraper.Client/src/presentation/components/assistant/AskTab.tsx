@@ -171,7 +171,7 @@ export function AskTab({ active }: { active: boolean }) {
             <div key={t.id} className="chat-turn">
               <p className="chat-q">{t.question}</p>
               {t.result && <AnswerView result={t.result} idPrefix={`chat-${convs.currentId}-${t.id}`} compact />}
-              {t.error && (
+              {t.error && !t.result && (
                 <p className="alert alert-error" role="alert">
                   <Icon name="alert" />
                   {t.error}
