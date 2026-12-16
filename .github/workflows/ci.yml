@@ -19,6 +19,24 @@ env:
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
 
 jobs:
+  # Required check on main: a pull request into main must come from the stage branch.
+  # Pull requests into other branches, and pushes, pass without a check.
+  branch-policy:
+    name: PR head must be stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      BASE_REF: ${{ github.base_ref }}
+      HEAD_REF: ${{ github.head_ref }}
+    steps:
+      - name: Check the source branch
+        run: |
+          if [ "$BASE_REF" = "main" ] && [ "$HEAD_REF" != "stage" ]; then
+            echo "Pull requests into main must come from the stage branch (this one comes from '$HEAD_REF')."
+            exit 1
+          fi
+          echo "OK: base='$BASE_REF' head='$HEAD_REF'"
+
   backend:
     name: Backend (format, build, tests)
     runs-on: ubuntu-latest
