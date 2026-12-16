@@ -414,3 +414,32 @@ export interface AiUsageReport {
   byModel: AiUsageGroup[];
   byDay: AiUsageGroup[];
 }
+
+export interface MapPoint {
+  id: string;
+  site: string;
+  url: string;
+  heading: string;
+  x: number;
+  y: number;
+}
+
+/** A 2D picture of the vector space: each point is a chunk, nearby points have similar content. */
+export interface EmbeddingMap {
+  total: number;
+  shown: number;
+  explainedX: number;
+  explainedY: number;
+  points: MapPoint[];
+}
+
+export interface ChunkDetail {
+  id: string;
+  site: string;
+  url: string;
+  heading: string;
+  text: string;
+  tokens: number;
+  model: string;
+  vector: number[];
+}

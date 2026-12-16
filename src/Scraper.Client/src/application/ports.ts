@@ -1,5 +1,7 @@
 import type {
   AiUsageReport,
+  ChunkDetail,
+  EmbeddingMap,
   AskMode,
   AskResponse,
   GraphNodeHit,
@@ -82,6 +84,8 @@ export interface AiPort {
   usage(days: number): Promise<AiUsageReport>;
   searchGraph(q: string, type?: string): Promise<GraphNodeHit[]>;
   neighbors(id: string, depth: number): Promise<Subgraph>;
+  embeddingMap(site?: string, take?: number): Promise<EmbeddingMap>;
+  chunkDetail(id: string): Promise<ChunkDetail>;
 }
 
 export interface Ports {

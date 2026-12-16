@@ -1,7 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { useAsk } from '../../application/hooks';
-import type { AskMode } from '../../domain/models';
+import { useAsk, useChunkDetail, useEmbeddingMap } from '../../application/hooks';
+import type { AskMode, AskResponse } from '../../domain/models';
+import { ASK_SUGGESTIONS, useSuggestions } from '../components/assistant/suggestions';
+import { Suggestions } from '../components/assistant/SuggestionList';
 import { AnswerView } from '../components/AnswerView';
+import { VectorMap } from '../components/VectorMap';
+import { VectorStrip } from '../components/VectorStrip';
 import { ErrorBox, Icon, Loading, PageHeader } from '../components/common';
 
 interface StepInfo {
@@ -46,9 +50,9 @@ function Section({ n, title, intro, children }: { n: number; title: string; intr
 }
 
 /** Ask a real question and look at every stage: what was retrieved, how it ranked, what the model answered from. */
-function TryIt() {
-  const ask = useAsk();
-  const [question, setQuestion] = useState('Which jobs need Kubernetes?');
+function TryIt({ ask, total }: { ask: ReturnType<typeof useAsk>; total?: number }) {
+  const [suggestions, shuffle] = useSuggestions(ASK_SUGGESTIONS, 3);
+  const [question, setQuestion] = useState(() => suggestions[0]);
   const [mode, setMode] = useState<AskMode>('rag');
   const r = ask.data;
   const maxScore = r ? Math.max(...r.sources.map((s) => s.score), 0) : 0;
@@ -79,6 +83,15 @@ function TryIt() {
           </button>
         </div>
       </form>
+      <Suggestions
+        items={suggestions}
+        intro="Or try"
+        onShuffle={shuffle}
+        onPick={(s) => {
+          setQuestion(s);
+          ask.mutate({ question: s, mode });
+        }}
+      />
       {ask.isPending && <Loading label="Retrieving and answering…" />}
       {ask.isError && <ErrorBox error={ask.error} />}
       {r && (
@@ -95,6 +108,16 @@ function TryIt() {
               {r.stats.retrieval.includes('fuzzy') && ' — the name was misspelt, so the closest node names (a couple of edits away) were used.'}
               {r.stats.retrieval.includes('embedding') && ' — no name matched, so nodes with a similar meaning (embedding distance) were used.'}
             </p>
+          </li>
+          <li>
+            <h3>2b · The funnel</h3>
+            <Funnel
+              steps={[
+                ...(total ? [{ label: 'Chunks indexed', value: total }] : []),
+                { label: r.mode === 'graph' ? 'Facts retrieved' : 'Passages retrieved', value: r.sources.length },
+                { label: 'Cited in the answer', value: r.citations.length },
+              ]}
+            />
           </li>
           <li>
             <h3>
@@ -135,6 +158,59 @@ function TryIt() {
   );
 }
 
+function Funnel({ steps }: { steps: { label: string; value: number }[] }) {
+  const max = Math.max(...steps.map((s) => s.value), 1);
+  return (
+    <ul className="funnel">
+      {steps.map((s) => (
+        <li key={s.label}>
+          <span>{s.label}</span>
+          <span className="funnel-bar">
+            <span style={{ width: `${Math.max((s.value / max) * 100, s.value > 0 ? 2 : 0)}%` }} />
+          </span>
+          <b>{s.value.toLocaleString()}</b>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The whole index as a map. After a trace, the chunks the question retrieved are ringed; click any dot to read it and see its numbers. */
+function DataSpace({ result }: { result?: AskResponse }) {
+  const map = useEmbeddingMap();
+  const [selected, setSelected] = useState<string | null>(null);
+  const detail = useChunkDetail(selected);
+  const highlight = result?.sources.map((s) => s.id);
+  if (map.isLoading) return <Loading label="Projecting the vectors…" />;
+  if (map.isError) return <ErrorBox error={map.error} />;
+  if (!map.data || map.data.points.length === 0) return <p className="muted">Nothing is embedded yet.</p>;
+  const d = map.data;
+  return (
+    <>
+      <p className="muted">
+        Showing {d.shown.toLocaleString()} of {d.total.toLocaleString()} chunks. Each dot is a chunk; the closer two dots, the more similar their meaning.
+        {highlight && highlight.length > 0 ? ' The ringed dots are what your last question retrieved.' : ' Trace a question above to see where its answer comes from.'}
+      </p>
+      <VectorMap points={d.points} explained={[d.explainedX, d.explainedY]} highlight={highlight} selected={selected} onSelect={setSelected} />
+      {selected && (
+        <div className="chunk-card">
+          {detail.isLoading && <Loading />}
+          {detail.data && (
+            <>
+              <strong>{detail.data.heading || detail.data.site}</strong>
+              <a href={detail.data.url} target="_blank" rel="noreferrer">
+                {detail.data.url}
+              </a>
+              <p>{detail.data.text}</p>
+              <VectorStrip values={detail.data.vector} label={`${detail.data.vector.length} numbers from ${detail.data.model}: this is the chunk as the search sees it`} />
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
 const TERMS: [string, string][] = [
   ['Chunk', 'A passage of a page (about 350 tokens, split at headings) that is embedded and retrieved on its own.'],
   ['Embedding', 'A list of 1536 numbers that captures the meaning of a text. Texts with similar meaning have vectors that point the same way.'],
@@ -146,6 +222,8 @@ const TERMS: [string, string][] = [
 ];
 
 export function HowItWorksPage() {
+  const ask = useAsk();
+  const map = useEmbeddingMap();
   return (
     <>
       <PageHeader title="How it works" subtitle="From a crawled web page to a cited answer: every stage, with a live trace you can run on your own question." />
@@ -189,10 +267,14 @@ export function HowItWorksPage() {
       </Section>
 
       <Section n={2} title="Trace a question" intro="Run a real question and see what was retrieved, how it ranked and what the model answered from. This makes one paid model call (cached if you repeat it).">
-        <TryIt />
+        <TryIt ask={ask} total={map.data?.total} />
       </Section>
 
-      <Section n={3} title="RAG or GraphRAG?" intro="They answer from the same pages but find them differently, so each wins on different questions.">
+      <Section n={3} title="Where your data lives" intro="Retrieval searches a space of numbers. This map squeezes it to two dimensions so you can see it: sites form regions, and similar jobs sit together.">
+        <DataSpace result={ask.data} />
+      </Section>
+
+      <Section n={4} title="RAG or GraphRAG?" intro="They answer from the same pages but find them differently, so each wins on different questions.">
         <div className="compare">
           <div>
             <h3>RAG</h3>
@@ -205,7 +287,7 @@ export function HowItWorksPage() {
         </div>
       </Section>
 
-      <Section n={4} title="Where the other tabs fit" intro="The assistant panel has three tools over the same data.">
+      <Section n={5} title="Where the other tabs fit" intro="The assistant panel has three tools over the same data.">
         <ul className="plain-list">
           <li>
             <strong>Ask</strong>: a question in words, answered with citations (RAG or GraphRAG).
@@ -219,7 +301,7 @@ export function HowItWorksPage() {
         </ul>
       </Section>
 
-      <Section n={5} title="Glossary" intro="The words you will see in answers and on the AI cost page.">
+      <Section n={6} title="Glossary" intro="The words you will see in answers and on the AI cost page.">
         <dl className="glossary">
           {TERMS.map(([t, d]) => (
             <div key={t}>

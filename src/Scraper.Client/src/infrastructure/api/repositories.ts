@@ -9,6 +9,8 @@ import type {
 } from '../../application/ports';
 import type {
   AiUsageReport,
+  ChunkDetail,
+  EmbeddingMap,
   AskResponse,
   GraphNodeHit,
   Subgraph,
@@ -116,6 +118,8 @@ class ApiAi implements AiPort {
   usage = (days: number) => this.http.get<AiUsageReport>('/ai/usage', { days });
   searchGraph = (q: string, type?: string) => this.http.get<GraphNodeHit[]>('/graph/search', { q, type, take: 20 });
   neighbors = (id: string, depth: number) => this.http.get<Subgraph>(`/graph/nodes/${id}/neighbors`, { depth });
+  embeddingMap = (site?: string, take = 500) => this.http.get<EmbeddingMap>('/ai/map', { site, take });
+  chunkDetail = (id: string) => this.http.get<ChunkDetail>(`/ai/chunks/${id}`);
 }
 
 export function createPorts(baseUrl: string = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'): Ports {

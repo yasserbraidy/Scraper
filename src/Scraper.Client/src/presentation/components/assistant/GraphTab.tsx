@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useGraphSearch, useNeighbors } from '../../../application/hooks';
+import { GRAPH_SUGGESTIONS, useSuggestions } from './suggestions';
+import { Suggestions } from './SuggestionList';
 import { Empty, ErrorBox, Icon, Loading } from '../common';
 import { GraphView } from '../GraphView';
 
@@ -13,6 +15,7 @@ export function GraphTab({ visible }: { visible: boolean }) {
   // With no explicit pick, the best match is drawn at once.
   const active = node ?? hits.data?.[0]?.id ?? null;
   const graph = useNeighbors(active, depth);
+  const [suggestions, shuffle] = useSuggestions(GRAPH_SUGGESTIONS, 4);
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -43,7 +46,21 @@ export function GraphTab({ visible }: { visible: boolean }) {
           </button>
         </div>
       </form>
-      {!q && <Empty icon="link">Search for a company, skill or place to draw its neighbourhood. Click a node to re-centre, an edge to see its evidence.</Empty>}
+      {!q && (
+        <>
+          <Empty icon="link">Search for a company, skill or place to draw its neighbourhood. Click a node to re-centre, an edge to see its evidence.</Empty>
+          <Suggestions
+            items={suggestions}
+            intro="Explore"
+            onShuffle={shuffle}
+            onPick={(s) => {
+              setDraft(s);
+              setQ(s);
+              setNode(null);
+            }}
+          />
+        </>
+      )}
       {hits.isError && <ErrorBox error={hits.error} />}
       {hits.data && hits.data.length === 0 && <Empty>No node matches “{q}”.</Empty>}
       {hits.data && hits.data.length > 1 && (

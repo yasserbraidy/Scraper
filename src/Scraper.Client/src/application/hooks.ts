@@ -203,3 +203,14 @@ export function useNeighbors(id: string | null, depth: number) {
   const { ai } = usePorts();
   return useQuery({ queryKey: ['graph-neighbors', id, depth], queryFn: () => ai.neighbors(id as string, depth), enabled: !!id });
 }
+
+/** The 2D map of the vector space. Heavy to compute, so it is fetched once and kept for ten minutes. */
+export function useEmbeddingMap(site?: string) {
+  const { ai } = usePorts();
+  return useQuery({ queryKey: ['embedding-map', site], queryFn: () => ai.embeddingMap(site), staleTime: 10 * 60_000 });
+}
+
+export function useChunkDetail(id: string | null) {
+  const { ai } = usePorts();
+  return useQuery({ queryKey: ['chunk-detail', id], queryFn: () => ai.chunkDetail(id as string), enabled: !!id, staleTime: 10 * 60_000 });
+}

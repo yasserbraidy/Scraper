@@ -2,6 +2,8 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import { Icon } from './common';
 import { useTheme } from '../theme';
+import { LoadingBar } from './LoadingBar';
+import { Launcher } from './assistant/Launcher';
 import { AssistantPanel } from './assistant/AssistantPanel';
 import { AssistantProvider, useAssistant } from './assistant/context';
 
@@ -99,12 +101,8 @@ function Shell() {
         </footer>
       </main>
       <AssistantPanel />
-      {!assistant.open && (
-        <button type="button" className="chat-fab primary" onClick={() => assistant.show()} aria-label="Open the AI assistant">
-          <Icon name="spark" />
-          Ask AI
-        </button>
-      )}
+      <LoadingBar />
+      <Launcher />
     </div>
   );
 }

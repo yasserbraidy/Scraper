@@ -5,8 +5,8 @@ import { ApiError } from '../../../infrastructure/api/httpClient';
 import { AnswerView } from '../AnswerView';
 import { Icon, Loading } from '../common';
 import { useConversations } from './conversations';
-
-const SUGGESTIONS = ['Which Arbeitnow jobs need Kubernetes?', 'What does Camunda want in a Senior SRE?', 'Which companies hire in Berlin?'];
+import { ASK_SUGGESTIONS, useSuggestions } from './suggestions';
+import { Suggestions } from './SuggestionList';
 
 const MODE_HINT: Record<AskMode, string> = {
   rag: 'RAG finds the most relevant passages and answers from them.',
@@ -24,6 +24,7 @@ export function AskTab({ active }: { active: boolean }) {
   const sites = useSites();
   const ask = useAsk();
   const convs = useConversations();
+  const [suggestions, shuffle] = useSuggestions(ASK_SUGGESTIONS, 3);
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const next = useRef(1);
@@ -71,7 +72,11 @@ export function AskTab({ active }: { active: boolean }) {
           History{convs.list.length > 0 ? ` (${convs.list.length})` : ''}
         </button>
         <span className="chat-title">{view === 'history' ? 'Past conversations' : (convs.current?.title ?? 'New conversation')}</span>
-        <button type="button" className="small" onClick={() => { convs.startNew(); setView('chat'); }}>
+        <button type="button" className="small" onClick={() => {
+            convs.startNew();
+            shuffle();
+            setView('chat');
+          }}>
           + New
         </button>
       </div>
@@ -111,12 +116,8 @@ export function AskTab({ active }: { active: boolean }) {
         <div className="chat-body" aria-live="polite">
           {turns.length === 0 && (
             <div className="chat-empty">
-              <p>Ask about jobs, companies, skills or places. Answers come only from the crawled pages. Try:</p>
-              {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" className="chip-btn" onClick={() => send(s)}>
-                  {s}
-                </button>
-              ))}
+              <p>Ask about jobs, companies, skills or places. Answers come only from the crawled pages.</p>
+              <Suggestions items={suggestions} onPick={send} onShuffle={shuffle} />
             </div>
           )}
           {turns.map((t) => (
@@ -158,7 +159,7 @@ export function AskTab({ active }: { active: boolean }) {
             }
           }}
         />
-        <div className="chat-controls">
+        <div className="chat-controls ask-controls">
           <div role="group" aria-label="Answer mode" className="segmented">
             <button type="button" className={mode === 'rag' ? 'on' : ''} aria-pressed={mode === 'rag'} onClick={() => setMode('rag')}>
               RAG
@@ -167,8 +168,9 @@ export function AskTab({ active }: { active: boolean }) {
               GraphRAG
             </button>
           </div>
-          {mode === 'rag' && (
-            <select aria-label="Site" value={site} onChange={(e) => setSite(e.target.value)}>
+          {/* Always present so switching mode never changes the layout; sites only narrow RAG. */}
+          <span className="select-wrap" title={mode === 'graph' ? 'GraphRAG searches all sites' : 'Limit the answer to one site'}>
+            <select aria-label="Site" value={mode === 'graph' ? '' : site} disabled={mode === 'graph'} onChange={(e) => setSite(e.target.value)}>
               <option value="">All sites</option>
               {(sites.data ?? []).map((s) => (
                 <option key={s.key} value={s.key}>
@@ -176,7 +178,7 @@ export function AskTab({ active }: { active: boolean }) {
                 </option>
               ))}
             </select>
-          )}
+          </span>
           <button type="submit" className="primary" disabled={ask.isPending || !question.trim()}>
             Send
           </button>
