@@ -33,6 +33,8 @@ and compliance: [docs/report/report.pdf](docs/report/report.pdf) (HTML: `docs/re
 
 ## Phase 2: RAG and GraphRAG (Track 1: GraphRAG)
 
+The Phase 2 report (results, cost, ontology, failure analyses, limitations) is [report/report.md](report/report.md).
+
 Phase 2 adds cited question answering on top of the crawled data: structure-aware chunking, embeddings in pgvector, hybrid
 (keyword + vector) retrieval, and a knowledge graph in PostgreSQL for multi-hop questions. **Declared track: Track 1, GraphRAG.**
 Plan and stages: [docs/phase2-plan.md](docs/phase2-plan.md). Rules for working on it: [CLAUDE.md](CLAUDE.md).

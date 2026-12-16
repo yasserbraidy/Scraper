@@ -78,7 +78,7 @@ Two settings are configured in `Ai:ChunkingSettings` (tokens are estimated as ch
 | `sentence-window` | sentence windows | 200 | 40 |
 
 Vector store: pgvector (HNSW, cosine) in the existing PostgreSQL, so re-indexing is transactional and filters are SQL.
-Alternative not used: a separate vector database (the repo's compose does not use the Qdrant container that is on this machine).
+Alternative not used: a separate vector database (`docker-compose.yml` has none).
 
 **Choice: `structure`. The comparison with `sentence-window` was not run**, so there is no measured Recall@5, correctness or
 latency for `sentence-window`, and no claim that `structure` is better. All results in this report use `structure`
@@ -100,8 +100,10 @@ Configured (`appsettings.json`, section `Ai`; **placeholder prices until confirm
 | Embedding | `text-embedding-3-small`, 1536 dimensions | $0.02 / $0 |
 | Answer, extraction, judge | `gpt-4o-mini` | $0.15 / $0.60 |
 
-The ledger records the model name the API returns: chat calls appear as `gpt-4o-mini-2024-07-18` (4856 paid calls, $1.20),
-embeddings as `text-embedding-3-small` (5604 calls, $0.0047) (`report/cost.md`). Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
+The ledger records the model name the API returns (`report/cost.md`, "By model"): chat calls appear as `gpt-4o-mini-2024-07-18`
+(4856 calls, none from cache, $1.20); 5490 further rows appear under `gpt-4o-mini` (5478 cache hits; the other 12 are not cache hits and cost
+$0.0000, not investigated); embeddings as `text-embedding-3-small` (5604 calls, 4974 cache hits, so 630 paid, $0.0047). Paid calls:
+4856 + 12 + 630 = 5498, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
 300 requests per minute shared by all workers; `Ai:ExcludedSites` = `remoteok`.
 
 **Alternatives: none was run.** No other model was tried for any role, so there is no measured reason for or against one.
@@ -208,7 +210,7 @@ Reading it: RAG is ahead on single-fact and multi-source; Graph is level or ahea
 difference) and listing (2 of 2 against 0 of 2, n = 2). Graph refuses 8 answerable questions (q03, q04, q11, q12, q15, q18, q19, q22);
 RAG refuses 3 (q08, q16, q18).
 
-Bonus comparisons: re-ranking (`Ai:RerankTop` 0 against a positive value): **not measured**. Link edges (`Ai:GraphLinkEdges`):
+Bonus comparisons: re-ranking (`Ai:RerankTop` 0 against a positive value): **not measured**; `Ai:RerankTop` is 0 (off) in `appsettings.json`, so both final runs used no re-ranking. Link edges (`Ai:GraphLinkEdges`):
 **not measured**, `page_links` is empty in the sample export, so `LINKS_TO` edges do not exist (`docs/run-log.md`, Runs 2 to 5).
 
 ### Three failures
@@ -253,7 +255,7 @@ enumerate "all jobs in a location". Earlier wording note: `docs/graph-diagnosis.
 | `GET /api/v1/search/hybrid` | keyword + vector search over chunks, with scores |
 | `POST /api/v1/ask` | `mode` = `rag` or `graph`; cited answer, retrieved sources, subgraph for graph mode |
 | `GET /api/v1/graph/nodes/{id}/neighbors?depth=` | the subgraph around a node, evidence on every edge |
-| `GET /api/v1/graph/search`, `/graph/stats`, `/graph/merges` | node search, counts, merge sample |
+| `GET /api/v1/graph/search`, `/graph/stats`, `/graph/merges` (admin) | node search, counts, merge sample |
 | `GET /api/v1/ai/usage` | cost ledger totals by purpose, model, day |
 | `POST /api/v1/ai/reindex` (admin), `GET /api/v1/chunks?url=` | queue re-indexing; chunk ids of a page |
 | `POST /api/v1/eval/judge`, `/eval/grounded` (admin) | judges used by the evaluation script |
@@ -285,10 +287,8 @@ Limitations of the results above:
 9. **Duplicate header chunks** on weworkremotely company pages (section 2).
 10. **Stale chunk ids:** none of the 230 `chunkId` values in `eval/questions.json` existed in the restored database; the 8 questions edited last carry current ids, the other 22 still carry old ones.
     The eval scripts read source URLs, not chunk ids, so scores are not affected.
-11. **The "recall + grounded" ranking I used to list worst questions is misleading.** It scored false refusals such as q03 and q04 at 1.00 (recall 1.0, grounded not graded),
-    so they ranked above wrong answers. It is not a metric in `scripts/eval.mjs`; use `correct`, false refusals and the judge reason instead.
-12. **Recall@5 for graph mode counts a page as found when one of its facts is retrieved** (`docs/graph-diagnosis.md`), so q03 and q04 have recall 1.0 and are still refused.
-13. **Cost figures come from placeholder prices** (section 3).
+11. **Recall@5 for graph mode counts a page as found when one of its facts is retrieved** (`docs/graph-diagnosis.md`), so q03 and q04 have recall 1.0 and are still refused.
+12. **Cost figures come from placeholder prices** (section 3).
 
 ## 8. What I would do next
 
