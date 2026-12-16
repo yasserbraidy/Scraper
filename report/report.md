@@ -19,7 +19,7 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 | Final eval | both modes run on the fresh database and **rerun at 13:28 UTC on the final `eval/questions.json`** (after q12 and q13 were replaced by cross-site questions): `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json`. Most model answers and judge verdicts of a rerun come from the cache (83 of the 89 new ask calls of this rerun were cache hits), so a rerun is **not an independent sample**; the previous runs are in `eval/prev/` (`results.*.json` before the q02/q07/q08 corrections, `results.*.v2.json` before the cross-site replacement) |
 | Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md`. **After the eval run I corrected three gold entries** (q02 replaced because "50 - 150 $" was an hourly rate for a contractor role, not a salary; q07 reworded to "location" because the answer is a country; q08 gold text fixed to the stored "Populierestraat 18/A,9550Herzele" instead of "A,9550Herzele"). **The result files and every number in section 5 come from the run before these three edits**: q02's row is the old Cinder question, q07 and q08 were scored against the old wording or gold. The eval was not rerun, so the numbers need a rerun to match the final question file |
 | Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`. Those 10 answers are from the earlier snapshot run and its old questions, **not from this run**; the judge was not re-checked against a human on the fresh run |
-| Graph view (Cytoscape.js) | built and type-checked; checked in a browser only against mocked data, not with the real graph |
+| Graph view (Cytoscape.js) | built and type-checked; opened with the real graph data in the recorded demo, where the view looked cluttered at two hops (best used at one hop) |
 
 ## 1. Architecture and sequence (URL to cited answer)
 
@@ -311,4 +311,4 @@ Limitations of the results above:
 ## 9. Video
 
 At most 10 minutes: a single-fact, a multi-source and a multi-hop question with working citations, an unanswerable question refused,
-a changed page updating the answer, the graph view, and the evaluation results. Outline: [docs/report/video-outline.md](../docs/report/video-outline.md). Link: not recorded yet.
+a changed page updating the answer, the graph view, and the evaluation results. Outline: [docs/report/video-outline.md](../docs/report/video-outline.md). Link (one video): [https://drive.google.com/file/d/1iguzrO6ekSqSv4i1bnkfzcp2U_8lzgX3/view](https://drive.google.com/file/d/1iguzrO6ekSqSv4i1bnkfzcp2U_8lzgX3/view?usp=sharing). The narration ends early: the microphone stopped in the last minute of the recording.
