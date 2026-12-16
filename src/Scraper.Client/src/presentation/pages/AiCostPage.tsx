@@ -37,12 +37,13 @@ function Table({ title, rows }: { title: string; rows: AiUsageGroup[] }) {
   );
 }
 
-function Stat({ label, totals }: { label: string; totals: AiTotals }) {
+function Stat({ label, totals, note }: { label: string; totals: AiTotals; note?: string }) {
   return (
     <div className="stat">
       <span>{label}</span>
       <strong>{usd(totals.costUsd)}</strong>
       <small>{totals.calls} calls</small>
+      {note && <small>{note}</small>}
     </div>
   );
 }
@@ -51,6 +52,10 @@ export function AiCostPage() {
   const [days, setDays] = useState(30);
   const usage = useAiUsage(days);
   const u = usage.data;
+  // A cache hit is recorded at zero cost, so show what it saved: the cached tokens at the average price of the paid calls.
+  const paidTokens = u ? u.real.inputTokens + u.real.outputTokens : 0;
+  const cachedTokens = u ? u.cached.inputTokens + u.cached.outputTokens : 0;
+  const saved = u && paidTokens > 0 ? (u.real.costUsd / paidTokens) * cachedTokens : 0;
   const ratio = u && u.total.calls > 0 ? u.total.cacheHits / u.total.calls : 0;
   return (
     <>
@@ -71,7 +76,11 @@ export function AiCostPage() {
         <>
           <div className="stats">
             <Stat label="Total spent" totals={u.real} />
-            <Stat label="Served from cache" totals={u.cached} />
+            <Stat
+              label="Served from cache (no charge)"
+              totals={u.cached}
+              note={saved > 0 ? `Saved about ${usd(saved)} (estimate at the average paid price)` : 'Cache hits are never billed'}
+            />
             <div className="stat">
               <span>Cache hit ratio</span>
               <strong>{(ratio * 100).toFixed(1)}%</strong>
