@@ -15,7 +15,7 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 | Real model calls (embedding, extraction, answer, judge) | done: 5498 paid calls, $1.20 in total (`report/cost.md`) |
 | Final eval | both modes run once on the restored database: `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json` |
 | Gold answers | 6 are `human checked` (q01, q03, q07, q12, q21, q25); 24 are `verified against stored chunks (auto)`: a script compared each expected answer with the current `page_chunks` text, no person did (`eval/README.md`) |
-| Judge against a human | not measured: `eval/handcheck.rag.md` holds 10 answers whose "Human" boxes are empty |
+| Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`; the one disagreement is q15 (judge correct, human wrong). The 10 answers are from an earlier run than the final eval, not from it |
 | Graph view (Cytoscape.js) | built and type-checked; not looked at in a browser with real data |
 
 ## 1. Architecture and sequence (URL to cited answer)
@@ -278,8 +278,11 @@ Limitations of the results above:
    stored Seniority edges fell from 88 to 56 on job pages. Why stored proposals fell for every edge type was not investigated.
 4. **Gold answers are only partly human checked:** 6 of 30. The other 24 were compared with the stored text by a script, which checks that the facts exist, not that the
    question is well posed (q13, q19, q20 and q23 needed rewording after that kind of check).
-5. **Correctness is judged by an LLM** (`gpt-4o-mini`). Agreement with a human was not measured (`eval/handcheck.rag.md` is ungraded). The judge accepted the q17 graph answer although
-   Technology Alliances Manager was missing.
+5. **Correctness is judged by an LLM** (`gpt-4o-mini`). Against a human grade the judge agreed on **9 of 10 answers (90 %)** (`eval/handcheck.rag.md`: 10 RAG answers,
+   hand-graded; they come from an earlier run than the final eval, and q13 and q20 show the old question wording). The one disagreement is **q15: the judge was too lenient**.
+   The answer gave Grafana Labs 28 and Docker 6 but no total, and the judge said it "includes ... the total"; the human graded it wrong. The judge never marked a human-correct
+   answer wrong in this sample (3 of 3 correct agreed; 6 of 7 wrong agreed). n = 10 is too small for a reliable rate, and no graph-mode answers were graded. The judge also accepted
+   the q17 graph answer in the final run although Technology Alliances Manager was missing.
 6. **Small n:** listing has 2 questions and unanswerable 4. One question moves a listing category by 50 points.
 7. **Single runs, no variance estimate.** `docs/graph-diagnosis.md` observed RAG correctness moving from 57.7 % to 65.4 % with no code change; treat a one-question difference as noise.
 8. **The sources are a snapshot.** The data is the Phase 1 sample export (`docs/sample-data/*.ndjson`, `docs/run-log.md`), not a live crawl. Some postings have since been removed
@@ -295,7 +298,7 @@ Limitations of the results above:
 1. Add a job-count property on Company and extract it from company pages. It targets the 8 count questions where Graph got 0 correct (section 5, failure 2).
 2. Diversify RAG retrieval so the first five chunks cover several pages (q17, q20: one page filled the top five).
 3. Run the missing chunking comparison (`structure` against `sentence-window`) and the two bonus comparisons, each needs two runs.
-4. Hand check the 24 auto-verified gold answers and grade `eval/handcheck.rag.md` to measure the judge.
+4. Hand check the 24 auto-verified gold answers, and grade a fresh sample from the final run in both modes to re-measure the judge (the 10 graded so far are RAG only and from an earlier run).
 5. Repeat each eval several times to get a variance per question (q22 changed between runs).
 6. Re-crawl the two sites to refresh the snapshot, then re-resolve chunk ids with `scripts/eval-resolve-chunks.mjs` for all 30 questions.
 7. Store the quoted span of rejected proposals in `kg_extraction_log`; today the 265 `span_not_in_chunk` rejections cannot be inspected.
