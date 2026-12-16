@@ -119,7 +119,7 @@ node --env-file=.env scripts/eval.mjs --mode graph
 node --env-file=.env scripts/cost-report.mjs              # report/cost.md
 ```
 
-Results are written to `eval/results.rag.json`, `eval/results.graph.json` and `eval/results.json`. Gold answers are not human-checked yet, so treat the numbers as a smoke test. The dump was taken with `bash scripts/dump-db.sh`.
+Results are written to `eval/results.rag.json`, `eval/results.graph.json` and `eval/results.json`. Gold answers: 6 are `human checked`, 24 are `verified against stored chunks (auto)` (see `eval/README.md`); model answers are not deterministic. The dump was taken with `bash scripts/dump-db.sh`.
 
 ### Start a crawl
 

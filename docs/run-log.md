@@ -353,3 +353,16 @@ Per category (recall / correct): rag single-fact 100 / 80, multi-source 94.4 / 5
 - `db/dump.sql` was 127 MB (ai_cache 31 MB, chunk_embeddings 26 MB, page_versions 19 MB, kg_node 15 MB); replaced by a gzip file.
 - The RAG groundedness is 50 % and multi-hop groundedness 0 %.
 - `eval/questions.json` changed by about 2,000 lines (chunk ids resolved).
+
+# Run 6: final eval on the restored database
+
+Data: the database restored from `db/dump.sql.gz` (1704 chunks, 882 graph nodes, 1302 edges), worker stopped, one run per mode with `node --env-file=.env scripts/eval.mjs --mode rag|graph`. Gold answers: 6 `human checked`, 24 `verified against stored chunks (auto)` (see `eval/README.md`). Model answers are not deterministic, so a rerun can differ by a few questions.
+
+| Mode | n | Recall@5 | Correctness (judge) | Groundedness | Refusal on unanswerable | False refusals |
+|---|---:|---:|---:|---:|---:|---:|
+| rag | 30 | 87.4 % | 53.8 % | 56.5 % | 100.0 % | 11.5 % |
+| graph | 30 | 82.2 % | 50.0 % | 61.1 % | 100.0 % | 30.8 % |
+
+Per category (recall / correct): rag single-fact 100.0 / 80.0, multi-source 94.4 / 50.0, multi-hop 70.8 / 37.5, listing 70.0 / 0.0. graph single-fact 100.0 / 60.0, multi-source 91.7 / 16.7, multi-hop 51.0 / 50.0, listing 90.0 / 100.0.
+
+Cost of this run: about $0.03 (ledger $1.17 before, $1.20 after; `report/cost.md` regenerated).
