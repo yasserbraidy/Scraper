@@ -366,3 +366,14 @@ Data: the database restored from `db/dump.sql.gz` (1704 chunks, 882 graph nodes,
 Per category (recall / correct): rag single-fact 100.0 / 80.0, multi-source 94.4 / 50.0, multi-hop 70.8 / 37.5, listing 70.0 / 0.0. graph single-fact 100.0 / 60.0, multi-source 91.7 / 16.7, multi-hop 51.0 / 50.0, listing 90.0 / 100.0.
 
 Cost of this run: about $0.03 (ledger $1.17 before, $1.20 after; `report/cost.md` regenerated).
+
+# Run 7: fresh crawl of the real sites (plan, 2026-12-16)
+
+Branches: tag `snapshot-final` and branch `snapshot-submit` keep the Phase 1 snapshot submission untouched; work continues on `phase2-fresh`.
+
+Estimate before starting (from Runs 2 to 6 and `report/cost.md`): one extraction pass over about 1,700 chunks is roughly $0.45 (the extract
+calls of earlier runs average $0.00026 each), embeddings about $0.005, the eval and judge calls about $0.1: **extra cost about $0.6 to $0.8**, under the
+$3 gate. Time: crawl about 6 minutes (arbeitnow is limited to 0.5 requests per second), indexing about 15 minutes with 3 workers, each eval about 5 minutes.
+
+Crawl limits chosen to match the sample (120 pages per site): arbeitnow `maxPages` 160, weworkremotely `maxPages` 140, mode Full, started with
+`scripts/api-post.mjs` (new; reads the login from the environment like `scripts/api.mjs`, prints no credential). remoteok is not crawled and stays excluded from AI.
