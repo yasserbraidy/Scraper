@@ -5,18 +5,42 @@ import type { AskResponse } from '../../domain/models';
 import { Badge } from './common';
 import { GraphView } from './GraphView';
 
+/** Copies text to the clipboard; falls back to a hidden textarea where the clipboard API is missing or refused (insecure origin, no permission). */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to the legacy path.
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+  }
+}
+
 /**
  * One answer with its citations. The full page also draws the subgraph and the evidence path;
  * the compact form (chat popup) leaves them out and only says how many edges were used.
  */
 export function AnswerView({ result, idPrefix, compact }: { result: AskResponse; idPrefix: string; compact?: boolean }) {
   const edges = result.subgraph?.edges.length ?? 0;
-  const [copied, setCopied] = useState(false);
-  function copy() {
-    void navigator.clipboard?.writeText(result.answer).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
+  const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
+  async function copy() {
+    const done = await copyText(result.answer);
+    setCopied(done ? 'ok' : 'failed');
+    setTimeout(() => setCopied(null), 2000);
   }
   return (
     <div className="answer-view">
@@ -65,8 +89,8 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
       )}
       {result.answered && (
         <div className="answer-tools">
-          <button type="button" className="small" onClick={copy}>
-            {copied ? 'Copied' : 'Copy answer'}
+          <button type="button" className="small" onClick={() => void copy()}>
+            {copied === 'ok' ? 'Copied' : copied === 'failed' ? 'Could not copy: select the text instead' : 'Copy answer'}
           </button>
         </div>
       )}
