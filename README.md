@@ -121,7 +121,7 @@ node --env-file=.env scripts/eval.mjs --mode graph
 node --env-file=.env scripts/cost-report.mjs              # report/cost.md
 ```
 
-Results are written to `eval/results.rag.json`, `eval/results.graph.json` and `eval/results.json`. Gold answers: 6 are `human checked`, 24 are `verified against stored chunks (auto)` (see `eval/README.md`); model answers are not deterministic. The dump was taken with `bash scripts/dump-db.sh`.
+Results are written to `eval/results.rag.json`, `eval/results.graph.json` and `eval/results.json`. Gold answers: all 30 are `verified against stored chunks (auto)`, none is `human checked` (see `eval/README.md`, `eval/changed-questions.md`); model answers are not deterministic. The dump was taken with `bash scripts/dump-db.sh` after a fresh crawl on 2026-12-16 and restores to pages 1734, page_chunks 3873 (3668 current), chunk_embeddings 3873, kg_node 2109, kg_edge 4161, kg_evidence 5497.
 
 ### Start a crawl
 

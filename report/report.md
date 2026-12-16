@@ -2,21 +2,24 @@
 
 Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges are implemented but **not measured** (section 5).
 
-> How to read this file: every number comes from `eval/results.rag.json`, `eval/results.graph.json`, `report/cost.md`,
-> `docs/graph-diagnosis.md` or `docs/run-log.md`; each analysis names its source file. Where nothing was measured, the text says
+**Data: a fresh crawl of We Work Remotely and Arbeitnow made on 2026-12-16 (12:03 to 12:10 UTC), re-indexed and re-evaluated the same day.** The earlier Phase 1 snapshot submission is kept as the git tag `snapshot-final` and the branch `snapshot-submit`; its numbers are quoted below only where marked "snapshot".
+
+> How to read this file: every number comes from `eval/results.rag.json`, `eval/results.graph.json`, `report/cost.md`, the database
+> (queries listed in `docs/run-log.md`, Run 7), `docs/graph-diagnosis.md` or `docs/run-log.md`; each analysis names its source file. Where nothing was measured, the text says
 > "not measured" instead of a number. Sections follow the five items the PDF asks for.
 
 ## 0. State of the evidence
 
 | Item | Status |
 |---|---|
-| Unit tests | 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); `node --test scripts/*.test.mjs`: 25 passed (`docs/run-log.md`, Run 2) and again for the final eval commit. Client checks: not rerun for this report |
-| Indexing of the crawled pages | done: 1704 chunks, 882 graph nodes, 1302 edges in the restored database (`docs/run-log.md`, Run 6) |
-| Real model calls (embedding, extraction, answer, judge) | done: 5498 paid calls, $1.20 in total (`report/cost.md`) |
-| Final eval | both modes run once on the restored database: `eval/results.rag.json`, `eval/results.graph.json`, `eval/results.json` |
-| Gold answers | 6 are `human checked` (q01, q03, q07, q12, q21, q25); 24 are `verified against stored chunks (auto)`: a script compared each expected answer with the current `page_chunks` text, no person did (`eval/README.md`) |
-| Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`; the one disagreement is q15 (judge correct, human wrong). The 10 answers are from an earlier run than the final eval, not from it |
-| Graph view (Cytoscape.js) | built and type-checked; not looked at in a browser with real data |
+| Unit tests | 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); `node --test scripts/*.test.mjs`: 25 passed (`docs/run-log.md`, Run 2). **Neither was rerun for the fresh-crawl run**, which changed data and eval scripts, not the .NET code. Client checks: not rerun for this report |
+| Data | fresh crawl on 2026-12-16 with the compliant crawler: arbeitnow (max 160 pages) and weworkremotely (max 140 pages), Full mode, about 7 minutes (`docs/run-log.md`, Run 7). Remote OK was not crawled and stays excluded from AI |
+| Indexing | done: **3,668 current chunks** (arbeitnow 1,892, weworkremotely 1,776), 2,109 graph nodes, 4,161 edges (808 of them `LINKS_TO` from the link table), 5,497 evidence rows. 0 dead letters, 0 chunks without an embedding at the end |
+| Real model calls (embedding, extraction, answer, judge) | done: 8,304 paid calls, **$1.91** in total (`report/cost.md`) |
+| Final eval | both modes run once on the fresh database: `eval/results.rag.json` (12:36 UTC), `eval/results.graph.json` (12:39 UTC), `eval/results.json` |
+| Gold answers | **0 of 30 are human checked.** All 30 are `verified against stored chunks (auto)`: 26 answerable questions rebuilt or re-verified by `scripts/eval-regenerate.mjs` against pages re-fetched on 2026-12-16, 4 unanswerable kept. The list to hand-check is `eval/changed-questions.md` |
+| Judge against a human | **9 of 10 agree (90 %)** on 10 RAG answers hand-graded in `eval/handcheck.rag.md`. Those 10 answers are from the earlier snapshot run and its old questions, **not from this run**; the judge was not re-checked against a human on the fresh run |
+| Graph view (Cytoscape.js) | built and type-checked; checked in a browser only against mocked data, not with the real graph |
 
 ## 1. Architecture and sequence (URL to cited answer)
 
@@ -82,13 +85,13 @@ Alternative not used: a separate vector database (`docker-compose.yml` has none)
 
 **Choice: `structure`. The comparison with `sentence-window` was not run**, so there is no measured Recall@5, correctness or
 latency for `sentence-window`, and no claim that `structure` is better. All results in this report use `structure`
-(1704 chunks, `docs/run-log.md` Run 6). What the results show for it: RAG Recall@5 is 100.0 % on the 10 single-fact questions and
-87.4 % overall (`eval/results.rag.json`). The reason for the choice is a design reason, not a measured one: a chunk keeps its heading
+(3,668 current chunks on the fresh database, `docs/run-log.md` Run 7). What the results show for it: RAG Recall@5 is 100.0 % on the 10 single-fact questions and
+76.3 % overall (`eval/results.rag.json`). The reason for the choice is a design reason, not a measured one: a chunk keeps its heading
 path, and `kg_evidence` and the citations point at chunks.
 
 Known defect of this setting: `weworkremotely.com/company/...` pages store their header block twice. For
 Anthropic, chunks 1 and 2 reappear as chunks 3 and 4 (the same for Coinbase and Databricks), observed in `page_chunks` of the
-restored database. It adds duplicate hits to retrieval; it does not change the facts on the page.
+snapshot database and again on the pages of the fresh crawl (for example `weworkremotely.com/company/acera`). It adds duplicate hits to retrieval; it does not change the facts on the page.
 
 ## 3. Models, alternatives and cost
 
@@ -101,9 +104,9 @@ Configured (`appsettings.json`, section `Ai`; **placeholder prices until confirm
 | Answer, extraction, judge | `gpt-4o-mini` | $0.15 / $0.60 |
 
 The ledger records the model name the API returns (`report/cost.md`, "By model"): chat calls appear as `gpt-4o-mini-2024-07-18`
-(4856 calls, none from cache, $1.20); 5490 further rows appear under `gpt-4o-mini` (5478 cache hits; the other 12 are not cache hits and cost
-$0.0000, not investigated); embeddings as `text-embedding-3-small` (5604 calls, 4974 cache hits, so 630 paid, $0.0047). Paid calls:
-4856 + 12 + 630 = 5498, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
+(7,131 calls, none from cache, $1.90); 7,223 further rows appear under `gpt-4o-mini` (7,211 cache hits; the other 12 are not cache hits and cost
+$0.0000, not investigated); embeddings as `text-embedding-3-small` (6,682 calls, 5,521 cache hits, so 1,161 paid, $0.0111). Paid calls:
+7,131 + 12 + 1,161 = 8,304, the same total as the purpose table below. Monthly budget guard `Ai:MonthlyBudgetUsd` = 10;
 300 requests per minute shared by all workers; `Ai:ExcludedSites` = `remoteok`.
 
 **Alternatives: none was run.** No other model was tried for any role, so there is no measured reason for or against one.
@@ -112,21 +115,18 @@ $0.0000, not investigated); embeddings as `text-embedding-3-small` (5604 calls, 
 
 | Purpose | Calls | Cache hits | Cost (USD) |
 |---|---:|---:|---:|
-| Extract (ExtractGraph) | 9542 | 5280 | $1.09 |
-| Ask (answers and re-ranking) | 450 | 220 | $0.0920 |
-| Judge (judge, groundedness, merge check) | 474 | 62 | $0.0210 |
-| Index (EmbedChunks, node embeddings) | 5484 | 4890 | $0.0047 |
-| **Total** | 15950 (5498 paid) | 10452 (65.5 %) | **$1.20** |
+| Extract (ExtractGraph) | 13,257 | 6,991 | $1.74 |
+| Ask (answers and re-ranking) | 549 | 232 | $0.1252 |
+| Judge (judge, groundedness, merge check) | 702 | 81 | $0.0318 |
+| Index (EmbedChunks, node embeddings) | 6,528 | 5,428 | $0.0110 |
+| **Total** | 21,036 (8,304 paid) | 12,732 (60.5 %) | **$1.91** |
 
-- **Total project spend including indexing is $1.20, which is above the 1 USD cap.** It crossed 1 USD during the ontology
-  re-extraction in Round 2 (ledger $0.3034 to $1.1719, `docs/graph-diagnosis.md`). That task ran under a per-task stop of
-  "total + $1.00" (`docs/run-log.md`, Run 5; `docs/graph-diagnosis.md`) and cost $0.8685, so the per-task limit held and the cumulative figure did not.
-- Where the $1.20 went (`docs/run-log.md`, `docs/graph-diagnosis.md`): first indexing and evals $0.2897; retrieval fix and
-  diagnosis $0.0137; Round 2 re-extraction $0.8685 (`extract.v4` about $0.37, `extract.v5` about $0.47); final evals $0.0316
-  (the 2026-12-16 row of `report/cost.md`).
-- **The final eval run cost about $0.03** for both modes together.
-- Cache hit ratio over the whole ledger: 10452 of 15950 calls (65.5 %). A clean second-index-run ratio was not measured; in Run 3 the
-  chunks and embeddings of the 20-page pilot were cache hits (125 / 125 unchanged, `docs/run-log.md`).
+- **Total project spend including indexing is $1.91, above the 1 USD cap** (and well below the $10 monthly budget guard). The cap was already crossed in the snapshot
+  work ($1.20, ontology re-extraction in Round 2, `docs/graph-diagnosis.md`); the fresh crawl added about $0.71 (rounded).
+- Where the $1.91 went: the snapshot work $1.20 (ledger $1.2035 before this run); the fresh run from $1.2035 to $1.91 (about $0.71): indexing the fresh pages took the ledger from $1.2035 to $1.8757 (about $0.67, which includes about $0.03 of demo rehearsal questions asked in the app and the retries described below), and both evals added about $0.03 ($1.8757 to $1.91).
+  The 2026-12-16 row of `report/cost.md` is $0.7397 because it also holds the snapshot-day evals. The up-front estimate was $0.6 to $0.8 (`docs/run-log.md`, Run 7).
+- **Rate-limit incident:** with 3 workers (prefetch 4 each) the OpenAI rate limit was hit and **55 AI jobs were dead-lettered** (53 ExtractGraph, 2 EmbedChunks). I deleted those 55 `ai_dead_letters` rows by hand, ran one worker, and the reconciler re-queued them; all finished (`docs/run-log.md`, Run 7). The retries show in the cost.
+- Cache hit ratio over the whole ledger: 12,732 of 21,036 calls (60.5 %). The fresh crawl re-used cached results for pages whose content had not changed; a clean cache ratio for the fresh run alone was not measured.
 
 ## 4. Ontology, extraction and the merge check
 
@@ -154,40 +154,49 @@ the ontology could not carry (5 questions), and a retrieval bug where hub seeds 
 | (b) Company headquarters | one edge from company pages, `Company -LOCATED_IN-> Location`, quote required; job counts and everything else are rejected |
 | (c) Closed Seniority vocabulary | Junior, Mid, Senior, Lead (after the alias table); reason `seniority_not_in_vocabulary` |
 
-Graph mode at each stage, one run each (`docs/graph-diagnosis.md`; the last row is `eval/results.graph.json`):
+Graph mode at each stage, one run each (`docs/graph-diagnosis.md`; the "snapshot final" row is `eval/results.graph.snapshot.json`, the last row is `eval/results.graph.json` of the fresh crawl):
 
 | Stage | Recall@5 | Correct | Grounded | False refusals |
 |---|---:|---:|---:|---:|
 | First run | 42.9 % | 11.5 % | 46.2 % | 50.0 % |
 | After the FairShare fix | 56.4 % | 23.1 % | 46.2 % | 50.0 % |
 | After the ontology change (`extract.v5`) | 82.7 % | 46.2 % | 57.9 % | 26.9 % |
-| Final run, restored database | 82.2 % | 50.0 % | 61.1 % | 30.8 % |
+| Snapshot final run, restored database | 82.2 % | 50.0 % | 61.1 % | 30.8 % |
+| **Fresh crawl, new question set** | 73.7 % | 42.3 % | 66.7 % | 19.2 % |
 
 Per category, recall / correct, FairShare fix to ontology change (`docs/graph-diagnosis.md`): single-fact 60 / 20 to 100 / 60;
 multi-source 36.1 / 0 to 91.7 / 16.7; multi-hop 56.3 / 25 to 50 / 50; listing 100 / 100 to 100 / 50.
-Caveat: the gold set was edited between the Round 2 run and the final run (q13, q17, q19, q20, q23, q25, q27, q28 and the status
-labels, see `eval/questions.json` history), so the last row is not like-for-like with the rows above it.
+Caveat: the gold set was edited between the Round 2 run and the snapshot final run, and **26 of the 30 questions were replaced for the fresh crawl** (section 5), so the last row is not like-for-like with any row above it: it says how the system does on a new data set and a new question set, not that it got worse or better.
 
-Stored graph after `extract.v5` (`docs/graph-diagnosis.md`): nodes Skill 485, Company 145, Job 130, Location 94, Category 24, Seniority 4;
+Stored graph of the **snapshot** after `extract.v5` (`docs/graph-diagnosis.md`): nodes Skill 485, Company 145, Job 130, Location 94, Category 24, Seniority 4;
 edges REQUIRES_SKILL 724, LOCATED_IN 292 (109 of them Company to Location), POSTED_BY 139, HAS_SALARY 63, HAS_SENIORITY 54, IN_CATEGORY 30
 (1,302 in total; 1,406 before). Seniority nodes before: also Entry, Manager, Founding, Creative Strategist, Director, Commercial; now Senior 29,
 Mid 14, Lead 6, Junior 5. 88 of the 99 weworkremotely company pages have at least one stored edge.
 
-Model proposals the validator rejected after `extract.v5` (`docs/graph-diagnosis.md`): on job pages `span_not_in_chunk` 265,
+Stored graph of the **fresh database** (queried 2026-12-16 after indexing): nodes Skill 1,108, Job 492, Company 303, Location 169, Category 33, Seniority 4 (2,109 in total);
+edges REQUIRES_SKILL 1,844, LINKS_TO 808, LOCATED_IN 687, POSTED_BY 407, HAS_SALARY 169, IN_CATEGORY 133, HAS_SENIORITY 113 (4,161 in total). This database holds the fresh pages **and** 202 older
+snapshot pages that were not re-fetched, so these counts mix both. `kg_extraction_log`: 3,823 stored and 1,261 rejected chunk results over the whole database; the rejection reasons were not re-tabulated for the fresh pages.
+
+Model proposals the validator rejected after `extract.v5` on the **snapshot** (`docs/graph-diagnosis.md`): on job pages `span_not_in_chunk` 265,
 `unknown_node_ref` 64, `endpoint_types_not_allowed` 34, `invalid_json` 20, `salary_invalid` 7, `company_location_only_on_company_pages` 6,
 `salary_not_in_span` 3, `seniority_not_in_vocabulary` 2; on company pages `unknown_node_ref` 137 and `span_not_in_chunk` 12.
 Before the extension (`docs/run-log.md`, Run 5): job pages 1592 accepted, 422 rejected (20.9 %).
 `extract.v4` made `unknown_node_ref` worse (29 to 593) and 0 of 325 company-page proposals were accepted; `extract.v5` brought it to 201.
 
-Entity resolution (`docs/run-log.md`, Run 5, before the extension): **10 merge decisions** (8 `alias`, 2 `llm`: DACH-Raum to DACH, MS PowerPoint to
+Entity resolution on the fresh database: **87 merge decisions** in `kg_merge_log` (exact 64, alias 9, llm 14); none was hand-graded.
+Snapshot (`docs/run-log.md`, Run 5, before the extension): **10 merge decisions** (8 `alias`, 2 `llm`: DACH-Raum to DACH, MS PowerPoint to
 PowerPoint). The planned hand check of 20 merges was not possible because only 10 existed, and the 10 were not hand-graded.
-Merge counts after Round 2: not recorded. Update-flow demonstration (change a page, re-crawl, answer and graph change): not recorded in any
+Update-flow demonstration (change a page, re-crawl, answer and graph change): not recorded in any
 result file.
 
 ## 5. Evaluation (30 questions)
 
-`eval/questions.json`: 10 single-fact, 6 multi-source, 8 multi-hop, 2 listing, 4 unanswerable. Gold status: 6 human checked, 24 verified
-against stored chunks by script. Metrics (`scripts/eval.mjs`, definitions in `eval/README.md`): Recall@5 of the expected pages (counted on the
+`eval/questions.json`: 10 single-fact, 6 multi-source, 8 multi-hop, 2 listing, 4 unanswerable. **The set was rebuilt for the fresh crawl** (`scripts/eval-regenerate.mjs`, list in `eval/changed-questions.md`):
+a question is kept only if every source page was re-fetched on 2026-12-16 and its expected values are in the stored chunk text. Of the 30 questions of the snapshot, **q10 was kept as it was, 2 (q04 and q12 of the snapshot, now q04 and q11) kept their wording with a new expected answer** because the live counts changed (q04 Coinbase: 41 jobs in the snapshot, 58 now), 23 answerable ones were replaced
+because their source pages were not re-fetched (Arbeitnow job pages turn over fast), and the 4 unanswerable ones were kept. The replacements are built from templates (salary, city, posting date,
+company page count, "other roles of the same company", "other companies in the same city", listing), so they are simpler and more uniform than the hand-written snapshot questions.
+The snapshot questions and results stay in `eval/questions.snapshot.json` and `eval/results.*.snapshot.json`.
+**Gold status: all 30 are "verified against stored chunks (auto)", none is human checked.** Metrics (`scripts/eval.mjs`, definitions in `eval/README.md`): Recall@5 of the expected pages (counted on the
 first five retrieved chunks), correctness by an LLM judge (`prompts/judge.v1.md`, model `gpt-4o-mini`), groundedness (every claim supported by
 the cited snippets), refusal rate on unanswerable questions. One run per mode (`eval/results.rag.json`, `eval/results.graph.json`, ran
 2026-12-16); model answers are not deterministic.
@@ -196,57 +205,43 @@ False refusal = an answerable question that got "I can't find this" (26 answerab
 
 | Category | n | RAG recall | RAG correct | RAG false refusals | Graph recall | Graph correct | Graph false refusals |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| single-fact | 10 | 100.0 % | 80.0 % | 1 of 10 | 100.0 % | 60.0 % | 2 of 10 |
-| multi-source | 6 | 94.4 % | 50.0 % | 1 of 6 | 91.7 % | 16.7 % | 3 of 6 |
-| multi-hop | 8 | 70.8 % | 37.5 % | 1 of 8 | 51.0 % | 50.0 % | 3 of 8 |
-| listing | 2 | 70.0 % | 0.0 % | 0 of 2 | 90.0 % | 100.0 % | 0 of 2 |
-| unanswerable (refusal rate) | 4 | | 100 % (4 of 4) | | | 100 % (4 of 4) | |
-| **All answerable (26)** | 26 | **87.4 %** | **53.8 %** (14 of 26) | **11.5 %** (3 of 26) | **82.2 %** | **50.0 %** (13 of 26) | **30.8 %** (8 of 26) |
+| single-fact | 10 | 100.0 % | 90.0 % | 0 of 10 | 80.0 % | 60.0 % | 2 of 10 |
+| multi-source | 6 | 75.0 % | 66.7 % | 1 of 6 | 58.3 % | 33.3 % | 3 of 6 |
+| multi-hop | 8 | 56.3 % | 12.5 % | 1 of 8 | 81.3 % | 12.5 % | 0 of 8 |
+| listing | 2 | 41.7 % | 50.0 % | 1 of 2 | 58.3 % | 100.0 % | 0 of 2 |
+| unanswerable (refusal rate) | 4 | | **75 % (3 of 4)** | | | 100 % (4 of 4) | |
+| **All answerable (26)** | 26 | **76.3 %** | **57.7 %** (15 of 26) | **11.5 %** (3 of 26) | **73.7 %** | **42.3 %** (11 of 26) | **19.2 %** (5 of 26) |
 
-Groundedness RAG / Graph: 56.5 % / 61.1 % overall; by category single-fact 88.9 / 75.0, multi-source 60.0 / 66.7, multi-hop 14.3 / 40.0,
-listing 50.0 / 50.0.
+Groundedness RAG / Graph: 70.8 % / 66.7 % overall; by category single-fact 100.0 / 87.5, multi-source 80.0 / 66.7, multi-hop 28.6 / 37.5,
+listing 0.0 / 100.0.
 
-Reading it: RAG is ahead on single-fact and multi-source; Graph is level or ahead on multi-hop (4 of 8 against 3 of 8, a one-question
-difference) and listing (2 of 2 against 0 of 2, n = 2). Graph refuses 8 answerable questions (q03, q04, q11, q12, q15, q18, q19, q22);
-RAG refuses 3 (q08, q16, q18).
+Reading it: **RAG is ahead on single-fact (9 against 6 of 10 correct), multi-source (4 against 2 of 6) and overall (15 against 11 of 26)**, and has fewer false refusals (3 against 5).
+Graph is ahead on listing (2 of 2 against 1 of 2, n = 2) and on multi-hop **recall** (81.3 % against 56.3 %), but **multi-hop correctness is a tie at 1 of 8**: in this run Graph does not win multi-hop on correctness.
+Graph refuses all 4 unanswerable questions; **RAG answered one of them (q27)**, see failure 1. Graph refused 5 answerable questions (q01, q04, q11, q12, q14); RAG refused 3 (q13, q24, q25).
+Count questions on company pages (q04, q08, q09, q11, q12, q13): RAG got 4 of 6 correct, Graph 0 of 6. A one-question difference is noise: n is small and each mode ran once.
 
 Bonus comparisons: re-ranking (`Ai:RerankTop` 0 against a positive value): **not measured**; `Ai:RerankTop` is 0 (off) in `appsettings.json`, so both final runs used no re-ranking. Link edges (`Ai:GraphLinkEdges`):
-**not measured**, `page_links` is empty in the sample export, so `LINKS_TO` edges do not exist (`docs/run-log.md`, Runs 2 to 5).
+**not measured as a comparison**: the fresh crawl filled `page_links`, so 808 `LINKS_TO` edges now exist, but no run was made with and without them.
 
 ### Three failures
 
-**1. q17, RAG made up roles** (source: `eval/results.rag.json`, `eval/results.graph.json`, `docs/graph-diagnosis.md`).
-Question: "Which company posted the Detection Engineer role on Arbeitnow, and which other roles of that company are listed?" Gold: Artemis plus
-Security Research Engineer, Senior Account Executive (Enterprise), Technology Alliances Manager. RAG answered "Artemis ... Other roles
-listed for Artemis include positions for software engineers and AI researchers [2]". Neither is an Artemis role in the gold set. Judged wrong
-and not grounded ("The snippets do not explicitly state the claims made in the answer"). Recall 0.25: the first five retrieved chunks were all
-from the Detection Engineer page, so one of the four expected pages is in the top five. GraphRAG answered Artemis plus Security Research Engineer and
-Senior Account Executive (Enterprise), cited three pages, and was judged correct; it left out Technology Alliances Manager, which the judge did not penalise.
-Its recall is also 0.25 because Recall@5 reads the first five retrieved chunks, not the citations. Root cause (an inference from the retrieved
-list, not tested): the hybrid top five is filled by one page, so "other roles of the same company" is answered without the other pages and the
-model fills the gap. Limit, not fixed: no per-page diversity in RAG retrieval. In `docs/graph-diagnosis.md` this question was wrong in graph mode
-before the ontology change and correct after.
+**1. q27, RAG answered an unanswerable question with another company's facts** (source: `eval/results.rag.json`).
+Question: "What is the company's parental leave policy at Exa?" (nothing about Exa's leave is in the data). RAG answered "Exa offers Paid Parental Leave (8 weeks) ... [1] [2]". Both citations are `weworkremotely.com/remote-jobs/mercer-advisors-tax-manager...`
+pages, i.e. Mercer Advisors' policy attributed to Exa. The groundedness check passed ("All claims in the answer are supported by the snippets") because it checks the snippet against the claim, not whether the snippet is about the company asked about.
+Graph mode refused it. Root cause: the nearest chunks by meaning are about parental leave, from any company; the distance threshold (`Ai:AskMaxDistance` 0.7) did not stop it. Limit, not fixed: no check that the cited page belongs to the entity in the question.
 
-**2. q03 and q04, GraphRAG false refusals on company pages** (source: `eval/results.graph.json`, `eval/results.rag.json`, `docs/graph-diagnosis.md`).
-"How many jobs does Anthropic / Coinbase have posted on We Work Remotely?" (gold 19 and 41). RAG answered both correctly (19 and 41, grounded, cited the
-company page). GraphRAG answered "I can't find this in the crawled job postings." for both (retrieval `graph:1-entities`) although its Recall@5 is 1.0.
-Root cause: job counts are not in the ontology on purpose; company pages only yield a headquarters edge since Round 2
-(`docs/graph-diagnosis.md`: "not extracted by design"). The company page is counted as found when one of its facts is retrieved, but the
-count is not among the facts, so the model refuses. The same cause covers the eight count questions q03, q04, q09, q11, q12, q15, q16, q18: GraphRAG
-refused six (q03, q04, q11, q12, q15, q18), answered two (q09, q16) and got none correct; RAG answered six and got five correct. Limit, not fixed: needs an
-ontology decision (a count property on Company).
-Side finding from the same table: q22 was refused by GraphRAG in the final run (`graph:3-entities`, recall 0) although `docs/graph-diagnosis.md` lists it as
-becoming correct after the ontology change, so single-question results move between runs.
+**2. q17, both modes said "no other roles" although the graph has them** (source: `eval/results.rag.json`, `eval/results.graph.json`, database).
+"Which company posted the Senior Network Engineer role on Arbeitnow, and which other roles of that company are listed?" Gold: Companion Group Ltd; also Senior UI Engineer.
+Both modes got the company right and then said no other roles are listed (RAG: "no additional positions mentioned"; Graph: "none specified"); judged wrong. The graph does hold `POSTED_BY` edges from both Senior Network Engineer and Senior UI Engineer to Companion Group Ltd,
+so the fact was stored. Why graph mode (3 linked entities, 30 facts) did not return the second job was **not investigated**; one possibility is that the 30-fact budget was filled by other facts, which was not tested.
+For RAG, the first five chunks came from the question's own page and another Senior Network Engineer page, so the second role was not in the context.
 
-**3. q20, RAG named the wrong company** (source: `eval/results.rag.json`, `eval/results.graph.json`, `docs/graph-diagnosis.md`).
-"Which company posted the Fraud Prevention Engineer role in Hamburg, and which other companies have a Hamburg role on Arbeitnow in the crawled data?" Gold:
-adjoe; ACCELERATED (Optimizer, QA Specialist / QA Engineer) and BSI Software (Werkstudent Marketing). RAG answered adjoe correctly and "Other companies
-with Hamburg roles include Camunda [2]". The judge: "incorrectly lists Camunda instead of the expected companies"; not grounded. Its first five chunks were the adjoe page three
-times, a Camunda Senior Software Engineer page and a 6sense page; none of the other three gold pages (the two ACCELERATED roles and BSI Software) was among them (recall 0.25). GraphRAG named bsi-software and
-accelerated, cited all three gold pages, and was judged correct (recall 1.0). Root cause (inference): keyword and vector similarity rank the question's own page
-first and then pages that are close in meaning, not pages that share a location; the graph links jobs through the Hamburg location node. Limit: RAG has no way to
-enumerate "all jobs in a location". Earlier wording note: `docs/graph-diagnosis.md` recorded this question as wrong in graph mode and called it ambiguous
-("that kind of company"); the question and gold answer were reworded afterwards, which is why graph mode is correct here.
+**3. q20, both modes took the salary of the wrong job of the right company** (source: `eval/results.rag.json`, `eval/results.graph.json`, database).
+"Which company posted the Staff Applied AI Scientist role on Arbeitnow, and what salary does that same company's Director of Product role offer?" Gold: Taskray; 190.000 - 220.000 $.
+RAG answered "$190K – $240K", Graph "190,000 - 240,000 USD"; both were judged wrong. Taskray's two stored pages differ: the Director of Product page says $190,000-220,000 (the gold value), the Staff Applied AI Scientist page says $190,000-240,000.
+Both modes named Taskray correctly and then reported the range of the question's own role instead of the Director of Product role. RAG's top five chunks were the question's own page (`remote-staff-applied-ai-scientist-449442`) and two other applied-scientist pages, so the Director of Product page was not retrieved;
+for Graph the cause was not investigated. Root cause for RAG (inference from the retrieved list): the question's own role dominates retrieval, and the second role in a "same company" question is not searched for separately.
+In the graph there is no per-salary check that the `HAS_SALARY` edge belongs to the Director of Product job. Graph mode also false-refused a plain salary question (q01, "Data Analyst - Logistics" at All Your BI, expected 68.000 - 75.000 €) although the graph holds a `HAS_SALARY` edge of 68,000 to 75,000 EUR for that job; the cause was not investigated.
 
 ## 6. API and UI delivered
 
@@ -265,43 +260,37 @@ UI: **Ask** page (RAG / GraphRAG toggle, numbered citations that open the source
 
 ## 7. Compliance and limitations
 
-Remote OK is excluded from AI processing (`Ai:ExcludedSites`); We Work Remotely and Arbeitnow page text is sent to the model provider
+Remote OK was not crawled in the fresh run and is excluded from AI processing (`Ai:ExcludedSites`); We Work Remotely and Arbeitnow page text is sent to the model provider
 for inference. `OPENAI_API_KEY` is read only from the process environment. The thresholds `Ai:AskMaxDistance` = 0.7 and
 `Ai:GraphLinkMaxDistance` = 0.4 are starting guesses, not tuned; tokens for chunk sizing are estimated.
 
 Limitations of the results above:
 
-1. **Company pages carry no graph facts beyond a headquarters edge.** 8 distinct weworkremotely company pages feed 10 gold questions
-   (`eval/questions.json`; `docs/run-log.md` Run 5 counted 8 of 34 source URLs, now 8 of 40). Graph mode refused six of the eight job-count questions (section 5).
-2. **Job counts are not extracted** (`docs/graph-diagnosis.md`, "not extracted by design").
-3. **Seniority is the weakest extraction.** 43.6 % of `HAS_SENIORITY` proposals were rejected before the change (68 of 156, Run 5) and 67 of 123 after (`docs/graph-diagnosis.md`);
-   stored Seniority edges fell from 88 to 56 on job pages. Why stored proposals fell for every edge type was not investigated.
-4. **Gold answers are only partly human checked:** 6 of 30. The other 24 were compared with the stored text by a script, which checks that the facts exist, not that the
-   question is well posed (q13, q19, q20 and q23 needed rewording after that kind of check).
-5. **Correctness is judged by an LLM** (`gpt-4o-mini`). Against a human grade the judge agreed on **9 of 10 answers (90 %)** (`eval/handcheck.rag.md`: 10 RAG answers,
-   hand-graded; they come from an earlier run than the final eval, and q13 and q20 show the old question wording). The one disagreement is **q15: the judge was too lenient**.
-   The answer gave Grafana Labs 28 and Docker 6 but no total, and the judge said it "includes ... the total"; the human graded it wrong. The judge never marked a human-correct
-   answer wrong in this sample (3 of 3 correct agreed; 6 of 7 wrong agreed). n = 10 is too small for a reliable rate, and no graph-mode answers were graded. The judge also accepted
-   the q17 graph answer in the final run although Technology Alliances Manager was missing.
-6. **Small n:** listing has 2 questions and unanswerable 4. One question moves a listing category by 50 points.
-7. **Single runs, no variance estimate.** `docs/graph-diagnosis.md` observed RAG correctness moving from 57.7 % to 65.4 % with no code change; treat a one-question difference as noise.
-8. **The sources are a snapshot.** The data is the Phase 1 sample export (`docs/sample-data/*.ndjson`, `docs/run-log.md`), not a live crawl. Some postings have since been removed
-   from the live sites, so the gold answers describe the snapshot, not the sites today.
-9. **Duplicate header chunks** on weworkremotely company pages (section 2).
-10. **Stale chunk ids:** none of the 230 `chunkId` values in `eval/questions.json` existed in the restored database; the 8 questions edited last carry current ids, the other 22 still carry old ones.
-    The eval scripts read source URLs, not chunk ids, so scores are not affected.
-11. **Recall@5 for graph mode counts a page as found when one of its facts is retrieved** (`docs/graph-diagnosis.md`), so q03 and q04 have recall 1.0 and are still refused.
-12. **Cost figures come from placeholder prices** (section 3).
+1. **Company pages carry no graph facts beyond a headquarters edge, and job counts are not extracted** (`docs/graph-diagnosis.md`, "not extracted by design"). On the 6 company-page count questions of this set (q04, q08, q09, q11, q12, q13) Graph mode was correct on 0 and RAG on 4.
+2. **Seniority is the weakest extraction** on the snapshot (43.6 % of `HAS_SENIORITY` proposals rejected before the change, 67 of 123 after, `docs/graph-diagnosis.md`); not re-measured on the fresh pages.
+3. **No gold answer is human checked.** 30 of 30 are checked by script only, which proves that the facts exist in the stored text, not that the question is well posed. The questions are template-built and uniform.
+4. **Correctness is judged by an LLM** (`gpt-4o-mini`). The only human check is **9 of 10 agreement** on 10 RAG answers from the earlier snapshot run (`eval/handcheck.rag.md`, old questions); the one disagreement was a lenient judge (q15 of the snapshot).
+   It was **not repeated on the fresh run** and no graph-mode answers were ever graded. n = 10 is too small for a reliable rate.
+5. **Small n:** listing has 2 questions and unanswerable 4. One question moves a listing category by 50 points and unanswerable by 25.
+6. **Single runs, no variance estimate**, and the fresh and snapshot results use different data and different questions, so they cannot be compared question by question.
+7. **The database is the fresh crawl plus 202 older snapshot pages** (arbeitnow 105, weworkremotely 97) that were not re-fetched on 2026-12-16. The crawler does not mark pages it did not see as removed, so retrieval can return them; they may have been removed from the live sites since.
+   The gold questions only use pages re-fetched on 2026-12-16. The crawl was capped (arbeitnow 160 pages, weworkremotely 140 pages), so it is a sample of each site, not a full copy, and listings change by the hour: a re-run of the crawl would give other pages.
+8. **Duplicate header chunks** on weworkremotely company pages (section 2).
+9. **Recall@5 for graph mode counts a page as found when one of its facts is retrieved** (`docs/graph-diagnosis.md`), so a question can have recall 1.0 and still be refused (q04 has recall 0 here, q01 recall 1.0 and refused).
+10. **Cost figures come from placeholder prices** (section 3).
+11. **Rate limiting:** running 3 workers at once exceeded the provider's rate limit and dead-lettered 55 AI jobs, which I re-queued by hand (section 3). Jobs that failed with the provider rate limit exhausted their retries and went to the dead-letter table; I did not add any adaptive back-off.
+12. **Wrong-entity answers are not caught** by the groundedness check (failure 1).
 
 ## 8. What I would do next
 
-1. Add a job-count property on Company and extract it from company pages. It targets the 8 count questions where Graph got 0 correct (section 5, failure 2).
-2. Diversify RAG retrieval so the first five chunks cover several pages (q17, q20: one page filled the top five).
-3. Run the missing chunking comparison (`structure` against `sentence-window`) and the two bonus comparisons, each needs two runs.
-4. Hand check the 24 auto-verified gold answers, and grade a fresh sample from the final run in both modes to re-measure the judge (the 10 graded so far are RAG only and from an earlier run).
-5. Repeat each eval several times to get a variance per question (q22 changed between runs).
-6. Re-crawl the two sites to refresh the snapshot, then re-resolve chunk ids with `scripts/eval-resolve-chunks.mjs` for all 30 questions.
-7. Store the quoted span of rejected proposals in `kg_extraction_log`; today the 265 `span_not_in_chunk` rejections cannot be inspected.
+1. Add a job-count property on Company and extract it from company pages. It targets the count questions where Graph got 0 of 6 correct (section 5).
+2. Diversify RAG retrieval so the first five chunks cover several pages, search for the second role of a "same company" question separately (failures 2 and 3), and add an entity check to citations so another company's page cannot support an answer about Exa (failure 1).
+3. Find out why graph mode returned no second role for q17 and refused q01 although the edges exist (fact budget, seed linking); neither was investigated.
+4. Hand check the 30 auto-verified gold answers (list in `eval/changed-questions.md`), and grade a fresh sample from this run in both modes to re-measure the judge (the 10 graded so far are RAG only and from the snapshot run).
+5. Repeat each eval several times to get a variance per question.
+6. Mark pages that a full crawl did not see as removed, so the 202 old pages stop competing with the fresh ones; add an adaptive back-off when the model provider rate limit is hit.
+7. Run the missing chunking comparison (`structure` against `sentence-window`) and the two bonus comparisons, each needs two runs.
+8. Store the quoted span of rejected proposals in `kg_extraction_log`, so the `span_not_in_chunk` rejections can be inspected.
 
 ## 9. Video
 
