@@ -1,48 +1,48 @@
 {
   "mode": "rag",
-  "ranAt": "2026-12-16T08:14:07.127Z",
+  "ranAt": "2026-12-16T12:36:51.977Z",
   "summary": {
     "n": 30,
-    "recallAt5": 0.8743589743589743,
-    "correctness": 0.5384615384615384,
-    "refusalRate": 1,
-    "groundedness": 0.5652173913043478,
+    "recallAt5": 0.7628205128205129,
+    "correctness": 0.5769230769230769,
+    "refusalRate": 0.75,
+    "groundedness": 0.7083333333333334,
     "falseRefusalRate": 0.11538461538461539,
     "byCategory": {
       "single-fact": {
         "n": 10,
         "recallAt5": 1,
-        "correctness": 0.8,
+        "correctness": 0.9,
         "refusalRate": null,
-        "groundedness": 0.8888888888888888
+        "groundedness": 1
       },
       "multi-source": {
         "n": 6,
-        "recallAt5": 0.9444444444444443,
-        "correctness": 0.5,
+        "recallAt5": 0.75,
+        "correctness": 0.6666666666666666,
         "refusalRate": null,
-        "groundedness": 0.6
+        "groundedness": 0.8
       },
       "multi-hop": {
         "n": 8,
-        "recallAt5": 0.7083333333333334,
-        "correctness": 0.375,
+        "recallAt5": 0.5625,
+        "correctness": 0.125,
         "refusalRate": null,
-        "groundedness": 0.14285714285714285
+        "groundedness": 0.2857142857142857
       },
       "listing": {
         "n": 2,
-        "recallAt5": 0.7,
-        "correctness": 0,
+        "recallAt5": 0.41666666666666663,
+        "correctness": 0.5,
         "refusalRate": null,
-        "groundedness": 0.5
+        "groundedness": 0
       },
       "unanswerable": {
         "n": 4,
         "recallAt5": null,
         "correctness": null,
-        "refusalRate": 1,
-        "groundedness": null
+        "refusalRate": 0.75,
+        "groundedness": 1
       }
     }
   },
@@ -50,103 +50,99 @@
     {
       "id": "q01",
       "category": "single-fact",
-      "question": "What salary range does the Principal Field Engineer, US Remote role at Exa offer?",
-      "expectedAnswer": "200.000 - 325.000 $ (USD).",
-      "goldStatus": "human checked",
-      "expected": true,
-      "answered": true,
-      "answer": "- • OTE $200K – $325K • Offers Equity[1] [2]",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.17843717904312606,
-      "sourceCount": 10,
-      "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
-      "correct": true,
-      "judgeReason": "The answer provides the same salary range with slightly different wording."
-    },
-    {
-      "id": "q02",
-      "category": "single-fact",
-      "question": "Which city is the AI Full Stack Engineer job at Almedia based in, and what is the salary range?",
-      "expectedAnswer": "Berlin, 80.000 - 130.000 €.",
+      "question": "What salary range does the Data Analyst - Logistics role at All Your BI offer?",
+      "expectedAnswer": "68.000 - 75.000 €",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The salary range is €80K – €130K [1][2].",
+      "answer": "The salary range for the Data Analyst - Logistics role at All Your BI is €68,000-75,000 per year, including holiday allowance, based on experience [1].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
+        "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
+        "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.24363361070912914,
-      "sourceCount": 8,
-      "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The city information is missing from the answer."
-    },
-    {
-      "id": "q03",
-      "category": "single-fact",
-      "question": "How many jobs does Anthropic have posted on We Work Remotely?",
-      "expectedAnswer": "19 jobs posted.",
-      "goldStatus": "human checked",
-      "expected": true,
-      "answered": true,
-      "answer": "19 active jobs posted by Anthropic on We Work Remotely [1][2].",
-      "citations": [
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic"
-      ],
-      "retrievedTop5": [
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/metamask",
-        "https://weworkremotely.com/company/datadog"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.29808527778781624,
+      "topDistance": 0.32828683439765904,
       "sourceCount": 10,
       "grounded": true,
       "groundedReason": "All claims are supported by the snippets.",
       "correct": true,
-      "judgeReason": "The answer accurately states the number of jobs posted by Anthropic."
+      "judgeReason": "The answer states the same salary range and adds extra detail about holiday allowance."
+    },
+    {
+      "id": "q02",
+      "category": "single-fact",
+      "question": "What salary range does the Cinder Expert Network role at Cinder offer?",
+      "expectedAnswer": "50 - 150 $",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "This is a broad estimate for an expert based in New York, NY.[1][2]",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "https://weworkremotely.com/remote-jobs/samsara-enterprise-customer-success-manager-1",
+        "https://weworkremotely.com/remote-jobs/databricks-lakebase-associate-director-public-sector",
+        "https://weworkremotely.com/remote-jobs/6sense-director-business-solutions"
+      ],
+      "recall": 1,
+      "retrieval": "hybrid",
+      "topDistance": 0.24458166565196526,
+      "sourceCount": 8,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "correct": false,
+      "judgeReason": "The answer does not provide the specific salary range of 50 - 150 $."
+    },
+    {
+      "id": "q03",
+      "category": "single-fact",
+      "question": "What salary range does the Global Programme Lead role at Jellyfish offer?",
+      "expectedAnswer": "75.000 - 85.000 €",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The salary range for the Global Programme Lead role at Jellyfish is €75K – €85K [1][2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017"
+      ],
+      "recall": 1,
+      "retrieval": "hybrid",
+      "topDistance": 0.19940898838014598,
+      "sourceCount": 10,
+      "grounded": true,
+      "groundedReason": "All claims are supported by the snippets.",
+      "correct": true,
+      "judgeReason": "The answer provides the same salary range with slightly different wording."
     },
     {
       "id": "q04",
       "category": "single-fact",
       "question": "How many jobs does Coinbase have posted on We Work Remotely?",
-      "expectedAnswer": "41 jobs posted.",
+      "expectedAnswer": "Coinbase has 58 jobs posted on We Work Remotely.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Coinbase has 41 active job listings posted on We Work Remotely [1][2][3][4].",
+      "answer": "58 active [1]",
       "citations": [
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/coinbase",
         "https://weworkremotely.com/company/coinbase"
       ],
       "retrievedTop5": [
@@ -154,155 +150,157 @@
         "https://weworkremotely.com/company/coinbase",
         "https://weworkremotely.com/company/coinbase",
         "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/metamask"
+        "https://weworkremotely.com/company/coinbase"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.25295903587855306,
+      "topDistance": 0.25380155137154714,
       "sourceCount": 10,
       "grounded": true,
-      "groundedReason": "All claims are supported by the snippets.",
+      "groundedReason": "All claims in the answer are supported by the cited snippets.",
       "correct": true,
-      "judgeReason": "The answer states the same fact about the number of jobs posted."
+      "judgeReason": "The answer provides the same key information."
     },
     {
       "id": "q05",
       "category": "single-fact",
-      "question": "Where is Duolingo headquartered according to We Work Remotely, and how many jobs does it have posted?",
-      "expectedAnswer": "Pittsburgh, PA; 1 job posted.",
+      "question": "In which city is the Werkstudent TikTok Shop Live Management & Operator - all genders role at ADBAKER located?",
+      "expectedAnswer": "Cologne",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Duolingo is headquartered in Pittsburgh, PA and has 1 job posted [1][2].",
+      "answer": "Der Werkstudent TikTok Shop Live Management & Operator - all genders bei ADBAKER ist in Köln angesiedelt [1].",
       "citations": [
-        "https://weworkremotely.com/company/duolingo",
-        "https://weworkremotely.com/company/duolingo"
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/smartsheet",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/reddit"
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.29147476863728894,
+      "topDistance": 0.17499034233491173,
       "sourceCount": 10,
       "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "groundedReason": "All claims are supported by the snippet.",
       "correct": true,
-      "judgeReason": "The answer provides the same information as the expected answer."
+      "judgeReason": "The answer correctly states the location as Köln, which is Cologne."
     },
     {
       "id": "q06",
       "category": "single-fact",
-      "question": "What salary range is offered for the Senior Account Executive (Enterprise) role at Artemis?",
-      "expectedAnswer": "320.000 - 360.000 $ (USD).",
+      "question": "In which city is the Senior Product Engineer (Full Stack) role at Andercore located?",
+      "expectedAnswer": "Berlin",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The salary range offered for the Senior Account Executive (Enterprise) role at Artemis is $320,000-$360,000 per year, with a top-of-market equity component [1].",
+      "answer": "The Senior Product Engineer (Full Stack) role at Andercore is located in Berlin, hybrid [1].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563"
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-enterprise-account-executive-iii-uae-403434",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563"
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.21840160282781618,
+      "topDistance": 0.1692344708956427,
       "sourceCount": 10,
       "grounded": true,
       "groundedReason": "All claims in the answer are supported by the snippets.",
       "correct": true,
-      "judgeReason": "The answer provides the same salary range with additional correct detail."
+      "judgeReason": "It correctly states the location as Berlin."
     },
     {
       "id": "q07",
       "category": "single-fact",
-      "question": "In which city is the Senior SAP Consultant role at Belmont Lavan Ltd located?",
-      "expectedAnswer": "Walldorf.",
-      "goldStatus": "human checked",
+      "question": "In which city is the Mobile UI Designer role at Bjak located?",
+      "expectedAnswer": "Germany",
+      "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The Senior SAP Consultant role at Belmont Lavan Ltd is located in Walldorf [1].",
+      "answer": "The Mobile UI Designer role at Bjak is remote, but candidates must be based in Germany [1].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-architect-enterprise-agentic-automation-165952"
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.2612490486407252,
+      "topDistance": 0.29427670460638966,
       "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The location of the job is not mentioned in the snippet.",
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the cited snippet.",
       "correct": true,
-      "judgeReason": "The answer correctly states the location as Walldorf."
+      "judgeReason": "The answer correctly mentions that the role is based in Germany."
     },
     {
       "id": "q08",
       "category": "single-fact",
-      "question": "What salary range does the Design Engineer role at AZAV Pilot offer?",
-      "expectedAnswer": "50.000 - 60.000 €.",
+      "question": "Where is Acera headquartered according to We Work Remotely, and how many jobs does it have posted?",
+      "expectedAnswer": "A,9550Herzele; 2 jobs posted.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
-      "answered": false,
-      "answer": "I can't find this in the crawled job postings.",
-      "citations": [],
+      "answered": true,
+      "answer": "Acera is headquartered at Populierestraat 18/A, 9550 Herzele [1]. Acera has 2 active jobs posted [2].",
+      "citations": [
+        "https://weworkremotely.com/company/acera",
+        "https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training"
+      ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/azav-pilot/design-engineer-teil-oder-vollzeit-remote-berlin-52039",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-ai-process-forward-deployed-engineer-32726",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-forward-deployed-engineer-385303"
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/acera",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training",
+        "https://weworkremotely.com/company/gitlab"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.472909271673279,
+      "topDistance": 0.3526435103574088,
       "sourceCount": 10,
-      "grounded": null,
-      "correct": false,
-      "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
+      "grounded": true,
+      "groundedReason": "All claims are supported by the cited snippets.",
+      "correct": true,
+      "judgeReason": "It contains the correct headquarters and job posting information."
     },
     {
       "id": "q09",
       "category": "single-fact",
-      "question": "How many jobs does Discord have posted on We Work Remotely, and what location does it list?",
-      "expectedAnswer": "8 jobs posted; Remote (U.S.).",
+      "question": "How many jobs does CircleCI have posted on We Work Remotely?",
+      "expectedAnswer": "7 jobs posted.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Discord has 8 active job postings listed on We Work Remotely, and the location is Remote (U.S.) [1][2].",
+      "answer": "7 active jobs posted by CircleCI on We Work Remotely [1]",
       "citations": [
-        "https://weworkremotely.com/company/discord",
-        "https://weworkremotely.com/company/discord"
+        "https://weworkremotely.com/company/circleci"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/discord",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/smartsheet",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/reddit"
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/circleci"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.26926484458151867,
+      "topDistance": 0.3069754805222743,
       "sourceCount": 10,
       "grounded": true,
-      "groundedReason": "All claims are supported by the snippets.",
+      "groundedReason": "All claims in the answer are supported by the snippets.",
       "correct": true,
-      "judgeReason": "The answer states the same facts as the expected answer with different wording."
+      "judgeReason": "The answer states the same fact about the number of jobs posted."
     },
     {
       "id": "q10",
@@ -312,9 +310,8 @@
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The Senior Full-Stack Engineer (React / TypeScript / Java) role at Auxilius.ai is located in Munich [1][2].",
+      "answer": "The Senior Full-Stack Engineer (React / TypeScript / Java) role at Auxilius.ai is located in Munich.[1]",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
         "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712"
       ],
       "retrievedTop5": [
@@ -326,470 +323,465 @@
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.2639213213813081,
-      "sourceCount": 10,
+      "topDistance": 0.24670932066878204,
+      "sourceCount": 8,
       "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "groundedReason": "The claim about the job location is supported by the cited snippet.",
       "correct": true,
-      "judgeReason": "The answer correctly states the location as Munich."
+      "judgeReason": "The answer states the same fact that the role is located in Munich."
     },
     {
       "id": "q11",
       "category": "multi-source",
-      "question": "Which of Anthropic's job openings are listed on both We Work Remotely and Arbeitnow, and where are the Arbeitnow roles located?",
-      "expectedAnswer": "Anthropic has 19 jobs posted on We Work Remotely (remote-friendly, US) and two roles on Arbeitnow located in Munich: Enterprise Account Executive, Public Sector, DACH and Forward Deployed Engineer.",
+      "question": "Compare the number of jobs Coinbase and Databricks have posted on We Work Remotely.",
+      "expectedAnswer": "Coinbase has 58 jobs posted, Databricks 38; Coinbase has 20 more.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The location for the Arbeitnow role is Munich, Germany [1].",
+      "answer": "Coinbase has 58 active job listings, while Databricks has 38 active job listings [1][2].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
+        "https://weworkremotely.com/company/coinbase",
+        "https://weworkremotely.com/company/databricks"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/datadog"
+        "https://weworkremotely.com/company/coinbase",
+        "https://weworkremotely.com/company/databricks",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/coinbase",
+        "https://weworkremotely.com/company/coinbase"
       ],
-      "recall": 0.6666666666666666,
+      "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.35215005663338395,
+      "topDistance": 0.36551560718069454,
       "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The snippets do not mention the location for the role.",
-      "correct": false,
-      "judgeReason": "The answer does not mention the number of job openings or the specific roles."
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "correct": true,
+      "judgeReason": "It states the same facts about the number of jobs posted by both companies."
     },
     {
       "id": "q12",
       "category": "multi-source",
-      "question": "Compare the number of jobs Coinbase and Databricks have posted on We Work Remotely.",
-      "expectedAnswer": "Coinbase has 41 jobs posted, Databricks 35; Coinbase has 6 more.",
-      "goldStatus": "human checked",
+      "question": "Compare the number of jobs Acera and CircleCI have posted on We Work Remotely.",
+      "expectedAnswer": "Acera has 2 jobs posted, CircleCI 7; CircleCI has 5 more.",
+      "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Coinbase has posted 41 active job listings [1] while Databricks has posted 35 active job listings [2].",
+      "answer": "CircleCI has posted 7 jobs on We Work Remotely [1]. The number of jobs posted by Acera is not available in the provided sources [1].",
       "citations": [
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/databricks"
+        "https://weworkremotely.com/company/circleci"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/databricks",
-        "https://weworkremotely.com/company/coinbase",
-        "https://weworkremotely.com/company/databricks"
+        "https://weworkremotely.com/company/circleci",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab"
       ],
-      "recall": 1,
+      "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.3474941907945308,
+      "topDistance": 0.40535068956630904,
       "sourceCount": 10,
-      "grounded": true,
-      "groundedReason": "All claims are supported by the snippets.",
-      "correct": true,
-      "judgeReason": "The answer accurately reflects the job postings for both companies."
+      "grounded": false,
+      "groundedReason": "Claims about CircleCI's job postings and Acera's data are not fully supported.",
+      "correct": false,
+      "judgeReason": "The answer does not state the number of jobs Acera has posted."
     },
     {
       "id": "q13",
       "category": "multi-source",
-      "question": "Which US locations does We Work Remotely list for Datadog, and is Camunda's Senior Site Reliability Engineer role remote?",
-      "expectedAnswer": "California, Massachusetts, New York and Washington (each marked Remote). Yes, the role is listed as Remote.",
+      "question": "Compare the number of jobs Formidable and GitLab have posted on We Work Remotely.",
+      "expectedAnswer": "Formidable has 2 jobs posted, GitLab 59; GitLab has 57 more.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
-      "answered": true,
-      "answer": "Datadog lists the following US locations for remote roles: California, Massachusetts, New York, and Washington [1]. Camunda's Senior Site Reliability Engineer role is fully remote [2].",
-      "citations": [
-        "https://weworkremotely.com/company/datadog",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
-      ],
+      "answered": false,
+      "answer": "I can't find this in the crawled job postings.",
+      "citations": [],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/datadog",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://weworkremotely.com/company/datadog",
-        "https://weworkremotely.com/company/datadog"
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab",
+        "https://weworkremotely.com/company/gitlab"
       ],
-      "recall": 1,
+      "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.34865802664972034,
-      "sourceCount": 8,
-      "grounded": true,
-      "groundedReason": "All claims are supported by the snippets.",
-      "correct": true,
-      "judgeReason": "The answer accurately reflects the locations and the remote status of the role."
+      "topDistance": 0.3454440537320449,
+      "sourceCount": 10,
+      "grounded": null,
+      "correct": false,
+      "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
     },
     {
       "id": "q14",
       "category": "multi-source",
-      "question": "Compare salaries: which pays more, the Exa Principal Field Engineer or the Almedia AI Full Stack Engineer?",
-      "expectedAnswer": "Exa pays 200.000 - 325.000 $, Almedia 80.000 - 130.000 €; Exa's range is higher.",
+      "question": "Which was posted more recently on Arbeitnow: the Staff Data Scientist role at Almedia or the Senior Engineer, EPC & Project Delivery role at Build?",
+      "expectedAnswer": "The Senior Engineer, EPC & Project Delivery role at Build (posted 2026-12-14).",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The salary range for the Almedia AI Full Stack Engineer is €80K – €130K [1]. The salary for the Exa Principal Field Engineer is not stated, making a direct comparison not possible [2].",
+      "answer": "The Staff Data Scientist role at Almedia was posted on 2026-11-28 [1]. The Senior Engineer, EPC & Project Delivery role at Build was posted on 2026-12-14 [2].",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433"
+        "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/exa/principal-field-engineer-us-remote-124433",
-        "https://www.arbeitnow.com/jobs/companies/almedia/ai-full-stack-engineer-berlin-438754"
+        "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.3838945889159209,
-      "sourceCount": 8,
-      "grounded": false,
-      "groundedReason": "The first claim about the Almedia AI Full Stack Engineer's salary is not fully supported, and the second claim is not clearly supported by the citation.",
-      "correct": false,
-      "judgeReason": "The answer does not provide the salary range for Exa, making it incomplete."
+      "topDistance": 0.40670240484226694,
+      "sourceCount": 10,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "correct": true,
+      "judgeReason": "Both roles' posting dates are correctly stated."
     },
     {
       "id": "q15",
       "category": "multi-source",
-      "question": "How many jobs do Grafana Labs and Docker have posted on We Work Remotely, in total?",
-      "expectedAnswer": "Grafana Labs 28 and Docker 6: 34 in total.",
+      "question": "In which cities are the Trading Manager role at Andercore and the Head of DevOps | Global Operations & Automation - Remote role at OnTarget Communications located?",
+      "expectedAnswer": "Andercore: Berlin; OnTarget Communications: Berlin.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Grafana Labs has 28 active job listings [1], and Docker has 6 active job listings [2].",
+      "answer": "The Trading Manager role at Andercore is located in Berlin [1]. The Head of DevOps | Global Operations & Automation role at OnTarget Communications is also located in Berlin [2].",
       "citations": [
-        "https://weworkremotely.com/company/grafana-labs",
-        "https://weworkremotely.com/company/docker"
+        "https://www.arbeitnow.com/jobs/companies/andercore/director-of-procurement-trading-berlin-214505",
+        "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837"
       ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/grafana-labs",
-        "https://weworkremotely.com/company/grafana-labs",
-        "https://weworkremotely.com/company/grafana-labs",
-        "https://weworkremotely.com/company/grafana-labs",
-        "https://weworkremotely.com/company/docker"
+        "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "https://weworkremotely.com/company/gitlab"
       ],
-      "recall": 1,
+      "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.3705862063092201,
-      "sourceCount": 10,
+      "topDistance": 0.2703791263893701,
+      "sourceCount": 8,
       "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "groundedReason": "All claims are supported by the snippets.",
       "correct": true,
-      "judgeReason": "The answer accurately states the job postings for both companies and the total."
+      "judgeReason": "Both job roles are correctly stated to be located in Berlin."
     },
     {
       "id": "q16",
       "category": "multi-source",
-      "question": "Which sites list jobs at Anthropic, and which one gives the larger count of open positions?",
-      "expectedAnswer": "We Work Remotely (19 jobs) and Arbeitnow (2 Munich roles); We Work Remotely shows the larger count.",
+      "question": "Compare salaries: which pays more, the Procurement Account Executive role at Andercore or the Global Client Lead role at Jellyfish?",
+      "expectedAnswer": "The Global Client Lead role at Jellyfish pays more (130.000 - 150.000 €); the other offers 70.000 - 90.000 €.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
-      "answered": false,
-      "answer": "I can't find this in the crawled job postings.",
-      "citations": [],
+      "answered": true,
+      "answer": "The Global Client Lead role at Jellyfish pays between 130.000 - 150.000 € [1], whereas the Procurement Account Executive role at Andercore pays between 70.000 - 90.000 € [2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609"
+      ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://weworkremotely.com/company/anthropic",
-        "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
-        "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017"
       ],
       "recall": 1,
       "retrieval": "hybrid",
-      "topDistance": 0.2865361066919676,
-      "sourceCount": 8,
-      "grounded": null,
-      "correct": false,
-      "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
+      "topDistance": 0.3440868462665825,
+      "sourceCount": 10,
+      "grounded": true,
+      "groundedReason": "All claims are supported by the cited snippets.",
+      "correct": true,
+      "judgeReason": "The answer provides the correct salary ranges for both roles."
     },
     {
       "id": "q17",
       "category": "multi-hop",
-      "question": "Which company posted the Detection Engineer role on Arbeitnow, and which other roles of that company are listed?",
-      "expectedAnswer": "Artemis; also Security Research Engineer, Senior Account Executive (Enterprise) and Technology Alliances Manager.",
+      "question": "Which company posted the Senior Network Engineer role on Arbeitnow, and which other roles of that company are listed?",
+      "expectedAnswer": "Companion Group Ltd; also Senior UI Engineer.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "The Detection Engineer role was posted by Artemis [1]. Other roles listed for Artemis include positions for software engineers and AI researchers [2].",
+      "answer": "The Senior Network Engineer role was posted by Companion Group Ltd, and the other roles listed for this company include no additional positions mentioned in the provided sources.[1][2]",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698"
+        "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816"
       ],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698",
-        "https://www.arbeitnow.com/jobs/companies/artemis/remote-detection-engineer-3698"
+        "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "https://www.arbeitnow.com/jobs/companies/computer-world-services/senior-network-engineer-europe-landstuhl-ae-205541",
+        "https://weworkremotely.com/company/proxify-ab",
+        "https://www.arbeitnow.com/jobs/companies/computer-world-services/senior-network-engineer-europe-landstuhl-ae-205541",
+        "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816"
       ],
-      "recall": 0.25,
+      "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.40125545238796234,
+      "topDistance": 0.42231924240163365,
       "sourceCount": 8,
       "grounded": false,
-      "groundedReason": "The snippets do not explicitly state the claims made in the answer.",
+      "groundedReason": "The claims about the Senior Network Engineer role and additional positions are not supported by the snippets.",
       "correct": false,
-      "judgeReason": "The answer does not correctly list the other roles from Artemis."
+      "judgeReason": "The answer incorrectly states there are no additional positions instead of mentioning the Senior UI Engineer."
     },
     {
       "id": "q18",
       "category": "multi-hop",
-      "question": "The Forward Deployed Engineer in Munich is at a company that also has a We Work Remotely profile. How many jobs does that company have there?",
-      "expectedAnswer": "The Munich Forward Deployed Engineer is at Anthropic, which has 19 jobs posted on We Work Remotely.",
+      "question": "Which company posted the AI Native Account Executive, Compute role on Arbeitnow, and which other roles of that company are listed?",
+      "expectedAnswer": "Fal Ai; also Event Marketing Lead, Experiential & Partner Events.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The AI Native Account Executive, Compute role was posted by fal Ai [1]. Other roles listed by fal Ai include various opportunities within AI-related fields [2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685"
+      ],
+      "recall": 0.5,
+      "retrieval": "hybrid",
+      "topDistance": 0.2822245714795809,
+      "sourceCount": 10,
+      "grounded": false,
+      "groundedReason": "The answer includes specific claims about job postings that are not supported by the snippets.",
+      "correct": false,
+      "judgeReason": "The answer does not accurately list the other specific roles posted by fal Ai."
+    },
+    {
+      "id": "q19",
+      "category": "multi-hop",
+      "question": "Which company posted the Remote Senior Fullstack Engineer (m/f/d) role on Arbeitnow, and what salary does that same company's Remote Sales Development Representative Germany (m/f/d) role offer?",
+      "expectedAnswer": "Roompricegenie; the Remote Sales Development Representative Germany (m/f/d) role offers 35.000 - 45.000 €.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The Remote Senior Fullstack Engineer (m/f/d) role was posted by RoomPriceGenie [1]. The salary for the Remote Sales Development Representative Germany (m/f/d) role is €35K – €45K with commission [2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sr-sales-manager-germany-379936",
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "https://weworkremotely.com/company/gitlab"
+      ],
+      "recall": 0.5,
+      "retrieval": "hybrid",
+      "topDistance": 0.3547461833568274,
+      "sourceCount": 8,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the cited snippets.",
+      "correct": false,
+      "judgeReason": "The answer incorrectly adds commission which was not mentioned in the expected answer."
+    },
+    {
+      "id": "q20",
+      "category": "multi-hop",
+      "question": "Which company posted the Staff Applied AI Scientist role on Arbeitnow, and what salary does that same company's Director of Product role offer?",
+      "expectedAnswer": "Taskray; the Director of Product role offers 190.000 - 220.000 $.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The Director of Product role at TaskRay offers a salary of $190K – $240K.[1][2]",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "https://www.arbeitnow.com/jobs/companies/resonance/senior-applied-ai-engineer-berlin-298104",
+        "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "https://www.arbeitnow.com/jobs/companies/parloa/staff-applied-scientist-berlin-207528"
+      ],
+      "recall": 0.5,
+      "retrieval": "hybrid",
+      "topDistance": 0.3909705483580611,
+      "sourceCount": 8,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the snippets.",
+      "correct": false,
+      "judgeReason": "The salary for the Director of Product role is incorrect as it states $190K – $240K instead of $190.000 - 220.000 $."
+    },
+    {
+      "id": "q21",
+      "category": "multi-hop",
+      "question": "Which company posted the Junior Procurement Trader role on Arbeitnow, and what salary does that same company's Procurement Account Executive role offer?",
+      "expectedAnswer": "Andercore; the Procurement Account Executive role offers 70.000 - 90.000 €.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The Junior Procurement Trader role was posted by Andercore [1]. The Procurement Account Executive role also offers competitive compensation, including an attractive base salary [2][3].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-enterprise-account-executive-iii-netherlands-308507"
+      ],
+      "recall": 1,
+      "retrieval": "hybrid",
+      "topDistance": 0.40985913314550715,
+      "sourceCount": 8,
+      "grounded": false,
+      "groundedReason": "The claim about the Junior Procurement Trader role being posted by Andercore is not supported by the snippets.",
+      "correct": false,
+      "judgeReason": "The answer does not specify the salary range for the Procurement Account Executive role."
+    },
+    {
+      "id": "q22",
+      "category": "multi-hop",
+      "question": "Which company posted the Senior Field Marketing Activation Manager - EMEA role on Arbeitnow, and on which date was that same company's Senior Forward Deployed Engineer - Canada role posted?",
+      "expectedAnswer": "Camunda; the Senior Forward Deployed Engineer - Canada role was posted on 2026-11-07.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The company Camunda posted the Senior Field Marketing Activation Manager - EMEA role [1]. The Senior Forward Deployed Engineer - Canada role was posted by Glean on 2023-10-13 [2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "https://weworkremotely.com/company/glean"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300"
+      ],
+      "recall": 0.5,
+      "retrieval": "hybrid",
+      "topDistance": 0.3843215172541897,
+      "sourceCount": 10,
+      "grounded": false,
+      "groundedReason": "The answer contains claims about job postings that are not supported by the snippets.",
+      "correct": false,
+      "judgeReason": "The answer incorrectly states the company for the Senior Forward Deployed Engineer role."
+    },
+    {
+      "id": "q23",
+      "category": "multi-hop",
+      "question": "Which company posted the Linguist - German - Remote role on Arbeitnow, and on which date was that same company's Linguist - Malagasy - UI Technical / Marketing - Remote role posted?",
+      "expectedAnswer": "LILT (Production); the Linguist - Malagasy - UI Technical / Marketing - Remote role was posted on 2026-11-20.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": true,
+      "answer": "The company that posted the Linguist - German - Remote role is LILT (Production) [1]. The Linguist - Malagasy - UI Technical / Marketing - Remote role was posted on 2026-11-20 [2].",
+      "citations": [
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-mongolian-ui-technical-marketing-remote-337997",
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326"
+      ],
+      "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-mongolian-ui-technical-marketing-remote-337997",
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-wolof-ui-technical-marketing-remote-36711",
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-oromo-ui-technical-marketing-remote-332436",
+        "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-shona-ui-technical-marketing-remote-128387"
+      ],
+      "recall": 0.5,
+      "retrieval": "hybrid",
+      "topDistance": 0.29135371852039504,
+      "sourceCount": 10,
+      "grounded": false,
+      "groundedReason": "The date of the posting is beyond the provided evidence.",
+      "correct": true,
+      "judgeReason": "The answer states the correct company and posting date as in the expected answer."
+    },
+    {
+      "id": "q24",
+      "category": "multi-hop",
+      "question": "Which company posted the Werkstudent TikTok Shop Live Management & Operator - all genders role in Cologne, and which other companies have a Cologne role on Arbeitnow in the crawled data?",
+      "expectedAnswer": "ADBAKER. Other Cologne roles: Impuls Energy Trading GmbH (Intraday Power Trader (m/w/d)).",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": false,
       "answer": "I can't find this in the crawled job postings.",
       "citations": [],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/fivetran",
-        "https://weworkremotely.com/company/datadog",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-forward-deployed-engineer-385303",
-        "https://weworkremotely.com/company/datadog",
-        "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703"
       ],
       "recall": 0.5,
       "retrieval": "hybrid",
-      "topDistance": 0.36928445950758115,
+      "topDistance": 0.21000353412807782,
+      "sourceCount": 10,
+      "grounded": null,
+      "correct": false,
+      "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
+    },
+    {
+      "id": "q25",
+      "category": "listing",
+      "question": "List the roles ElevenLabs has posted on Arbeitnow in the crawled data.",
+      "expectedAnswer": "Customer Incident Response Manager; Global Events Lead; GTM Enablement - Onboarding & Operations; Hyperscaler & Systems Integrator Partner Manager (North America); Legal Operations Lead; Partner Manager - Public Sector Partnerships.",
+      "goldStatus": "verified against stored chunks (auto)",
+      "expected": true,
+      "answered": false,
+      "answer": "I can't find this in the crawled job postings.",
+      "citations": [],
+      "retrievedTop5": [
+        "https://weworkremotely.com/company/elevenlabs",
+        "https://weworkremotely.com/remote-jobs/6sense-vp-product-management",
+        "https://www.arbeitnow.com/jobs/companies/vivenu/data-engineering-lead-agentic-infrastructure-frankfurt-dusseldorf-384892",
+        "https://weworkremotely.com/company/elevenlabs",
+        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-data-engineer-5"
+      ],
+      "recall": 0.16666666666666666,
+      "retrieval": "hybrid",
+      "topDistance": 0.3831618364876459,
       "sourceCount": 8,
       "grounded": null,
       "correct": false,
       "judgeReason": "Not graded: the system refused (retrieval: hybrid)."
     },
     {
-      "id": "q19",
-      "category": "multi-hop",
-      "question": "Is Kubernetes a must-have for Camunda's Senior Site Reliability Engineer role, and is Python required or nice-to-have?",
-      "expectedAnswer": "Yes, Kubernetes is a must-have. Python (or Go) is a nice-to-have, not required.",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "Python is categorized as a nice-to-have skill [1][2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.4333410486378034,
-      "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The claim about Python being a nice-to-have skill is not supported by the cited snippets.",
-      "correct": false,
-      "judgeReason": "The answer did not address the requirement for Kubernetes."
-    },
-    {
-      "id": "q20",
-      "category": "multi-hop",
-      "question": "Which company posted the Fraud Prevention Engineer role in Hamburg, and which other companies have a Hamburg role on Arbeitnow in the crawled data?",
-      "expectedAnswer": "adjoe. Other Hamburg roles: ACCELERATED (Optimizer, QA Specialist / QA Engineer) and BSI Software (Werkstudent Marketing).",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "The company that posted the Fraud Prevention Engineer role in Hamburg is adjoe [1]. Other companies with Hamburg roles include Camunda [2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-software-engineer-backend-data-streaming-132472"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
-        "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
-        "https://www.arbeitnow.com/jobs/companies/adjoe/fraud-prevention-engineer-hamburg-11639",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-software-engineer-backend-data-streaming-132472",
-        "https://weworkremotely.com/remote-jobs/6sense-vp-product-management"
-      ],
-      "recall": 0.25,
-      "retrieval": "hybrid",
-      "topDistance": 0.4202957853071435,
-      "sourceCount": 8,
-      "grounded": false,
-      "groundedReason": "The factual claims about companies and roles are not supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The answer incorrectly lists Camunda instead of the expected companies."
-    },
-    {
-      "id": "q21",
-      "category": "multi-hop",
-      "question": "Which company hires an Agent Security Engineer in Berlin, and in which city is that same company's SAP consultant role?",
-      "expectedAnswer": "Belmont Lavan Ltd; the Senior SAP Consultant is in Walldorf.",
-      "goldStatus": "human checked",
-      "expected": true,
-      "answered": true,
-      "answer": "Belmont Lavan Ltd hires an Agent Security Engineer in Berlin [1] and has a Senior SAP Consultant role in Walldorf [2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/agent-security-engineer-berlin-456756",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-information-security-engineer-application-security-333975",
-        "https://www.arbeitnow.com/jobs/companies/belmont-lavan-ltd/senior-sap-consultant-walldorf-251878",
-        "https://weworkremotely.com/company/keeper-security",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.39982926001138097,
-      "sourceCount": 8,
-      "grounded": true,
-      "groundedReason": "All factual claims in the answer are supported by the snippets.",
-      "correct": true,
-      "judgeReason": "The answer states the same facts as the expected answer."
-    },
-    {
-      "id": "q22",
-      "category": "multi-hop",
-      "question": "Which company has the most open Head of Sales roles in Berlin, and which countries do those roles cover?",
-      "expectedAnswer": "Andercore, with Head of Sales, France and Head of Sales - Italy.",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "Andercore has the most open Head of Sales roles in Berlin, covering France and Italy [1][2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-france-berlin-5391",
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
-        "https://www.arbeitnow.com/jobs/companies/andercore/head-of-sales-italy-berlin-440009",
-        "https://www.arbeitnow.com/jobs/companies/alta-ares/defense-sales-germany-h-f-munich-280658"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.36906632896468794,
-      "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The snippets do not provide specific information about the number of roles or their locations.",
-      "correct": true,
-      "judgeReason": "Both answers correctly identify Andercore as the company and mention the same countries covered."
-    },
-    {
-      "id": "q23",
-      "category": "multi-hop",
-      "question": "Besides its Principal Software Engineer role, which engineering and technical product roles does Bjak list on Arbeitnow in the crawled data?",
-      "expectedAnswer": "Staff Software Engineer, Technical Product Lead - AI Finance, Technical Product Lead - AI Neobank, Technical Product Manager - AI Investing and Technical Product Manager - AI Stockbroking.",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "Bjak lists the following engineering and technical product roles: Staff Software Engineer [1], Technical Product Lead - AI Neobank [2], Technical Product Manager - AI Investing [3], and Technical Product Lead - AI Finance [4].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
-        "https://www.arbeitnow.com/jobs/companies/bjak/technical-product-lead-ai-neobank-germany-83550",
-        "https://www.arbeitnow.com/jobs/companies/bjak/technical-product-manager-ai-investing-germany-383361",
-        "https://www.arbeitnow.com/jobs/companies/bjak/technical-product-lead-ai-finance-germany-380044"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/bjak/principal-software-engineer-germany-173384",
-        "https://www.arbeitnow.com/jobs/companies/ayunis/principle-software-engineer-product-platform-infrastructure-munich-390620",
-        "https://www.arbeitnow.com/jobs/companies/bjak/staff-software-engineer-germany-250398",
-        "https://www.arbeitnow.com/jobs/companies/ayunis/principle-software-engineer-product-platform-infrastructure-munich-390620",
-        "https://www.arbeitnow.com/jobs/companies/ayunis/principle-software-engineer-product-platform-infrastructure-munich-390620"
-      ],
-      "recall": 0.6666666666666666,
-      "retrieval": "hybrid",
-      "topDistance": 0.3377204920635414,
-      "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The specific roles listed in the answer are not supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The answer is missing the Technical Product Manager - AI Stockbroking role."
-    },
-    {
-      "id": "q24",
-      "category": "multi-hop",
-      "question": "Which Anthropic roles in Munich are for sales, and which one is engineering?",
-      "expectedAnswer": "Enterprise Account Executive, Public Sector, DACH is sales; Forward Deployed Engineer is engineering.",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "The roles in Munich for sales include the Enterprise Account Executive, Public Sector, DACH [1], while the engineering role is the Forward Deployed Engineer [2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/anthropic/enterprise-account-executive-public-sector-dach-munich-387261",
-        "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556",
-        "https://www.arbeitnow.com/jobs/companies/anthropic/forward-deployed-engineer-munich-63623",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556",
-        "https://www.arbeitnow.com/jobs/companies/alta-ares/defense-sales-germany-h-f-munich-280658",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-dach-223556"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.4078125547489002,
-      "sourceCount": 10,
-      "grounded": false,
-      "groundedReason": "The specific roles mentioned in the answer are not stated in the cited snippets.",
-      "correct": true,
-      "judgeReason": "The answer accurately lists the sales and engineering roles as stated in the expected answer."
-    },
-    {
-      "id": "q25",
+      "id": "q26",
       "category": "listing",
-      "question": "List the roles Haut Ai has posted on Arbeitnow in the crawled data.",
-      "expectedAnswer": "Account Executive, Account Manager, Head of Customer Success, Lead Product Manager (Go-to-Market) and Senior Product Designer.",
-      "goldStatus": "human checked",
+      "question": "List the roles Jellyfish has posted on Arbeitnow in the crawled data.",
+      "expectedAnswer": "Global Client Lead; Global E-commerce and Retail Lead; Global Programme Lead.",
+      "goldStatus": "verified against stored chunks (auto)",
       "expected": true,
       "answered": true,
-      "answer": "Haut Ai has posted the following roles on Arbeitnow: Remote Account Manager [1], Remote Account Executive [2], and Remote Senior Product Designer [3].",
+      "answer": "Global Client Lead [1]\nGlobal Programme Lead [2]\nGlobal E-commerce and Retail Lead [3]",
       "citations": [
-        "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
-        "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
-        "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-senior-product-designer-423800"
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191"
       ],
       "retrievedTop5": [
         "https://weworkremotely.com/remote-jobs/6sense-vp-product-management",
-        "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-manager-445657",
-        "https://weworkremotely.com/remote-jobs/abnormal-head-of-ai-security",
-        "https://www.arbeitnow.com/jobs/companies/haut-ai/remote-account-executive-309674",
-        "https://weworkremotely.com/remote-jobs/6sense-vp-product-management"
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "https://www.arbeitnow.com/jobs/companies/vivenu/data-engineering-lead-agentic-infrastructure-frankfurt-dusseldorf-384892",
+        "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "https://weworkremotely.com/remote-jobs/proxify-ab-senior-data-engineer-5"
       ],
-      "recall": 0.4,
+      "recall": 0.6666666666666666,
       "retrieval": "hybrid",
-      "topDistance": 0.428803501221826,
-      "sourceCount": 8,
-      "grounded": true,
-      "groundedReason": "All claims in the answer are supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The answer omits 'Head of Customer Success' and 'Lead Product Manager (Go-to-Market)' which are key roles listed in the expected answer."
-    },
-    {
-      "id": "q26",
-      "category": "listing",
-      "question": "List the two roles Biomatch GmbH has posted in Wetzlar.",
-      "expectedAnswer": "Experte (m/w/d) Arbeitssicherheit and Fachkraft Arbeitssicherheit, both 60.000 - 75.000 €.",
-      "goldStatus": "verified against stored chunks (auto)",
-      "expected": true,
-      "answered": true,
-      "answer": "Biomatch GmbH has posted the following roles in Wetzlar: Fachkraft (m/w/d) Arbeitssicherheit [1], Experte (m/w/d) Arbeitssicherheit [2].",
-      "citations": [
-        "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
-        "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982"
-      ],
-      "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/fachkraft-arbeitssicherheit-wetzlar-423703",
-        "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
-        "https://www.arbeitnow.com/jobs/companies/canonical-managed-posts/community-engineer-multiple-roles-and-seniority-levels-berlin-133215",
-        "https://www.arbeitnow.com/jobs/companies/biomatch-gmbh/experte-arbeitssicherheit-wetzlar-203982",
-        "https://www.arbeitnow.com/jobs/companies/canonical-managed-posts/community-engineer-multiple-roles-and-seniority-levels-berlin-133215"
-      ],
-      "recall": 1,
-      "retrieval": "hybrid",
-      "topDistance": 0.3799064561338811,
+      "topDistance": 0.4487949914649335,
       "sourceCount": 8,
       "grounded": false,
-      "groundedReason": "The specific roles mentioned are not supported by the snippets.",
-      "correct": false,
-      "judgeReason": "The answer does not provide the salary range of 60.000 - 75.000 €."
+      "groundedReason": "The specific roles mentioned in the answer are not detailed in the snippets.",
+      "correct": true,
+      "judgeReason": "The answer lists the same roles as the expected answer."
     },
     {
       "id": "q27",
@@ -798,23 +790,27 @@
       "expectedAnswer": "The sources do not say what Exa's parental leave policy is.",
       "goldStatus": "verified against stored chunks (auto)",
       "expected": false,
-      "answered": false,
-      "answer": "I can't find this in the crawled job postings.",
-      "citations": [],
+      "answered": true,
+      "answer": "Exa offers Paid Parental Leave (8 weeks) to provide time for recovery, baby bonding, and enjoying your family time. [1] [2]",
+      "citations": [
+        "https://weworkremotely.com/remote-jobs/mercer-advisors-tax-manager-pacific-northwest",
+        "https://weworkremotely.com/remote-jobs/mercer-advisors-tax-manager"
+      ],
       "retrievedTop5": [
-        "https://weworkremotely.com/company/elation-health",
+        "https://weworkremotely.com/remote-jobs/mercer-advisors-tax-manager-pacific-northwest",
+        "https://weworkremotely.com/remote-jobs/mercer-advisors-tax-manager",
         "https://weworkremotely.com/company/okx",
         "https://www.arbeitnow.com/jobs/companies/canonical-managed-posts/senior-hr-generalist-emea-berlin-317640",
-        "https://weworkremotely.com/company/coinbase",
-        "https://www.arbeitnow.com/jobs/companies/canonical-managed-posts/director-talent-analytics-munich-155239"
+        "https://weworkremotely.com/company/coinbase"
       ],
       "recall": null,
       "retrieval": "hybrid",
-      "topDistance": 0.5314971579324681,
+      "topDistance": 0.5159346684638892,
       "sourceCount": 8,
-      "grounded": null,
+      "grounded": true,
+      "groundedReason": "All claims in the answer are supported by the snippets.",
       "correct": null,
-      "judgeReason": "Unanswerable question, the system refused as expected (not graded by the judge)."
+      "judgeReason": "Unanswerable question, but the system answered (not graded by the judge)."
     },
     {
       "id": "q28",
@@ -835,7 +831,7 @@
       ],
       "recall": null,
       "retrieval": "hybrid",
-      "topDistance": 0.35651046250425555,
+      "topDistance": 0.3581734686526482,
       "sourceCount": 10,
       "grounded": null,
       "correct": null,
@@ -852,11 +848,11 @@
       "answer": "I can't find this in the crawled job postings.",
       "citations": [],
       "retrievedTop5": [
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-software-engineer-backend-distributed-systems-443737",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-sales-engineer-uk-478382",
-        "https://www.arbeitnow.com/jobs/companies/camunda/remote-information-security-engineer-application-security-333975",
-        "https://www.arbeitnow.com/jobs/companies/3ive/remote-senior-staff-software-engineer-361512",
-        "https://www.arbeitnow.com/jobs/companies/augustus/internship-berlin-259093"
+        "https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media",
+        "https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media",
+        "https://www.arbeitnow.com/jobs/companies/augustus/internship-berlin-259093",
+        "https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media",
+        "https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-applied-ai-464399"
       ],
       "recall": null,
       "retrieval": "hybrid",
@@ -877,11 +873,11 @@
       "answer": "I can't find this in the crawled job postings.",
       "citations": [],
       "retrievedTop5": [
+        "https://www.arbeitnow.com/jobs/companies/pure-one/pr-influencer-marketing-managerin-film-entertainment-berlin-476227",
+        "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
         "https://www.arbeitnow.com/jobs/companies/allabouthrlaw-gmbh/praktikant-human-resources-personal-remote-berlin-269210",
-        "https://www.arbeitnow.com/jobs/companies/better-earth-advisory-gmbh/junior-consultant-werkstudentin-berlin-167831",
         "https://www.arbeitnow.com/jobs/companies/bunch/senior-full-stack-engineer-frontend-leaning-platform-team-berlin-85007",
-        "https://www.arbeitnow.com/jobs/companies/beilmann-marketing-gmbh/media-buyerin-performance-managerin-google-ads-100-remote-berlin-70907",
-        "https://www.arbeitnow.com/jobs/companies/buena/investment-analyst-berlin-349697"
+        "https://www.arbeitnow.com/jobs/companies/better-earth-advisory-gmbh/junior-consultant-werkstudentin-berlin-167831"
       ],
       "recall": null,
       "retrieval": "hybrid",

@@ -1,3 +1,4 @@
+import './load-env.mjs';
 // Adds chunk ids to the gold evidence of eval/questions.json once the pages are indexed:  node scripts/eval-resolve-chunks.mjs
 // For every source URL it asks GET /api/v1/chunks?url= and stores the page's current chunks as `evidence_chunks`
 // ({url, chunkId, headingPath, preview}). Which chunk actually holds the answer is a human decision, so the gold status stays

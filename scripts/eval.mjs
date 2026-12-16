@@ -1,3 +1,4 @@
+import './load-env.mjs';
 // Evaluation runner (Part B):  node scripts/eval.mjs [--mode rag|graph] [--only q01,q02] [--no-judge] [--sample 10]
 //
 // For every question in eval/questions.json it calls POST /api/v1/ask and reports

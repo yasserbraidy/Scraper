@@ -1,3 +1,4 @@
+import './load-env.mjs';
 // Cost report from the ledger:  node scripts/cost-report.mjs [--days 365]   ->  report/cost.md
 // Credentials come from the environment only (EVAL_EMAIL/EVAL_PASSWORD); this script never reads .env or any key file.
 import { mkdirSync, writeFileSync } from 'node:fs';

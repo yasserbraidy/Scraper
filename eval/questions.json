@@ -8,7 +8,56 @@
       "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "60e3afa2-d34c-4f90-b2fc-5d5e5f629df5",
+        "headingPath": "Data Analyst - Logistics > Details",
+        "preview": "company: All Your BI\nposted: 2026-12-05 23:20:05"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "04c0c10e-846b-4dc3-b7fc-d8d4f754ef7e",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics",
+        "preview": "All Your BI\nBerlin\n68.000 - 75.000 €\n2026-12-05 23:20:05\n68.000 - 75.000 €\nBerlin\n2026-12-05 23:20:05\nMaybe you call yourself a Data Specialist, a BI Consultant"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "c29bc1c2-3199-47c2-a580-7a8eaa581c7d",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > What you get",
+        "preview": "- A salary between €68,000-75,000 per year, including holiday allowance, based on your experience. We use salary zones, so the range may be lower elsewhere in E"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "5af684d1-42ad-470c-ad33-1089231d0941",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > About us",
+        "preview": "All Your BI is a remote-first data agency based in Rotterdam.\nSince 2019 we've grown from a boutique consultancy into an international data team of more than 60"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "f39e9492-9e8d-48f0-9d4e-cd0d63b1ff26",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > What the job looks like",
+        "preview": "- Get under the skin of each container terminal. Walk through its systems and processes with the people who run its day-to-day operations, from maintenance and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "40180c48-a0a7-476a-ab43-d9a9c5cdcb18",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > What you bring",
+        "preview": "- Attitude and execution: You bring energy and curiosity, along with the discipline to follow things through and close every loop. You know when to speak direct"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "96519a3b-817a-4563-b380-a553ea140638",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > What you bring",
+        "preview": "- Reconciliation: You have strong SQL skills and at least basic Python knowledge. You've helped teams bring complex information from different sources together,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-analyst-logistics-berlin-150656",
+        "chunkId": "21c301b9-6462-45f4-b2f2-6a3f7af6c304",
+        "headingPath": "Data Analyst - Logistics > Data Analyst - Logistics > What you bring",
+        "preview": "If the role excites you and you bring most of it, apply: the people who add the most rarely tick every box."
+      }
+    ]
   },
   {
     "id": "q02",
@@ -19,7 +68,26 @@
       "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "chunkId": "1e2d6550-d17f-42c4-87fd-011805705289",
+        "headingPath": "Cinder Expert Network > Details",
+        "preview": "company: Cinder\nposted: 2026-12-14 10:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "chunkId": "cce79cae-2c4a-4ebc-b9c2-890df89305a5",
+        "headingPath": "Cinder Expert Network > Cinder Expert Network",
+        "preview": "Cinder\nRemote\n50 - 150 $\n2026-12-14 10:40:15\n50 - 150 $\nRemote\n2026-12-14 10:40:15\nCinder builds safety infrastructure for some of the most important AI and int"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/cinder/remote-cinder-expert-network-413783",
+        "chunkId": "cd7760cd-2400-460f-8643-3906503d9e0e",
+        "headingPath": "Cinder Expert Network > Cinder Expert Network",
+        "preview": "- New York, NY • $50 – $150 per hour • Rates will vary based on experience, expertise, and location. What is shown here is a broad estimate for an expert based "
+      }
+    ]
   },
   {
     "id": "q03",
@@ -30,7 +98,44 @@
       "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "9b3dc293-ec35-4cf6-8c7e-049a5057e4fb",
+        "headingPath": "Global Programme Lead > Details",
+        "preview": "company: Jellyfish\nposted: 2026-12-05 19:40:10"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "7c747fce-f1d6-4391-a883-dc3efc013302",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Jellyfish\nHamburg\n75.000 - 85.000 €\n2026-12-05 19:40:10\n75.000 - 85.000 €\nHamburg\n2026-12-05 19:40:10\nThe Brandtech Group brings together global talent, creativ"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "77e3ec1a-eaeb-45b4-b1ba-79f7fbf42f1b",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Delivering this across multiple brands, markets, teams and workstreams requires strong programme management, coordination and operational oversight, so that the"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "5f22154e-4312-4c37-8d71-f251985a040f",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "- Build and own the global programme plan, bringing together priorities, milestones, ownership and dependencies across brands, markets, teams and workstreams.\n-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "d5038a47-5318-49c1-b467-09a1cf34809b",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "- Run the programme rhythm, including steering groups, programme reviews, planning sessions and workstream check-ins, with clear actions and follow-through.\n- R"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "29d3771a-ae15-454f-8aa5-02d899dcd9c9",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Note: We emphasise skills, expertise and behavioural attributes over years of experience and traditional degrees.\nIf you want to join our collaborative team, we"
+      }
+    ]
   },
   {
     "id": "q04",
@@ -41,7 +146,74 @@
       "https://weworkremotely.com/company/coinbase"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "2a1f377b-be93-4d63-a754-40a31f586aaf",
+        "headingPath": "Coinbase",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "c80cc952-42dd-4929-a934-215fe775caf7",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 58\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "924daef6-82c7-4fb6-b4d2-e9702a3428b9",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "c668bf15-abc9-4ac3-9694-80b6cd03f579",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 58\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "fc3e9951-c5b2-493f-9df5-3a2c63f78c17",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "0b4a205f-fcfb-43dd-9f47-64c8f21f3a7c",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "58 active • Latest post 3 days ago\n- All\n- Product\n- Full-Stack Programming\n- DevOps and Sysadmin\n- More\n- View Company ProfileSenior Engineering Manager, AI Fo"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "db2c20f8-26b3-4aa2-b689-25d11f4b9078",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileSenior Accountant 8d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileSecurity Engineer, Corporate Securi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "47be0d22-f4e0-4904-a903-cc409862f945",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileProduct Manager II, Advanced Trading 11d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileCounsel, Instit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "7732efeb-58d2-4987-953e-2d0b4d0c0d4c",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileManager, Tax Information Reporting and Withholding Advisory 14d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "08082479-5be5-4a20-8437-375fa1a4e1ac",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileGroup Product Manager, AI Foundations 18d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileEnterprise Ris"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "657b1aa7-c992-4466-a50a-5f7a3919fee6",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileCommunications Generalist 24d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileClearing Risk Analyst 24d "
+      }
+    ]
   },
   {
     "id": "q05",
@@ -52,7 +224,50 @@
       "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "5f05f520-919a-4aaf-bf2f-15ea15258383",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Details",
+        "preview": "company: ADBAKER\nposted: 2026-11-30 02:33:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "8ce45e82-2ab3-4a3a-9033-4f2898a963c9",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders",
+        "preview": "ADBAKER\nCologne\n2026-11-30 02:33:27\nCologne\n2026-11-30 02:33:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "85710a04-69e2-47a9-99ce-998ee79ddab5",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > join the team",
+        "preview": "Als Werkstudent:in TikTok Shop Live Management & Operator bist du das Herzstück im Hintergrund unserer Live Streams.\nDein Fokus: Wir wollen, dass jeder Live rei"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "d8627c5c-94fd-41b8-8994-6d21cf6e2d00",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > der task",
+        "preview": "Live Operations\n- Du bist während der Lives im Background und koordinierst alle Abläufe zwischen Host, Studio und Chat\n- Du bedienst die technische Seite der Li"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "699043db-4994-4d41-b859-8e29892f941c",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > you",
+        "preview": "- Du bist eingeschrieben und studierst (idealerweise Marketing, Medien, BWL o. Ä., aber kein Muss)\n- Du bist zeitlich flexibel und kannst regelmäßig abends unte"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "18390969-cfa8-4333-a419-07fde06e1dde",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > das erwartet dich",
+        "preview": "- Ein dynamisches und spannendes Arbeitsumfeld in einer der führenden und größten Meta & TikTok Performance Marketing Agenturen im deutschsprachigen Raum\n- Zusa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "6c6f8608-b95c-4e25-99b8-d1dbf3e2361a",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > dein Ansprechpartner",
+        "preview": "Lukas HildebrandtBusiness Operations Lead"
+      }
+    ]
   },
   {
     "id": "q06",
@@ -63,7 +278,50 @@
       "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "39210a46-11d9-4168-b459-8f875abfb4a9",
+        "headingPath": "Senior Product Engineer (Full Stack) > Details",
+        "preview": "company: Andercore\nposted: 2026-11-26 16:40:19"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "f9deb43e-cc14-4a72-b2ec-f44e28f805c7",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack)",
+        "preview": "Andercore\nBerlin\n2026-11-26 16:40:19\nBerlin\n2026-11-26 16:40:19"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "fee7b94f-44da-43ce-a81d-a5deb5a9bbdc",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack) > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "234ecf24-21c1-41b3-aa6c-8f0429d06baf",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack) > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "0bdd2aeb-26cc-4d8a-9f30-870ecd3a7924",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack) > About Andercore",
+        "preview": "You set the quality bar for the team and make the engineers around you better.\nTech stack\nJava 21 and Spring Boot 3, Python, LangGraph and LLM APIs (OpenAI, Ant"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "8440f415-76d5-4980-8fd4-12b955f5d5ed",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack) > About Andercore",
+        "preview": "- Lead technical decisions, write down the trade-offs, and mentor other engineers through code review, pairing and direct feedback.\n- Help us hire by running in"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/senior-product-engineer-full-stack-berlin-49635",
+        "chunkId": "ab633998-7c50-431b-8fb8-b4a28e4a511b",
+        "headingPath": "Senior Product Engineer (Full Stack) > Senior Product Engineer (Full Stack) > About Andercore",
+        "preview": "- Product sense: you ask why before how, you talk to users, and you can turn a vague problem into a clear plan.\n- Experience in a fast-growing company, where pr"
+      }
+    ]
   },
   {
     "id": "q07",
@@ -74,7 +332,80 @@
       "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "c2dc9f88-3b27-496b-92cf-08713c7a5ff3",
+        "headingPath": "Mobile UI Designer > Details",
+        "preview": "company: Bjak\nposted: 2026-11-10 22:40:22"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "89de4489-67a4-462c-9b02-574d85a36449",
+        "headingPath": "Mobile UI Designer > Mobile UI Designer",
+        "preview": "Bjak\nGermany\n2026-11-10 22:40:22\nGermany\n2026-11-10 22:40:22"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "92537dfe-d83c-44a0-9729-5a0ad5263edf",
+        "headingPath": "Mobile UI Designer > About BJAK",
+        "preview": "The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money.\nThis is the origin of our name.Started in 2019, we bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "c496c416-ecdf-4cbd-a208-6deefb7d93c6",
+        "headingPath": "Mobile UI Designer > The Role",
+        "preview": "We are looking for a Mobile UI Designer to create elegant, intuitive and high-performing mobile experiences for BJAK's AI Neobank and financial products.This ro"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "fcba9907-06b3-42ac-9493-b6b1e0e3a530",
+        "headingPath": "Mobile UI Designer > What You'll Own",
+        "preview": "- Design beautiful and intuitive interfaces for iOS and Android applications.\n- Create wireframes, user flows, prototypes and production-ready UI.\n- Design mobi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "5568d250-cff8-4365-8211-903d7de1f596",
+        "headingPath": "Mobile UI Designer > What We're Looking For",
+        "preview": "- 2+ years of experience designing mobile applications.\n- Strong portfolio showcasing high-quality mobile UI work.\n- Expert proficiency in Figma and interactive"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "0f169a40-df5b-405e-96c8-4c8fbc3f10a7",
+        "headingPath": "Mobile UI Designer > Design Stack",
+        "preview": "- Figma\n- FigJam\n- Design Systems\n- Auto Layout\n- Interactive Prototyping\n- iOS Human Interface Guidelines\n- Material Design"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "7fae5822-db4e-4f55-af98-8a3471b714b8",
+        "headingPath": "Mobile UI Designer > The Kind of Builder We Want",
+        "preview": "- Thinks mobile-first.\n- Obsesses over visual polish and interaction quality.\n- Notices small UI inconsistencies before users do.\n- Cares about accessibility, r"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "eebe8059-7791-40e3-aad9-26773368dd29",
+        "headingPath": "Mobile UI Designer > This Role Is Not For",
+        "preview": "- Designers whose experience is primarily marketing or branding.\n- People who design without considering real user behaviour.\n- Designers unfamiliar with mobile"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "403bf174-1df5-458e-8e65-9d39ff544af5",
+        "headingPath": "Mobile UI Designer > Location",
+        "preview": "This role is remote, but candidates must be based in Germany.\nWe are hiring specifically for this market, so applicants should already be based in Germany."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "c56f298d-3842-4a20-8e66-4fd2d43e85e0",
+        "headingPath": "Mobile UI Designer > Language",
+        "preview": "English is our primary working language across our global teams.\nStrong English communication skills are required."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/bjak/mobile-ui-designer-germany-497035",
+        "chunkId": "a23bd1b6-0b05-48b9-9cb4-5a96e60f32fa",
+        "headingPath": "Mobile UI Designer > Interview Process",
+        "preview": "Our process is designed to move fast:\n1. Portfolio review\n2. Practical design task (if applicable)\n3. Role-specific interview\n4. CEO / Final interview\nFor stron"
+      }
+    ]
   },
   {
     "id": "q08",
@@ -85,7 +416,44 @@
       "https://weworkremotely.com/company/acera"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "fbe93aa4-d045-45d9-a114-66a348ec75de",
+        "headingPath": "Acera",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "b8ca5dfe-f84a-4d60-bd89-ba70907342ca",
+        "headingPath": "Acera > Acera",
+        "preview": "Populierestraat 18/A,9550Herzele | Jobs Posted 2\naceragri.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "df160a8e-fa9a-4f37-8885-3693e3917310",
+        "headingPath": "Acera > Acera > About",
+        "preview": "ACERA is a company focused on digital asset markets, cryptocurrency trading, decentralized finance and financial market research.\nWe combine analytical thinking"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "e915869b-9ab4-458c-8c6e-0da4f303df53",
+        "headingPath": "Acera > Acera",
+        "preview": "Populierestraat 18/A,9550Herzele | Jobs Posted 2\naceragri.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "fee84dab-958e-43a3-8647-0524de0fa8ec",
+        "headingPath": "Acera > Acera > About",
+        "preview": "ACERA is a company focused on digital asset markets, cryptocurrency trading, decentralized finance and financial market research.\nWe combine analytical thinking"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "6232b48f-9ffc-44f6-8765-c1fb5e7361d1",
+        "headingPath": "Acera > Acera > Active Job Listings",
+        "preview": "2 active • Latest post about 2 hours ago\n- All\n- Management and Finance\n- All Other Remote\n- View Company ProfileRemote Market Mentor (Training)NewBoosted listi"
+      }
+    ]
   },
   {
     "id": "q09",
@@ -96,7 +464,44 @@
       "https://weworkremotely.com/company/circleci"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "85f35a9c-3689-41d1-91a1-f92836d03478",
+        "headingPath": "CircleCI",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "8108cbb3-9883-4983-9ec2-9ff260a3cee6",
+        "headingPath": "CircleCI > CircleCI",
+        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "56cb5975-38e7-4671-8760-9e31d55d2adf",
+        "headingPath": "CircleCI > CircleCI > About",
+        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "fdb757d2-91ab-42bc-97f3-5a02143a9793",
+        "headingPath": "CircleCI > CircleCI",
+        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "bfe702e7-dafa-4ef6-a5ac-bd89f2b76096",
+        "headingPath": "CircleCI > CircleCI > About",
+        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "9f1e2129-d691-42a1-93c2-d2c8b261e86c",
+        "headingPath": "CircleCI > CircleCI > Active Job Listings",
+        "preview": "7 active • Latest post 4 days ago\n- All\n- Customer Support\n- Sales and Marketing\n- Full-Stack Programming\n- More\n- View Company ProfileTechnical Success Manager"
+      }
+    ]
   },
   {
     "id": "q10",
@@ -107,7 +512,62 @@
       "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "5c37e084-7465-4e1e-b979-39349a8c7be9",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Details",
+        "preview": "company: Auxilius.ai\nposted: 2026-11-04 13:02:28"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "701e3be8-7f13-4b56-8bfa-7d93c7297389",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java)",
+        "preview": "Auxilius.ai\nMunich\n2026-11-04 13:02:28\nMunich\n2026-11-04 13:02:28\nWe are a high-momentum Munich-based AI startup pairing rapid frontend prototyping and product "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "c2310da0-18be-4752-b111-b4e7524e0f5e",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Why this role matters",
+        "preview": "We are scaling our engineering team past 6+ developers and need an experienced, versatile full-stack builder who excels at frontend craft and rapid design proto"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "5224c005-4ac0-4f56-9bf3-006645229644",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > What you'll own",
+        "preview": "End-to-end feature delivery, rapid UI prototyping, and full-stack development across our core platform.\n- Rapidly prototype, iterate, and refine UI designs in S"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "7fb4fc09-82b3-46ee-9a55-1d4669970d9a",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Your first 90 days",
+        "preview": "- Month 1: Ramp up on our product domain, explore our Storybook setup, and deliver your first rapid UI prototypes and production-ready contributions.\n- Month 2-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "7fc4d243-5873-4de1-9871-e37283e28853",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Who you are",
+        "preview": "- ~7+ years of software engineering experience delivering robust, production-grade applications.\n- Strong product and visual design sensibility with deep hands-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "8a2192fc-d4c8-4578-8bb0-17672d74aa68",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > What you'll get",
+        "preview": "- High autonomy to shape product design, iterate rapidly in Storybook, and influence architecture.\n- Direct collaboration and high trust alongside the CTO and s"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "2a2d22c5-ce97-4538-bc02-be15be607cec",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > This probably isn't for you if...",
+        "preview": "- You prefer pure backend work and dislike hands-on UI design, prototyping in Storybook, or frontend craft.\n- You are looking for a formal technical lead title "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/auxiliusai/senior-full-stack-engineer-java-spring-boot-react-munich-164712",
+        "chunkId": "3a02ba09-7b25-4904-9f46-c2de8f214de9",
+        "headingPath": "Senior Full-Stack Engineer (React / Typescript / Java) > Senior Full-Stack Engineer (React / Typescript / Java) > Let's talk",
+        "preview": "If you are an experienced builder who thrives on fast-paced UI prototyping, modern frontend craft, and robust backend engineering in a flat team, let's talk.\nAp"
+      }
+    ]
   },
   {
     "id": "q11",
@@ -119,7 +579,134 @@
       "https://weworkremotely.com/company/databricks"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "2a1f377b-be93-4d63-a754-40a31f586aaf",
+        "headingPath": "Coinbase",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "c80cc952-42dd-4929-a934-215fe775caf7",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 58\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "924daef6-82c7-4fb6-b4d2-e9702a3428b9",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "c668bf15-abc9-4ac3-9694-80b6cd03f579",
+        "headingPath": "Coinbase > Coinbase",
+        "preview": "TOP 100\nRemote | Jobs Posted 58\ncoinbase.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "fc3e9951-c5b2-493f-9df5-3a2c63f78c17",
+        "headingPath": "Coinbase > About Coinbase",
+        "preview": "Crypto creates economic freedom by ensuring that people can participate fairly in the economy, and Coinbase is on a mission to increase economic freedom for mor"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "0b4a205f-fcfb-43dd-9f47-64c8f21f3a7c",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "58 active • Latest post 3 days ago\n- All\n- Product\n- Full-Stack Programming\n- DevOps and Sysadmin\n- More\n- View Company ProfileSenior Engineering Manager, AI Fo"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "db2c20f8-26b3-4aa2-b689-25d11f4b9078",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileSenior Accountant 8d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileSecurity Engineer, Corporate Securi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "47be0d22-f4e0-4904-a903-cc409862f945",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileProduct Manager II, Advanced Trading 11d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileCounsel, Instit"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "7732efeb-58d2-4987-953e-2d0b4d0c0d4c",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileManager, Tax Information Reporting and Withholding Advisory 14d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "08082479-5be5-4a20-8437-375fa1a4e1ac",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileGroup Product Manager, AI Foundations 18d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileEnterprise Ris"
+      },
+      {
+        "url": "https://weworkremotely.com/company/coinbase",
+        "chunkId": "657b1aa7-c992-4466-a50a-5f7a3919fee6",
+        "headingPath": "Coinbase > About Coinbase > Active Job Listings",
+        "preview": "- View Company ProfileCommunications Generalist 24d Coinbase HQ: Remote Top 100 Full-Time Anywhere in the World\n- View Company ProfileClearing Risk Analyst 24d "
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "3d27bb1c-b71e-4c3e-8129-16c94f0f2506",
+        "headingPath": "Databricks",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "22b762cd-50e8-4702-bf16-b6d1b73706c4",
+        "headingPath": "Databricks > Databricks",
+        "preview": "TOP 100\nRemote - Washington | Jobs Posted 38\ndatabricks.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "d5110033-2220-4a6d-b232-670c42865628",
+        "headingPath": "Databricks > Databricks > About",
+        "preview": "We're sure there's lots more to know about Databricks , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and vi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "4e5a85f2-5f99-4586-95e9-34778875c345",
+        "headingPath": "Databricks > Databricks",
+        "preview": "TOP 100\nRemote - Washington | Jobs Posted 38\ndatabricks.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "61d1d766-6474-44c1-94b4-c56b5340624a",
+        "headingPath": "Databricks > Databricks > About",
+        "preview": "We're sure there's lots more to know about Databricks , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and vi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "981f83d1-19df-44bd-b1cc-2596d2b62fcf",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "38 active • Latest post 3 days ago\n- All\n- Full-Stack Programming\n- Back-End Programming\n- All Other Remote\n- More\n- View Company ProfileSenior Forward Deployed"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "ed0d858a-786e-4a0e-94c6-f672408ad1b6",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileSolutions Architect - Manufacturing 13d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- View Company ProfileE"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "0dcc3040-d8a0-4228-b3d8-71f6de415f52",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileSenior Staff Security Assurance Engineer - Public Sector 16d Databricks HQ: Remote - Washington Top 100 Full-Time 🇺🇸 United States of Am"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "12b51d1a-5115-4b97-aaf1-1a6816628fc4",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileLakebase Associate Director Specialist-MFG 20d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- View Company P"
+      },
+      {
+        "url": "https://weworkremotely.com/company/databricks",
+        "chunkId": "ddd9cdfd-ac1b-4845-b402-eef21362bc59",
+        "headingPath": "Databricks > Databricks > Active Job Listings",
+        "preview": "- View Company ProfileAccounting Manager, Accounts Receivable 26d Databricks HQ: Remote - Washington Top 100 Full-Time Anywhere in the World\n- View Company Prof"
+      }
+    ]
   },
   {
     "id": "q12",
@@ -131,7 +718,80 @@
       "https://weworkremotely.com/company/circleci"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "fbe93aa4-d045-45d9-a114-66a348ec75de",
+        "headingPath": "Acera",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "b8ca5dfe-f84a-4d60-bd89-ba70907342ca",
+        "headingPath": "Acera > Acera",
+        "preview": "Populierestraat 18/A,9550Herzele | Jobs Posted 2\naceragri.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "df160a8e-fa9a-4f37-8885-3693e3917310",
+        "headingPath": "Acera > Acera > About",
+        "preview": "ACERA is a company focused on digital asset markets, cryptocurrency trading, decentralized finance and financial market research.\nWe combine analytical thinking"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "e915869b-9ab4-458c-8c6e-0da4f303df53",
+        "headingPath": "Acera > Acera",
+        "preview": "Populierestraat 18/A,9550Herzele | Jobs Posted 2\naceragri.com"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "fee84dab-958e-43a3-8647-0524de0fa8ec",
+        "headingPath": "Acera > Acera > About",
+        "preview": "ACERA is a company focused on digital asset markets, cryptocurrency trading, decentralized finance and financial market research.\nWe combine analytical thinking"
+      },
+      {
+        "url": "https://weworkremotely.com/company/acera",
+        "chunkId": "6232b48f-9ffc-44f6-8765-c1fb5e7361d1",
+        "headingPath": "Acera > Acera > Active Job Listings",
+        "preview": "2 active • Latest post about 2 hours ago\n- All\n- Management and Finance\n- All Other Remote\n- View Company ProfileRemote Market Mentor (Training)NewBoosted listi"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "85f35a9c-3689-41d1-91a1-f92836d03478",
+        "headingPath": "CircleCI",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "8108cbb3-9883-4983-9ec2-9ff260a3cee6",
+        "headingPath": "CircleCI > CircleCI",
+        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "56cb5975-38e7-4671-8760-9e31d55d2adf",
+        "headingPath": "CircleCI > CircleCI > About",
+        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "fdb757d2-91ab-42bc-97f3-5a02143a9793",
+        "headingPath": "CircleCI > CircleCI",
+        "preview": "San Francisco | Jobs Posted 7\ncircleci.com/about"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "bfe702e7-dafa-4ef6-a5ac-bd89f2b76096",
+        "headingPath": "CircleCI > CircleCI > About",
+        "preview": "About CircleCI CircleCI is the world’s largest shared continuous integration and continuous delivery (CI/CD) platform, and the central hub where code moves from"
+      },
+      {
+        "url": "https://weworkremotely.com/company/circleci",
+        "chunkId": "9f1e2129-d691-42a1-93c2-d2c8b261e86c",
+        "headingPath": "CircleCI > CircleCI > Active Job Listings",
+        "preview": "7 active • Latest post 4 days ago\n- All\n- Customer Support\n- Sales and Marketing\n- Full-Stack Programming\n- More\n- View Company ProfileTechnical Success Manager"
+      }
+    ]
   },
   {
     "id": "q13",
@@ -143,7 +803,140 @@
       "https://weworkremotely.com/company/gitlab"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "f921a299-1d29-4dd7-8a17-446c51db0325",
+        "headingPath": "Formidable",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "eeeaf8c6-7204-4eb9-9216-6e6fa94e9684",
+        "headingPath": "Formidable > Formidable",
+        "preview": "New York, United States | Jobs Posted 2\nwww.formidable.services"
+      },
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "b6de4e05-209b-4787-8327-802a5ff37396",
+        "headingPath": "Formidable > Formidable > About",
+        "preview": "Formidable is an executive search firm and talent consultancy serving clients in the following sectors: built environment & urban development, democracy reform "
+      },
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "d3e58798-a6e9-44db-9cae-7504fc1f15cf",
+        "headingPath": "Formidable > Formidable",
+        "preview": "New York, United States | Jobs Posted 2\nwww.formidable.services"
+      },
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "0045fcbf-7816-4558-9e10-408a6ca6d608",
+        "headingPath": "Formidable > Formidable > About",
+        "preview": "Formidable is an executive search firm and talent consultancy serving clients in the following sectors: built environment & urban development, democracy reform "
+      },
+      {
+        "url": "https://weworkremotely.com/company/formidable",
+        "chunkId": "13df4f87-6cdb-4ff9-9928-a4d9fa2ebf3b",
+        "headingPath": "Formidable > Formidable > Active Job Listings",
+        "preview": "2 active • Latest post 7 days ago\n- All\n- All Other Remote\n- Sales and Marketing\n- View Company ProfileGeneral Counsel 7d Formidable HQ: New York, United States"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "8a2ea65d-66a4-48d9-ae7a-e4f75588926a",
+        "headingPath": "GitLab",
+        "preview": "×\nBack to all jobs"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "136e2d4e-2306-4905-90a9-44565c933d83",
+        "headingPath": "GitLab > GitLab",
+        "preview": "TOP 100\nRemote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, United Kingdom | Jobs Posted 59"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "fa20eb76-d7df-48e4-9dd9-0e33a430ecfe",
+        "headingPath": "GitLab > GitLab > About",
+        "preview": "We're sure there's lots more to know about GitLab , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "2bbfa91c-9b2c-4112-9b20-51f6b963da1f",
+        "headingPath": "GitLab > GitLab",
+        "preview": "TOP 100\nRemote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, United Kingdom | Jobs Posted 59"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "156bca3b-5629-4bf3-b30f-caed4d267226",
+        "headingPath": "GitLab > GitLab > About",
+        "preview": "We're sure there's lots more to know about GitLab , but we don't have all the info at the moment.\nBe sure to take a look at their job postings below, and visit "
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "088cedab-7aa0-4664-b3b8-6f75effe459e",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "59 active • Latest post 3 days ago\n- All\n- Back-End Programming\n- Full-Stack Programming\n- All Other Remote\n- More\n- View Company ProfileIntermediate Backend En"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "a3c6a355-560f-4b56-8a48-f5d08402e333",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileFullstack Engineer (Typescript), AI Engineering: Duo Client SDK 5d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Ita"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "ea0c0b73-f6a4-43be-9470-3e17d64e1738",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileEnterprise Account Executive - South Korea 8d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Re"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "9429660e-a60c-4c09-8646-fe2ac0272b81",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileDirector of Engineering, Database Excellence 11d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain;"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "4f0dc20b-1d04-4959-92fa-724efa2008cc",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileData Scientist, Enterprise Analytics 13d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote,"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "878e0cf2-bd4b-4213-90e0-a1aaeb98c94d",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileCandidate Experience Specialist, Contractor (EMEA) 16d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, "
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "0c810724-208a-4d3a-a113-94a9d301f9e3",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileCommercial Account Executive - Mid-Market, East 18d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spa"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "e47bb52b-ba15-4bdd-8eb2-1fd833557347",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileBusiness Development Representative, Australia 21d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spai"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "ab912f61-ad83-4bb9-8bfb-64b71a0f44b2",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileBusiness Development Representative 23d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, "
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "0c9e56b4-c669-4d1a-b46e-8705bc2c5011",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileBackend Engineer (Python),AI Engineering: Agent Foundations 25d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy;"
+      },
+      {
+        "url": "https://weworkremotely.com/company/gitlab",
+        "chunkId": "ec88c1a6-3cd9-40f8-8ece-0f683641cb62",
+        "headingPath": "GitLab > GitLab > Active Job Listings",
+        "preview": "- View Company ProfileSr. Manager, Support Engineering (Public Sector) 26d GitLab HQ: Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Sp"
+      }
+    ]
   },
   {
     "id": "q14",
@@ -155,7 +948,92 @@
       "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "chunkId": "4b57534c-afa5-4e00-841d-0dc69d2565e0",
+        "headingPath": "Staff Data Scientist > Details",
+        "preview": "company: Almedia\nposted: 2026-11-28 16:40:13"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "chunkId": "f26404e8-6494-4315-8d63-a7fbe4edbafc",
+        "headingPath": "Staff Data Scientist > Staff Data Scientist",
+        "preview": "Almedia\nBerlin\n100.000 - 160.000 €\n2026-11-28 16:40:13\n100.000 - 160.000 €\nBerlin\n2026-11-28 16:40:13\nOur bar is high, and this is the best place for ambitious "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "chunkId": "a651a724-2775-42bb-9a96-ed98246ab8fa",
+        "headingPath": "Staff Data Scientist > Staff Data Scientist",
+        "preview": "- Measurement strategy. Design causal frameworks that reveal unit economics, attribution, and intervention impact. Own the gold standard documentation so others"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/almedia/staff-data-scientist-berlin-499659",
+        "chunkId": "fdd164e7-b280-44bc-8ecb-cc32ad4d20c9",
+        "headingPath": "Staff Data Scientist > Staff Data Scientist",
+        "preview": "- Production maturity. Built and deployed models in product environments (Gaming, AdTech, user incentive systems preferred). You own metrics, monitoring, and de"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "adc81ef9-0b27-4551-8b61-efd2e67ce390",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Details",
+        "preview": "company: Build\nposted: 2026-12-14 10:40:28"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "958fd55c-59b1-483a-b550-f13eb335c7c0",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery",
+        "preview": "Build\nRemote\n150.000 - 200.000 $\n2026-12-14 10:40:28\n150.000 - 200.000 $\nRemote\n2026-12-14 10:40:28"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "06ec6911-db52-467f-beb7-fa08d27d918f",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > ABOUT BUILD",
+        "preview": "We help owners get infrastructure built faster than anyone else.\nExperienced development teams, running on our own technology stack and proprietary data, take p"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "ef74739b-8096-4287-a459-60bb82fdec09",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > ABOUT THE ROLE",
+        "preview": "Because one team runs the whole project, design, engineering and delivery sit inside Build alongside our technology, not in a separate firm the owner has to man"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "ab6a6e1e-1cfb-4fd9-ac56-997184d24e34",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > WHAT YOU WILL OWN",
+        "preview": "- The engineering quality on the programs Build runs: reviewing and producing design deliverables across electrical, mechanical and civil scopes, and catching t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "6e480787-7492-438d-890c-74dd54eb6cc8",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > WHAT WE'RE LOOKING FOR",
+        "preview": "- Multidisciplinary engineering depth. You have real experience across more than one of electrical and power, mechanical and MEP, and civil and site engineering"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "73d94ac2-29cb-489d-9b51-22dba96b0693",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > STRONG PLUSES",
+        "preview": "- Data center delivery, especially hyperscale or colocation projects taken through construction and commissioning.\n- A Professional Engineer (PE) license, or pr"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "44ad7b10-25e4-4f8d-9d0d-0826ec2c40a7",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > WHAT THIS IS NOT",
+        "preview": "- Not a software engineering job. You are an engineer of the built world.\n- Not a pure project management or reporting role. You own technical outcomes.\n- Not a"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "cf9d2f9b-fb23-4e75-8387-bb63a32128f8",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > HOW TO WIN AT BUILD",
+        "preview": "Growing Build requires a radically different approach to company building.\nAs a company we are focused on one outcome: winning.\nThat means we move fast, work wi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-engineer-epc-project-delivery-50168",
+        "chunkId": "4ccaaccc-8682-42ec-8f0d-f522497bde77",
+        "headingPath": "Senior Engineer, EPC & Project Delivery > Senior Engineer, EPC & Project Delivery > WHAT WE OFFER",
+        "preview": "Radical autonomy, real ownership: High standards.\nMinimal bureaucracy.\nYou own problems end to end, choose how the work gets done, and are accountable for excep"
+      }
+    ]
   },
   {
     "id": "q15",
@@ -167,7 +1045,80 @@
       "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "3a0ca994-a647-4751-b989-507793cac478",
+        "headingPath": "Trading Manager > Details",
+        "preview": "company: Andercore\nposted: 2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "c9c6a340-b710-4ae7-8dad-a14a919654f2",
+        "headingPath": "Trading Manager > Trading Manager",
+        "preview": "Andercore\nBerlin\n70.000 - 90.000 €\n2026-11-09 10:40:14\n70.000 - 90.000 €\nBerlin\n2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "040b8442-b357-49a3-9f35-04f914e51446",
+        "headingPath": "Trading Manager > Trading Manager > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "7b555de1-2ae1-49fa-ade0-d00f70320c1b",
+        "headingPath": "Trading Manager > Trading Manager > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "965ba16b-04a6-41c3-8043-98969e697eae",
+        "headingPath": "Trading Manager > Trading Manager > What You Will Do",
+        "preview": "- Make deals: negotiate prices, contracts and work closely with our Sales team to identify and seize market opportunities.\n- Establish and maintain internationa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "2bbe29b9-e0ca-4db7-b488-695cbefd7517",
+        "headingPath": "Trading Manager > Trading Manager > What You Will Do",
+        "preview": "- Self-employment, your own business or a side hustle is very welcome. We look for people who drive commercial value, understand trade and know how to create re"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "08da67e0-3560-491c-9df4-48f2a883f8c4",
+        "headingPath": "Trading Manager > Trading Manager > What’s In It for You",
+        "preview": "- Real ownership from day one - shape operational processes in a fast-scaling, AI-first company.\n- Learn from the best - work directly with senior operators, in"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/trading-manager-berlin-274671",
+        "chunkId": "7e2cfa97-8a68-4d2b-960c-0f711c05e7bc",
+        "headingPath": "Trading Manager > Trading Manager > Why Join",
+        "preview": "You’ll be joining a company that’s not only transforming a global industry but doing so with the speed, precision, and intelligence of AI.Here, you won’t just m"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "chunkId": "c64a7770-3128-4573-a594-593aa9004eb6",
+        "headingPath": "Head of DevOps | Global Operations & Automation - Remote > Details",
+        "preview": "company: OnTarget Communications\nposted: 2026-12-15 13:20:10"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "chunkId": "f28355cf-43ef-4667-b0e0-262125514ebe",
+        "headingPath": "Head of DevOps | Global Operations & Automation - Remote > Head of DevOps | Global Operations & Automation - Remote",
+        "preview": "OnTarget Communications\nBerlin\n2026-12-15 13:20:10\nBerlin\n2026-12-15 13:20:10\nFinancial markets and trading background essential\nFull-Time | Permanent Position|"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "chunkId": "c513a1f0-e66f-4697-b316-b1264e163dbd",
+        "headingPath": "Head of DevOps | Global Operations & Automation - Remote > Head of DevOps | Global Operations & Automation - Remote",
+        "preview": "- Strong Linux administration skills and experience with large-scale, on-premises infrastructure.\n- Proficiency in Git, SVN, scripting (preferably Python), and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/ontarget-communications/head-of-devops-global-operations-automation-remote-berlin-353837",
+        "chunkId": "bf98e541-fedf-4dd0-8136-f0ab337313b9",
+        "headingPath": "Head of DevOps | Global Operations & Automation - Remote > Head of DevOps | Global Operations & Automation - Remote",
+        "preview": "If you are an experienced DevOps leader with a passion for automation, operational excellence, and building high-performing teams, we'd love to hear from you.\nA"
+      }
+    ]
   },
   {
     "id": "q16",
@@ -179,7 +1130,98 @@
       "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "84f5aa11-4610-4725-bbf2-f7e5be01244a",
+        "headingPath": "Procurement Account Executive > Details",
+        "preview": "company: Andercore\nposted: 2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "905f2311-5db4-40da-aada-812961176472",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive",
+        "preview": "Andercore\nBerlin\n70.000 - 90.000 €\n2026-11-09 10:40:14\n70.000 - 90.000 €\nBerlin\n2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "7fbfd1d6-bb11-4b51-8bf6-9a75c73f1884",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "cf685b51-fc41-4054-94f4-840ade07685c",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "b205f23c-9e9d-41a4-85ce-617c8658328e",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What You Will Do",
+        "preview": "- Make deals: negotiate prices, contracts and work closely with our Sales team to identify and seize market opportunities.\n- Establish and maintain internationa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "0133a78c-c774-4c3e-9702-c0a0b7b83e36",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What You Will Do",
+        "preview": "- Self-employment, your own business or a side hustle is very welcome. We look for people who drive commercial value, understand trade and know how to create re"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "90eab759-06d6-4e91-b248-2af8df256e33",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What’s In It for You",
+        "preview": "- Real ownership from day one - shape operational processes in a fast-scaling, AI-first company.\n- Learn from the best - work directly with senior operators, in"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "781f678e-3629-4926-b6d8-3f79c9df4d43",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > Why Join",
+        "preview": "You’ll be joining a company that’s not only transforming a global industry but doing so with the speed, precision, and intelligence of AI.Here, you won’t just m"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "c7ab6c78-3a34-4e1e-923f-135838f51e2a",
+        "headingPath": "Global Client Lead > Details",
+        "preview": "company: Jellyfish\nposted: 2026-12-03 22:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "e85ef835-1987-407d-8f43-c87426571853",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "Jellyfish\nHamburg\n130.000 - 150.000 €\n2026-12-03 22:40:16\n130.000 - 150.000 €\nHamburg\n2026-12-03 22:40:16\nAt Jellyfish, we believe in the power of diverse persp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "c5c6b4bd-9c6a-49fe-89d1-53096652d80d",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "Following the successful development of our implementation proposition for Beiersdorf, the focus now is on a long-term global partnership that combines creativi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "d553ea37-6b11-4a18-80b5-c6df9a37a79b",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- Scopes of work and commercial terms, agreed with Finance and the client's Procurement team\nYOU SUPPORT\n- Group capability teams as they bring their expertise "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "798c5c2c-169a-4900-87ac-72f18dc7fce5",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- Growing large, multi-market client accounts with a track record of revenue and profit growth on large, multi-market accounts.\n- Building trusted relationships"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "d6f98139-3f72-4301-a750-b3574239ecf1",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- The teams behind the Group's proprietary AI tools, including Pencil, Pencil Pro, Share of Model and Brandtech Brain\n- Finance, on scopes of work and commercia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "e03da8cc-c843-45a4-90b1-ac73b2edf382",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "If you want to join our collaborative team, we invite you to apply today with your resume in English.\nAdditional Information\nJoin Jellyfish and experience a wor"
+      }
+    ]
   },
   {
     "id": "q17",
@@ -191,7 +1233,62 @@
       "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "chunkId": "93de46c2-c8dd-4662-923c-562b251670b2",
+        "headingPath": "Senior Network Engineer > Details",
+        "preview": "company: Companion Group Ltd\nposted: 2026-12-02 16:31:37"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "chunkId": "5c70b348-0c48-413b-8993-a76772b817b7",
+        "headingPath": "Senior Network Engineer > Senior Network Engineer",
+        "preview": "Companion Group Ltd\nRemote\n60.000 - 70.000 €\n2026-12-02 16:31:37\n60.000 - 70.000 €\nRemote\n2026-12-02 16:31:37\nCompanion Group is a AAA co-development gaming stu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "chunkId": "21d35b4c-1151-496c-afa3-b5ac3642656c",
+        "headingPath": "Senior Network Engineer > Senior Network Engineer",
+        "preview": "- Produce elegant, efficient, and maintainable C++ code\n- Develop robust solutions for player synchronization, matchmaking, and latency management.\n- Work close"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-network-engineer-231816",
+        "chunkId": "ba9f0ddf-9ee9-4969-aba9-40d2e0f5a169",
+        "headingPath": "Senior Network Engineer > Senior Network Engineer",
+        "preview": "- Deep understanding of the client-server model, the listen-server architecture, the peer-to-peer architecture, and distributed architectures in general.\nWhat m"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740",
+        "chunkId": "5a1b9a1d-5c15-4b9b-a4ee-b0c430800e69",
+        "headingPath": "Senior UI Engineer > Details",
+        "preview": "company: Companion Group Ltd\nposted: 2026-12-02 16:31:37"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740",
+        "chunkId": "1eb1c585-b67f-4e95-b89e-cb49a9b9c452",
+        "headingPath": "Senior UI Engineer > Senior UI Engineer",
+        "preview": "Companion Group Ltd\nRemote\n2026-12-02 16:31:37\nRemote\n2026-12-02 16:31:37\nCompanion Group is a AAA co-development gaming studio with a globally distributed and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740",
+        "chunkId": "6ab1ad0d-e565-489f-9fe5-1ff7255363a4",
+        "headingPath": "Senior UI Engineer > Senior UI Engineer",
+        "preview": "Your expertise will drive the frontend tech stack, ensuring players enjoy a flawless and immersive user experience.\n- Architect & Implement: Design, develop, an"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740",
+        "chunkId": "98785eb2-3854-4d5c-a62f-49f7749b6673",
+        "headingPath": "Senior UI Engineer > Senior UI Engineer > Qualifications & Technical Skills",
+        "preview": "- Experience: 6+ years of professional game development experience, with a heavy focus on UI engineering.\n- Engine Expertise: 4+ years of deep experience workin"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/companion-group-ltd/remote-senior-ui-engineer-240740",
+        "chunkId": "bd0f558b-90fd-4810-8ae3-32af20477e47",
+        "headingPath": "Senior UI Engineer > Senior UI Engineer > What Makes You Stand Out",
+        "preview": "- Experience utilizing Unreal’s Gameplay Abilities System (GAS) to drive UI visual feedback (cooldowns, status effects, attribute bars).\n- Advanced experience w"
+      }
+    ]
   },
   {
     "id": "q18",
@@ -203,7 +1300,116 @@
       "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "f800f1bc-2969-4159-9da9-0cf5becebdb5",
+        "headingPath": "AI Native Account Executive, Compute > Details",
+        "preview": "company: Fal Ai\nposted: 2026-12-10 07:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "26e87ebf-70c5-4c23-8f70-49130f5c0744",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute",
+        "preview": "Fal Ai\nRemote\n250.000 - 325.000 $\n2026-12-10 07:40:14\n250.000 - 325.000 $\nRemote\n2026-12-10 07:40:14\nfal is the generative media ecosystem powering the next gen"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "b12803a2-3a5c-4da8-af8e-7683afe804a5",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > About the Role",
+        "preview": "As an Account Executive on our Compute team, you'll own new-logo acquisition across AI-native startups and neolabs.\nYou'll sell fal's full compute offering: ded"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "c0acaa0c-a629-4a33-ad1e-4bd7dbfe7e63",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > What You'll Do",
+        "preview": "Build and own your pipeline\n- Own all net-new logo acquisition across a defined set of AI-native startups, neolabs and research-driven model builders.\n- Build p"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "19efe91c-57db-46c7-a9af-9783943ee962",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > What You'll Do",
+        "preview": "- Design commercial agreements that fit how fast-growing AI companies actually operate: reserved clusters, on-demand and burst capacity, prepaid commitments, an"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "59b94019-e53a-4059-b24c-a7fc2a48df52",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > Qualifications/Nice to Have:",
+        "preview": "- 5+ years of full-cycle B2B sales experience, with a consistent record of meeting or beating quota in a closing role.\n- 2+ years selling cloud infrastructure, "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "949f62ac-10b1-4597-8d51-b02cbf4215ad",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > Qualifications/Nice to Have:",
+        "preview": "- Existing relationships across the AI startup, research and venture capital ecosystem\n- Experience with usage- or consumption-based business models\n- A track r"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "dd765107-2e75-45a7-81ec-aa8e6220ef41",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > Qualifications/Nice to Have: > What we offer at fal",
+        "preview": "- Interesting and challenging work\n- A lot of learning and growth opportunities\n- We offer visa sponsorship and will help you relocate to San Francisco.\n- Healt"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-ai-native-account-executive-compute-457685",
+        "chunkId": "b36bfa68-c456-47eb-be5d-3b38f1f3b2f2",
+        "headingPath": "AI Native Account Executive, Compute > AI Native Account Executive, Compute > Qualifications/Nice to Have: > Compensation",
+        "preview": "- $250,000- $325,000 + equity + comprehensive benefits package\nU.S.\nEQUAL EMPLOYMENT OPPORTUNITY INFORMATION:\nfal provides equal employment opportunities to app"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "adc5e0e1-6bc9-4062-97e1-5b72b976ee0f",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Details",
+        "preview": "company: Fal Ai\nposted: 2026-12-05 01:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "0641799a-4f96-4d9b-a002-555869327946",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events",
+        "preview": "Fal Ai\nRemote\n2026-12-05 01:40:16\nRemote\n2026-12-05 01:40:16\nfal is the generative media ecosystem powering the next generation of AI products.\nWe build the inf"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "d57314cc-7d4d-4896-b7c0-ab41228e3451",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role:",
+        "preview": "fal is looking for a Experiential & Partner Events event marketing professional to shape how fal shows up in the world through high-impact brand experiences, st"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "72c58483-9a4b-493a-8880-3f771f401838",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role:",
+        "preview": "Internal partners should understand how to engage the function, leadership should have a clear view of performance and investment priorities, and fal’s most imp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "b472d114-14e7-4917-8b75-26333cc882f2",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role: > What you’ll do",
+        "preview": "- Own the strategy and execution of a portfolio of bespoke experiential and partner programs, including custom activations at major third-party conferences, ent"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "c955421d-5ee2-41fa-a8f8-442e567201e0",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role: > What you’ll do",
+        "preview": "- Own program budgets, timelines, contracts, run-of-shows, staffing plans, safety and contingency planning, and executive reporting.\n- Design experiences for im"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "f9697350-55f9-47e9-b299-7569addc74d9",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role: > Qualifications/Nice-to-haves",
+        "preview": "- 8+ years of experience in experiential marketing, brand experience, event marketing, agency account leadership, integrated marketing, or a related field.\n- A "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "9a5bcc52-fdbe-4fb7-8da0-c9b2df954da0",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role: > Qualifications/Nice-to-haves",
+        "preview": "- Experience in AI, developer tools, creative technology, media and entertainment, or another high-growth technology category.\n- Experience with entertainment, "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/fal-ai/remote-event-marketing-lead-experiential-partner-events-456831",
+        "chunkId": "9972774c-47b2-4be7-b52c-59d47179fb43",
+        "headingPath": "Event Marketing Lead, Experiential & Partner Events > Event Marketing Lead, Experiential & Partner Events > About this role: > What we offer at fal",
+        "preview": "- Interesting and challenging work\n- A lot of learning and growth opportunities\n- We offer visa sponsorship and will help you relocate to San Francisco.\n- Healt"
+      }
+    ]
   },
   {
     "id": "q19",
@@ -215,7 +1421,86 @@
       "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "8ededeb8-7262-433b-87ee-9598d7358bad",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Details",
+        "preview": "company: Roompricegenie\nposted: 2026-11-17 10:40:13"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "a2296f43-2c87-420e-b924-8e5a0bff2867",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d)",
+        "preview": "Roompricegenie\nHeilbronn\n70.000 - 90.000 €\n2026-11-17 10:40:13\n70.000 - 90.000 €\nHeilbronn\n2026-11-17 10:40:13\nAbout RoomPriceGenie ✨🧞‍♂️\nFounded in 2017, Room"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "96250e5c-f292-481d-9121-942d567dbed8",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d) > Your Role",
+        "preview": "As a Senior Fullstack Engineer at RoomPriceGenie, you’ll build the user-facing experiences that hoteliers rely on every day to drive activation, engagement and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "cbe11f81-6a0c-4ac0-a965-62467b22a215",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d) > What You’ll Do",
+        "preview": "- Design, build and maintain high-quality, scalable frontend applications with React and TypeScript.\n- Own user-facing features end to end, from UX implementati"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "9e54f66d-24f6-4854-a594-057e60798742",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d) > Your Profile",
+        "preview": "- Strong professional experience as a Senior Software Engineer with a focus on frontend development\n- Advanced proficiency in React and TypeScript (or similar m"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "f89859ef-79e8-4bc1-8e2c-13d3356d74fb",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d) > Nice to Have",
+        "preview": "- Experience in product-driven SaaS environments\n- Design systems, component libraries and frontend scalability patterns\n- Product analytics and experimentation"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-senior-fullstack-engineer-341397",
+        "chunkId": "896a95a6-f0eb-44ce-9b4d-237e2cc54f39",
+        "headingPath": "Remote Senior Fullstack Engineer (m/f/d) > Remote Senior Fullstack Engineer (m/f/d) > Nice to Have",
+        "preview": "- Epic Team Gatherings: Every year, we bring our global crew together 🌎 for a week of networking, brainstorming, and fun. 🎉 Plus, enjoy regular hangouts in ou"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "92c0ae80-abad-456d-9c5e-4add07ad914b",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Details",
+        "preview": "company: Roompricegenie\nposted: 2026-12-08 10:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "47e3052a-d543-41f5-b732-ba0add699493",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Remote Sales Development Representative Germany (m/f/d)",
+        "preview": "Roompricegenie\nHeilbronn\n35.000 - 45.000 €\n2026-12-08 10:40:16\n35.000 - 45.000 €\nHeilbronn\n2026-12-08 10:40:16\nAbout RoomPriceGenie ✨🧞‍♂️\nFounded in 2017, Room"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "fe14bc41-6263-4b1a-a0cc-ece5cac92c27",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Remote Sales Development Representative Germany (m/f/d)",
+        "preview": "At RoomPriceGenie, we're on a mission to help hotels boost revenue and simplify their operations.\nOur young, dynamic team is spread across Europe, with offices "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "9bc312d0-59c3-48a1-ae6f-474482ce32d1",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Remote Sales Development Representative Germany (m/f/d)",
+        "preview": "- Shape the future: Influence how our young startup develops by trying out your own approaches and contributing innovative ideas.\nYour profile\n- C2-level German"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "4e394090-439d-41a0-9604-769785b6c71e",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Remote Sales Development Representative Germany (m/f/d)",
+        "preview": "At RoomPriceGenie, we don’t just offer jobs; we offer an adventure! 🚀 Join us in an exciting startup atmosphere where you can grow your career while changing t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/roompricegenie/remote-sales-development-representative-germany-491258",
+        "chunkId": "689bbdbd-9e76-4e84-8807-23ce9b735540",
+        "headingPath": "Remote Sales Development Representative Germany (m/f/d) > Remote Sales Development Representative Germany (m/f/d)",
+        "preview": "- 5 Years? 5 Weeks! Stick with us, and we’ll reward your loyalty. After five years, you’ll earn an incredible five weeks of bonus vacation time 🏖️ to recharge "
+      }
+    ]
   },
   {
     "id": "q20",
@@ -227,7 +1512,164 @@
       "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "513b8b66-f361-4539-9e16-f7c9f2dee089",
+        "headingPath": "Staff Applied AI Scientist > Details",
+        "preview": "company: Taskray\nposted: 2026-12-15 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "2f286132-6adc-45c6-b9e0-3cc8ec9c2837",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist",
+        "preview": "Taskray\nRemote\n190.000 - 240.000 $\n2026-12-15 13:40:15\n190.000 - 240.000 $\nRemote\n2026-12-15 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "6b9668e6-acf7-4663-acd1-706ff64d240a",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > About Us",
+        "preview": "TaskRay, Cloud Coach, and JustOn help companies deliver every customer commitment, from signed deal to realized value.\nIn November 2026, Main Capital Partners i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "7c260608-8c30-4c4b-8f71-84495f30f12e",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > The Role",
+        "preview": "We are hiring a Staff Applied AI Scientist to lead the technical design of TaskRay's AI platform.\nThis role sits at the center of our next 18 months: an off-pla"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "e2dd15bc-e9ae-47dd-8e24-8773db108966",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > What You'll Do > Architecture and Technical Strategy",
+        "preview": "- Own the architecture of TaskRay's off-platform AI tier, including the contracts that connect it to our Salesforce-native core\n- Make and defend build versus b"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "f0cd1663-9a91-4a4c-b326-b38fd70f4ab3",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > What You'll Do > Agent and AI Systems",
+        "preview": "- Design and build production agent systems for onboarding workflows: task generation, status synthesis, customer-facing chat, and agentic execution of implemen"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "02e0a409-8c82-4c39-8d00-cb67ddb4ca45",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > What You'll Do > Forward-Deployed Engagements",
+        "preview": "- Embed with design partner customers (3-5 in the first phase) to discover repeatable workflow patterns worth productizing\n- Lead the technical scoping for desi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "a7890d91-a90d-4633-b541-4b91ba432ed8",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > What You'll Do > Engineering Leadership and Standards",
+        "preview": "- Establish TaskRay's engineering standards for AI feature development: prompt iteration, eval-driven workflows, agent observability, cost and latency budgets, "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "d4c324e7-45f2-44d9-85a5-6c5903138a5f",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > What You Bring to the Table",
+        "preview": "- 4+ years of professional software or AI engineering experience\n- Masters or PhD in computational or engineering discipline\n- Demonstrated thought leadership i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "d517d524-ee68-45c8-97e6-9566291b09d3",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > Location",
+        "preview": "This position is remote (U.S. only).\nWhile TaskRay has a physical office in the Denver area, we also have team members located across the United States.\nFor emp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "b34a1e4a-1750-4c9f-86bd-bae85eb7db87",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > Compensation",
+        "preview": "Cash compensation for this role is commensurate with experience.\nThe estimated salary range is between $190,000-240,000 per year.\nThis position is also eligible"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "20543997-b979-43b3-b510-3d3054e7e13d",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > We Value Diversity",
+        "preview": "TaskRay is an inclusive culture embracing the value of a diverse workforce in all roles, at all levels of the organization.\nWe work to give all qualified applic"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-staff-applied-ai-scientist-449442",
+        "chunkId": "d2bcafb0-1b41-401a-a92c-962dc1bbcd64",
+        "headingPath": "Staff Applied AI Scientist > Staff Applied AI Scientist > We Value Diversity > Application Deadline",
+        "preview": "This position will be posted through December 18, 2026 and may be extended until the role is filled.\nCompensation: $190K – $240K • Offers Bonus\n- • Estimated Ba"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "9d6f51d1-8a7f-494e-b915-6a47845dffe8",
+        "headingPath": "Director of Product > Details",
+        "preview": "company: Taskray\nposted: 2026-12-15 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "915df05e-9d87-4468-9410-9feb765ed0e3",
+        "headingPath": "Director of Product > Director of Product",
+        "preview": "Taskray\nRemote\n190.000 - 220.000 $\n2026-12-15 13:40:15\n190.000 - 220.000 $\nRemote\n2026-12-15 13:40:15"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "dc612050-cf22-42a7-8212-e2acc15779e1",
+        "headingPath": "Director of Product > Director of Product > About Us",
+        "preview": "TaskRay, Cloud Coach, and JustOn help companies deliver every customer commitment, from signed deal to realized value.\nIn November 2026, Main Capital Partners i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "ff789562-9dd8-41a2-bb8a-79063ff3aed5",
+        "headingPath": "Director of Product > Director of Product > The Role",
+        "preview": "TaskRay helps the world’s biggest enterprises accelerate onboarding and revenue with AI-driven project management.\nWe’re building agents that take on the task l"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "5ad9fba6-b2bc-44b5-abfc-6db1b5c21167",
+        "headingPath": "Director of Product > Director of Product > What You'll Do",
+        "preview": "Build and lead an AI native product team\n- Lead, coach, and grow a cross functional team of product managers, product owners, and designers who are fluent in AI"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "d52a3039-de11-415a-a663-9b47b8b440fa",
+        "headingPath": "Director of Product > Director of Product > What You'll Do",
+        "preview": "Run the product process\n- Take ideas from working prototype and PRD through leadership review, architecture, and handoff to engineering.\n- Work daily with the e"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "f275a362-e60b-4a75-93ee-fa45af8091e9",
+        "headingPath": "Director of Product > Director of Product > What You Bring to the Table > Requirements",
+        "preview": "- 4+ years of product management in B2B SaaS, with complex, workflow products sold to enterprise customers.\n- Has led product direction across a team, formally "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "7b0c1015-a430-4617-8641-3cedd26cf899",
+        "headingPath": "Director of Product > Director of Product > What You Bring to the Table > Preferred",
+        "preview": "- Built agent products: MCP, AI workflows, multiagent systems\n- AI products for regulated industries, where trust, permissions, and auditability decide the deal"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "914eef12-35ea-4a89-af78-86282415d88e",
+        "headingPath": "Director of Product > Director of Product > Why Join",
+        "preview": "- Impact: TaskRay has a massive opportunity to reinvent how modern enterprises onboard and serve their customers using AI. This role owns the end-to-end innovat"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "56d4b1ed-0201-48de-b89a-ce0a4366d437",
+        "headingPath": "Director of Product > Director of Product > Location",
+        "preview": "This position is remote (U.S. only).\nWhile TaskRay has a physical office in the Denver area, we also have team members located across the United States.\nFor emp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "ceaeb04e-99b7-4fb5-af98-bf256ac7e534",
+        "headingPath": "Director of Product > Director of Product > Compensation",
+        "preview": "Cash compensation for this role is commensurate with experience.\nThe estimated salary range is between $190,000-220,000 per year.\nThis position is also eligible"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "aa96cab4-f916-4627-a641-ca946190ac90",
+        "headingPath": "Director of Product > Director of Product > We Value Diversity",
+        "preview": "TaskRay is an inclusive culture embracing the value of a diverse workforce in all roles, at all levels of the organization.\nWe work to give all qualified applic"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/taskray/remote-director-of-product-76937",
+        "chunkId": "111b0672-1dc5-4b04-9ca8-a7b3211adb46",
+        "headingPath": "Director of Product > Director of Product > We Value Diversity > Application Deadline",
+        "preview": "This position will be posted through December 18, 2026 and may be extended until the role is filled.\nCompensation: $190K – $220K • Offers Bonus\n- • Estimated Ba"
+      }
+    ]
   },
   {
     "id": "q21",
@@ -239,7 +1681,104 @@
       "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "261b8782-97fd-44a5-acb3-df78a7ed3834",
+        "headingPath": "Junior Procurement Trader > Details",
+        "preview": "company: Andercore\nposted: 2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "183ac37e-dde4-40f2-ad0e-76db875e5a97",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader",
+        "preview": "Andercore\nBerlin\n70.000 - 90.000 €\n2026-11-09 10:40:14\n70.000 - 90.000 €\nBerlin\n2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "c89c2757-1a70-4e50-a31a-df7d36a5c06b",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "10c2ca4d-0752-4962-8201-551a80fd219c",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "68d95678-516c-49e6-a032-2d25703ad743",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > What You Will Do",
+        "preview": "- Make deals: negotiate prices, contracts and work closely with our Sales team to identify and seize market opportunities.\n- Establish and maintain internationa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "5112b861-394a-4b03-b019-e3c2ed577f38",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > What You Will Do",
+        "preview": "- Self-employment, your own business or a side hustle is very welcome. We look for people who drive commercial value, understand trade and know how to create re"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "3c12f717-20ea-41d7-9f94-f643a5c5a787",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > What’s In It for You",
+        "preview": "- Real ownership from day one - shape operational processes in a fast-scaling, AI-first company.\n- Learn from the best - work directly with senior operators, in"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/junior-procurement-trader-berlin-190946",
+        "chunkId": "b706738f-229a-4f78-9770-a3da93e55499",
+        "headingPath": "Junior Procurement Trader > Junior Procurement Trader > Why Join",
+        "preview": "You’ll be joining a company that’s not only transforming a global industry but doing so with the speed, precision, and intelligence of AI.Here, you won’t just m"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "84f5aa11-4610-4725-bbf2-f7e5be01244a",
+        "headingPath": "Procurement Account Executive > Details",
+        "preview": "company: Andercore\nposted: 2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "905f2311-5db4-40da-aada-812961176472",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive",
+        "preview": "Andercore\nBerlin\n70.000 - 90.000 €\n2026-11-09 10:40:14\n70.000 - 90.000 €\nBerlin\n2026-11-09 10:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "7fbfd1d6-bb11-4b51-8bf6-9a75c73f1884",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > About Andercore",
+        "preview": "Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure.\nWe execute trade and distribution end-to-end, on our own ac"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "cf685b51-fc41-4054-94f4-840ade07685c",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > About Andercore",
+        "preview": "- Strong triple-digit-million euro turnover run rate, the majority of it from repeat customers\n- Seven European markets live, sourced from suppliers across Asia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "b205f23c-9e9d-41a4-85ce-617c8658328e",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What You Will Do",
+        "preview": "- Make deals: negotiate prices, contracts and work closely with our Sales team to identify and seize market opportunities.\n- Establish and maintain internationa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "0133a78c-c774-4c3e-9702-c0a0b7b83e36",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What You Will Do",
+        "preview": "- Self-employment, your own business or a side hustle is very welcome. We look for people who drive commercial value, understand trade and know how to create re"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "90eab759-06d6-4e91-b248-2af8df256e33",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > What’s In It for You",
+        "preview": "- Real ownership from day one - shape operational processes in a fast-scaling, AI-first company.\n- Learn from the best - work directly with senior operators, in"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/andercore/procurement-account-executive-berlin-609",
+        "chunkId": "781f678e-3629-4926-b6d8-3f79c9df4d43",
+        "headingPath": "Procurement Account Executive > Procurement Account Executive > Why Join",
+        "preview": "You’ll be joining a company that’s not only transforming a global industry but doing so with the speed, precision, and intelligence of AI.Here, you won’t just m"
+      }
+    ]
   },
   {
     "id": "q22",
@@ -251,7 +1790,140 @@
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "621d9ea4-b0bc-4524-aca0-69ae3a6a219e",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Details",
+        "preview": "company: Camunda\nposted: 2026-11-24 13:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "b9d235fc-dd5f-485b-841d-82f6f882d1d6",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA",
+        "preview": "Camunda\nRemote\n2026-11-24 13:40:14\nRemote\n2026-11-24 13:40:14\nCamunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "c8e2bb4c-5d35-45d7-88cc-155a51333c46",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA",
+        "preview": "Sitting between global strategy and regional execution, you’ll adapt enterprise messaging and resources for regional buyers, then run, automate, and improve the"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "6c344cba-7c92-46fa-9274-4732521acd1d",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Regional activation and localization",
+        "preview": "- Serve as the primary EMEA point of contact for the Growth Marketing teams (integrated campaigns, ABM, etc.), localizing company-wide programs for each sub-reg"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "3d4409de-a662-49fb-83fa-f057e1970e5c",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Campaign and program execution",
+        "preview": "- Lead end-to-end local delivery across digital, email, social and ABM and collaborate with Field marketing on relevant industry events that are part of the ove"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "a82be1ed-1412-4825-ab36-514908d2f9f0",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Operating model and request intake",
+        "preview": "- Run the EMEA field marketing request intake: triage against priority tiers and SLAs, and route or decline work that doesn't fit the plan. Partner with marketi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "e1e99452-3b14-473c-8f19-ab6fc59e6a54",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "- Manage and forecast the regional campaign budget, and allocate it across channels and programs for maximum ROI.\n- Define regional KPIs (MQLs, cost per MQL, pi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "28e2c257-eb31-4996-b555-7a68b2814e5b",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "- Demonstrated experience building automations with workflow tools such as Claude and Zapier, or with scripting that connects systems. You know how to apply LLM"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "a7cda1e3-76ea-4e7c-bc06-3a0993cc00d9",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "- Experience marketing to enterprise or technical buyers (developers, architects, platform teams), or a background in automation, orchestration, or workflow sof"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "7a43787a-8430-498c-9122-fad33a685fb1",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "Salary ranges are location-based, with Standard and Major markets (global tech hubs) reflecting local competition.\nThe Annual Total Target Cash (base salary + 1"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "e388510f-82de-471d-b220-f701805ef5a6",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "- In Person Connection: We invest in meaningful face time through our Annual Kickoff (Vienna in 2025, Madrid in 2026!), team offsites, and Camundi Connection Bu"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "79cad41c-0ccd-4b8d-a2ed-2cee839f511e",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "All qualified applicants will receive consideration without regard to gender, race, ethnicity, religion, belief, sexual orientation, age, disability or any othe"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-field-marketing-activation-manager-emea-216300",
+        "chunkId": "7ffc79a3-f30d-485b-8b2d-aa5dc578565d",
+        "headingPath": "Senior Field Marketing Activation Manager - EMEA > Senior Field Marketing Activation Manager - EMEA > Budget, performance, and insight",
+        "preview": "By opting in to SMS use, please be aware that:\n- Text message frequency may vary;\n- Standard text message and data rates may apply; and\n- By opting in, you will"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "2c348719-503b-413b-a5f9-9e8b49f333ab",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Details",
+        "preview": "company: Camunda\nposted: 2026-11-07 07:40:26"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "acca7ec7-cc94-459b-a848-1a0948ec10e6",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "Camunda\nRemote\n2026-11-07 07:40:26\nRemote\n2026-11-07 07:40:26\nCamunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "a9698231-79c5-4476-b0df-f9cbbbf7da1a",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "ProcessOS is a new kind of Camunda product: business processes described in natural language, generated as executable BPMN workflows, and improved autonomously "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "77ca4c96-6e95-44a4-b44a-2d4d5841d2b3",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "- Work at depth technically. Configure and run Camunda clusters locally and in cloud environments. Debug integration failures. Build custom agents where platfor"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "74d7b979-771d-4f11-b8db-31d6cc8bce0f",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "- Practical AI experience: you’ve used AI to solve real problems in production – not just experimented. You understand context management, prompt engineering, a"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "bc6e53c5-4f43-4a17-bd6e-d3eb5d2ac190",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "- Canada: C$167,000 to C$274,700\nIf you’re based elsewhere, you’ll be hired via Remote.com (our global employer partner), and your Talent Acquisition Partner wi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "d356426f-065b-4171-8f7a-1030e8af9ac8",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "- Health & Wellbeing: Access locally tailored healthcare, Modern Health for global mental wellbeing, and our Live Well Lifestyle Spending Account (LSA), a flexi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "97cd0b94-bb9f-49bb-a04c-b475136f67f0",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "Come join us and be part of Camunda’s incredible journey: Make an impact at a pivotal moment in our story!\nPlease be aware that scammers may impersonate Camunda"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-forward-deployed-engineer-canada-170128",
+        "chunkId": "fec0ea1b-879b-426a-9f39-fc18d6077f12",
+        "headingPath": "Senior Forward Deployed Engineer - Canada > Senior Forward Deployed Engineer - Canada",
+        "preview": "To opt-out, simply select 'No' when prompted during your application.\nYou can also change your preferences at any time by contacting [email protected]."
+      }
+    ]
   },
   {
     "id": "q23",
@@ -263,7 +1935,104 @@
       "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "9aa5c8b3-6dcd-4743-8e79-d4c394f2eeda",
+        "headingPath": "Linguist - German - Remote > Details",
+        "preview": "company: LILT (Production)\nposted: 2026-11-03 10:40:17"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "df87bc5c-5bd8-4c07-9738-fe5fc0040ad3",
+        "headingPath": "Linguist - German - Remote > Linguist - German - Remote",
+        "preview": "LILT (Production)\nBerlin\n2026-11-03 10:40:17\nBerlin\n2026-11-03 10:40:17"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "9cc51d0b-79fe-4251-b443-71870da02f4e",
+        "headingPath": "Linguist - German - Remote > About The Opportunity",
+        "preview": "Are you a talented linguist with a love for language and cutting-edge technology?\nWe want YOU to join our dynamic translation pool!\nWe're on the lookout for exp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "5f9ff2b5-b035-498c-ae4d-b58e307d3350",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > What You’ll Deliver",
+        "preview": "- Translate content between English and your native language while preserving cultural nuance and clarity.\n- Edit and refine language content for accuracy, tone"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "d85339d4-b068-49e2-b17c-6b9d1bd61375",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > Qualifications",
+        "preview": "- Native-level proficiency in the target language(s)\n- A graduate qualification in translation, linguistics, or language studies, OR\n- A graduate qualification "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "813fe766-1690-4e66-9b0a-d477fb8389d2",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > Why Collaborate with Lilt?",
+        "preview": "- Your schedule, your rules. As an independent contractor, work when you want, as much or as little as you want. No fixed hours, no check-ins, no micromanaging."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "f5027c62-12c3-4f3c-915a-adbdae341c2f",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > What to Consider Before Applying",
+        "preview": "- Not ideal as a full time job or primary income source. Work availability fluctuates with project demand, making this better suited as a supplemental income st"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "5a9d2593-a0f8-4167-bceb-ca201dc65a1e",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > How to join our expert community",
+        "preview": "Step 1: Submit your application, including an updated copy of your CV in English.\nStep 2: If a test is required, you will be asked to take a test in specific do"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-german-remote-berlin-218034",
+        "chunkId": "5ebd299d-d4da-4e62-aa88-c5696027512c",
+        "headingPath": "Linguist - German - Remote > About The Opportunity > How to join our expert community",
+        "preview": "At LILT, we are committed to a fair, inclusive, and transparent hiring process.\nAs part of our recruitment efforts, we may use artificial intelligence (AI) and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "47726e8a-3ae0-4893-9ee8-7c2247cb25dd",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > Details",
+        "preview": "company: LILT (Production)\nposted: 2026-11-20 10:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "fe477a18-d10c-45b8-9acc-f4b40f0bf769",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > Linguist - Malagasy - UI Technical / Marketing - Remote",
+        "preview": "LILT (Production)\nRemote\n2026-11-20 10:40:12\nRemote\n2026-11-20 10:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "f892a3de-8725-4944-bac1-65305cf6f525",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > About the Opportunity",
+        "preview": "We are expanding our talent network and seeking skilled Malagasy-language professionals with expertise in user interfaces, marketing localization, and retail co"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "752703ad-6ce9-4ed8-aaa2-a3c4d0cb975a",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > About the Opportunity",
+        "preview": "- A graduate qualification in translation, linguistics, or language studies, OR a graduate qualification in another field plus 2 years of full-time professional"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "0fc2361c-27ed-42a3-bd93-6b492ca99381",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > About the Opportunity",
+        "preview": "What to Consider Before Applying\n- Not ideal as a full-time job or primary income source. Work availability fluctuates with project demand; as a 1099 contractor"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "c9342a9d-9fab-4074-9e47-57786e24b061",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > About the Opportunity",
+        "preview": "Our collective knowledge, uniqueness, and skills deliver multilingual AI and human-verified services to Enterprises, Governments, and AI Developers around the w"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-malagasy-ui-technical-marketing-remote-305326",
+        "chunkId": "95b343c4-e4c6-422e-a771-3be37b133493",
+        "headingPath": "Linguist - Malagasy - UI Technical / Marketing - Remote > About the Opportunity",
+        "preview": "We extend equal opportunity to all individuals without regard to an individual’s race, religion, color, national origin, ancestry, sex, sexual orientation, gend"
+      }
+    ]
   },
   {
     "id": "q24",
@@ -275,7 +2044,80 @@
       "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "5f05f520-919a-4aaf-bf2f-15ea15258383",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Details",
+        "preview": "company: ADBAKER\nposted: 2026-11-30 02:33:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "8ce45e82-2ab3-4a3a-9033-4f2898a963c9",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders",
+        "preview": "ADBAKER\nCologne\n2026-11-30 02:33:27\nCologne\n2026-11-30 02:33:27"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "85710a04-69e2-47a9-99ce-998ee79ddab5",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > join the team",
+        "preview": "Als Werkstudent:in TikTok Shop Live Management & Operator bist du das Herzstück im Hintergrund unserer Live Streams.\nDein Fokus: Wir wollen, dass jeder Live rei"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "d8627c5c-94fd-41b8-8994-6d21cf6e2d00",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > der task",
+        "preview": "Live Operations\n- Du bist während der Lives im Background und koordinierst alle Abläufe zwischen Host, Studio und Chat\n- Du bedienst die technische Seite der Li"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "699043db-4994-4d41-b859-8e29892f941c",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > you",
+        "preview": "- Du bist eingeschrieben und studierst (idealerweise Marketing, Medien, BWL o. Ä., aber kein Muss)\n- Du bist zeitlich flexibel und kannst regelmäßig abends unte"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "18390969-cfa8-4333-a419-07fde06e1dde",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > das erwartet dich",
+        "preview": "- Ein dynamisches und spannendes Arbeitsumfeld in einer der führenden und größten Meta & TikTok Performance Marketing Agenturen im deutschsprachigen Raum\n- Zusa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/adbaker/werkstudent-tiktok-shop-live-management-operator-all-genders-cologne-311703",
+        "chunkId": "6c6f8608-b95c-4e25-99b8-d1dbf3e2361a",
+        "headingPath": "Werkstudent TikTok Shop Live Management & Operator - all genders > Werkstudent TikTok Shop Live Management & Operator - all genders > dein Ansprechpartner",
+        "preview": "Lukas HildebrandtBusiness Operations Lead"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095",
+        "chunkId": "cb01fc00-a2f4-40cc-adbc-0492ab759288",
+        "headingPath": "Intraday Power Trader (m/w/d) > Details",
+        "preview": "company: Impuls Energy Trading GmbH\nposted: 2026-11-22 16:31:09"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095",
+        "chunkId": "0429e24e-48df-450c-b1bc-067f3e0fa20f",
+        "headingPath": "Intraday Power Trader (m/w/d) > Intraday Power Trader (m/w/d)",
+        "preview": "Impuls Energy Trading GmbH\nCologne\n2026-11-22 16:31:09\nCologne\n2026-11-22 16:31:09\nWir sind Impuls Energy Trading – ein junges, profitabel wachsendes Stromhande"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095",
+        "chunkId": "ef89e437-65dc-4715-bd77-15ddf041e835",
+        "headingPath": "Intraday Power Trader (m/w/d) > Intraday Power Trader (m/w/d) > Aufgaben",
+        "preview": "- Du handelst aktiv und manuell an den Spotmärkten (Day ahead und Intraday) – mit direktem Bezug zu unserem Erzeugungsportfolio und auch proprietär.\n- Unsere St"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095",
+        "chunkId": "8c596dc3-70ee-4870-8d03-65b81b18c115",
+        "headingPath": "Intraday Power Trader (m/w/d) > Intraday Power Trader (m/w/d) > Qualifikation",
+        "preview": "- Du denkst in Wahrscheinlichkeiten und Erwartungswerten und entscheidest rational, auch wenn es schnell gehen muss.\n- Du behältst unter Druck einen klaren Kopf"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/impuls-energy-trading-gmbh/intraday-power-trader-cologne-223095",
+        "chunkId": "5930cdf5-1d19-4ca2-8447-38c26c1e7124",
+        "headingPath": "Intraday Power Trader (m/w/d) > Intraday Power Trader (m/w/d) > Benefits",
+        "preview": "- Steiler Lernpfad in einem agilen, technologiegetriebenen Team\n- 30 Tage Urlaub und den 24. und 31. Dezember frei\n- Attraktives Büro direkt am Stadtgarten, im "
+      }
+    ]
   },
   {
     "id": "q25",
@@ -291,7 +2133,344 @@
       "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "4f4f14ef-bd1a-4859-bae2-8a3920da9cad",
+        "headingPath": "Customer Incident Response Manager > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-12-11 04:40:18"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "5fbfb9f3-fbd1-4d6c-b2bb-b33cb3db4e19",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager",
+        "preview": "ElevenLabs\nRemote\n2026-12-11 04:40:18\nRemote\n2026-12-11 04:40:18"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "fda838f0-13a3-45cc-8dd6-fa9f833ab791",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "64d7c9a4-c422-47db-a0c1-1c756a69fdfd",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "58366b93-59e6-4522-8ec5-e64e3170bece",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "563b5d79-0c92-48be-a80b-e38fc7a3e8c9",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > About the role",
+        "preview": "As ElevenLabs grows into more enterprise customers running voice agents and production audio workloads, we want a single owner of the experience they get if som"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "23f154a4-9cbf-4343-831d-b75c36a9e233",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > In this role you will",
+        "preview": "- Run customer communications during every incident. Join high priority incidents at declaration, send customer notices on cadence, and keep account teams brief"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "9303064c-9690-405e-82cc-90bf1171b5c1",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > Requirements",
+        "preview": "- 6+ years of relevant experience running customer-facing incident communications, escalation management, or post-sales operations at a technical B2B company.\n-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "8c60763e-dace-4101-8b6a-39c45b1827cd",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > Requirements",
+        "preview": "- Voice AI or real-time infrastructure experience. You have worked at a company where incidents affect customers’ production workloads.\n- Enterprise SLA fluency"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "e5dc9f59-111a-4124-9502-9d5152a6590b",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > Requirements > Bonus points",
+        "preview": "- Experience with incident tooling like incident.io, PagerDuty, or Opsgenie, and with mass customer communication tools such as status pages, Plain, or SendGrid"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+        "chunkId": "fb01a392-6561-4a45-a210-21e59ec01138",
+        "headingPath": "Customer Incident Response Manager > Customer Incident Response Manager > Location",
+        "preview": "This role is remote-first, so it can be executed from New York, London or anywhere within neighboring time zones.\nIf you prefer, you can work from our offices i"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "5773bd23-b854-41c2-90a6-bc39e37919f6",
+        "headingPath": "Global Events Lead > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-12-14 19:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "d176b2cf-6903-4924-a3f2-87a8d0160fc6",
+        "headingPath": "Global Events Lead > Global Events Lead",
+        "preview": "ElevenLabs\nRemote\n2026-12-14 19:40:14\nRemote\n2026-12-14 19:40:14"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "c6af2e8b-280a-462b-8fdb-33f332c0999b",
+        "headingPath": "Global Events Lead > Global Events Lead > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "f594f123-c189-4e7e-8725-a5613ea11937",
+        "headingPath": "Global Events Lead > Global Events Lead > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "4859dfb5-8139-4f75-af5d-f4542eb04a8d",
+        "headingPath": "Global Events Lead > Global Events Lead > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "71696a9d-be87-42e9-9a7c-903c44c1bd5c",
+        "headingPath": "Global Events Lead > Global Events Lead > About the role",
+        "preview": "We're looking for a highly motivated Events Lead to own planning and execution of ElevenLabs' flagship events.\nYour work will deepen ElevenLabs' brand presence,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "d4f6b183-8e90-44af-968f-b82b5913ab9b",
+        "headingPath": "Global Events Lead > Global Events Lead > What you'll do",
+        "preview": "- Develop and execute flagship event plans aligned with business objectives across key markets\n- Own owned/branded flagship events, and marquee sponsorships (e."
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-global-events-lead-171495",
+        "chunkId": "6616f7d5-14e5-4f4d-8d76-7552f4823bf8",
+        "headingPath": "Global Events Lead > Global Events Lead > Requirements",
+        "preview": "- 8+ years events experience, with at least three in tech/enterprise flagship event marketing\n- Track record of producing large-scale, high-profile branded even"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "50ce89e8-81db-4df7-b380-62097f6790f7",
+        "headingPath": "GTM Enablement - Onboarding & Operations > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-12-04 04:42:58"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "a4da484d-6fc0-40f5-b230-d08e590c1040",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations",
+        "preview": "ElevenLabs\nRemote\n2026-12-04 04:42:58\nRemote\n2026-12-04 04:42:58"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "db2279b4-6118-4030-80b7-ab9c6c757052",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "b71b51bb-40a8-4639-8ca5-3dc40d8764f4",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "e404273a-e720-46d8-b1ba-3f37bd3563f1",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "e458b429-5ab2-4ec8-b946-fdd81ef5545d",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > About the role",
+        "preview": "Every new GTM hire at ElevenLabs goes through onboarding: two weeks of live sessions on our products and how we sell, followed by role-specific paths for AEs, S"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "0d8839e4-84b5-4520-9640-a41652da2716",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > What you'll do",
+        "preview": "- Run onboarding for North America and LatAm: manage cohorts end to end, from scheduling and communications to facilitating live sessions for new AEs, SDRs and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "560ffa92-2b61-4307-9ddf-d17fe515789e",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > What you'll do",
+        "preview": "- Support major events: plan and deliver the enablement side of events such as Sales Kick-Off, including timelines, session coordination, facilitators, material"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "d3b6dcef-5170-48af-b4eb-0a23a30cc39d",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > Requirements",
+        "preview": "- 3 to 5 years in sales enablement or GTM onboarding at a fast-moving technology company, including at least one onboarding or enablement programme for AEs and "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "40a04056-1ed6-44e5-a1de-6c102af3c97a",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > Requirements",
+        "preview": "- Experience running team operations, such as OKR and roadmap tracking and operating rhythms, while keeping many stakeholders aligned on priorities and timeline"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "a335af08-5594-4d65-95dc-7b48aa48aba0",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > Requirements > Bonus",
+        "preview": "- Built role-plays or certifications with AI or voice agents.\n- Planned or ran the enablement side of a Sales Kick-Off or similar company event.\n- Previous expe"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "b43f3096-1247-476d-b584-fd7dbe7701b4",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > Growth potential",
+        "preview": "We believe in hiring the best talent in the world to make an impact in the right role at the right time.\nAt ElevenLabs, strong performance creates opportunities"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-gtm-enablement-onboarding-operations-244705",
+        "chunkId": "8a802e96-812a-492d-905e-d7c640301d72",
+        "headingPath": "GTM Enablement - Onboarding & Operations > GTM Enablement - Onboarding & Operations > Location",
+        "preview": "This role is remote-first and ideally based on the East Coast of the US.\nThe ability to operate in US Eastern (GMT-5, GMT-4) timezones is required.\nIf you prefe"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "54bb76c2-4134-4c0b-8942-0147bbc1edbc",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-12-02 10:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "88176080-e2ea-4bd1-9f69-61768de35ee5",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Hyperscaler & Systems Integrator Partner Manager (North America)",
+        "preview": "ElevenLabs\nRemote\n2026-12-02 10:40:12\nRemote\n2026-12-02 10:40:12"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "815b73ea-d9cf-4036-8a3b-815f0f45662e",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Hyperscaler & Systems Integrator Partner Manager (North America) > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "07ae6cbf-1d0a-4fa7-885f-2b7ca61c9d15",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Hyperscaler & Systems Integrator Partner Manager (North America) > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "791277c8-9226-42d3-9b75-936a4015287f",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Hyperscaler & Systems Integrator Partner Manager (North America) > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "2703397c-8793-410e-b647-fb1d3fbf43d4",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > About the role",
+        "preview": "We’re looking for an experienced partnerships leader to own and scale ElevenLabs’ strategic relationships with cloud hyperscalers and Systems Integrators, the c"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "3b492c0c-ba78-48ae-9a68-5facdfbe8703",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > What success looks like (first 6-9 months)",
+        "preview": "- Partner-sourced and influenced revenue: closed-won ARR attributable to hyperscaler and SI relationships\n- Hyperscaler marketplace and co-sell presence: listin"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "c1ac35de-cba4-4895-b9d7-6fac557bc092",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Requirements",
+        "preview": "- 8+ years in technology partnerships, alliances, or GTM roles within SaaS or cloud, with direct experience running hyperscaler partner programmes and SI/GSI pa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-hyperscaler-systems-integrator-partner-manager-north-america-154298",
+        "chunkId": "05e3b20c-f58d-4a46-86d1-7853095699b1",
+        "headingPath": "Hyperscaler & Systems Integrator Partner Manager (North America) > Location",
+        "preview": "This role is remote-first, so it can be executed from anywhere in North America, with the ability to operate in US Eastern and Pacific timezones.\nIf you prefer,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "d65bbc74-9cd5-48e5-87d0-60b4bd190567",
+        "headingPath": "Legal Operations Lead > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-11-08 01:40:11"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "7a5a9487-1f7d-4f4e-b5d0-55771126fcfd",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead",
+        "preview": "ElevenLabs\nRemote\n80.000 - 130.000 $\n2026-11-08 01:40:11\n80.000 - 130.000 $\nRemote\n2026-11-08 01:40:11"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "5398a3e5-2957-4ad1-bdbb-2d75a263bd3a",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "2a9d13a6-28f7-4cd5-b864-9f058505c198",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "eb50c958-2491-4421-8432-b21433d440d5",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "1647c365-0120-481c-a403-72df50d8827d",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead > About the Role",
+        "preview": "We’re looking for a leader to own our legal operations function and continue building it for our next phase of growth.\nWorking with a dedicated automations engi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-legal-operations-lead-195764",
+        "chunkId": "ed4a2314-97da-42bc-a625-493146edc689",
+        "headingPath": "Legal Operations Lead > Legal Operations Lead > About the Role",
+        "preview": "- You are a strategist and an operator. You are incredibly intellectually curious and enjoy breaking down and rebuilding processes\n- Highly organized, detail-or"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "a38c197b-5bc4-4744-9663-3b6ecbcff86f",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Details",
+        "preview": "company: ElevenLabs\nposted: 2026-11-20 01:40:17"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "7e70bea0-1100-41d8-80fc-55b78c6b2a41",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships",
+        "preview": "ElevenLabs\nRemote\n2026-11-20 01:40:17\nRemote\n2026-11-20 01:40:17"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "f42d8182-25f2-41a7-826f-8a178134bc7c",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > About ElevenLabs",
+        "preview": "ElevenLabs is an AI research and product company transforming how we interact with technology.\nWe launched in January 2023 with the first human-like AI voice mo"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "d4c1d41f-947b-48ca-8809-d01127e07b8e",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > How we work",
+        "preview": "- High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy.\n- Impact not job titles: We don’t have job titles. Instead, it’s about t"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "c8146889-0065-441a-aec3-0ba58ee5b18a",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > What we offer",
+        "preview": "- Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possibl"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "e573f99b-be53-48c7-b820-cea93e2d2be7",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > What we offer > About the role",
+        "preview": "We're looking for an experienced partnerships leader to build and scale ElevenLabs' Public Sector Partner Programme in North America — bringing together reselle"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "97d0453c-04a0-4aef-8673-f5687e1e7784",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > What we offer > What success looks like (first 6–9 months)",
+        "preview": "- Partner-Sourced & Influenced Revenue: closed-won ARR through VARs, SIs, and channel partners reaching at least 20% of North America public sector revenue\n- Pa"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-partner-manager-public-sector-partnerships-252530",
+        "chunkId": "d650d6d4-89d2-4bad-907b-e6949510adf7",
+        "headingPath": "Partner Manager - Public Sector Partnerships > Partner Manager - Public Sector Partnerships > What we offer > Requirements",
+        "preview": "- 10+ years building and scaling SaaS or Cloud solutions into public sector markets, with a deep network across federal, SLED, and education that you can levera"
+      }
+    ]
   },
   {
     "id": "q26",
@@ -304,7 +2483,122 @@
       "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017"
     ],
     "gold_status": "verified against stored chunks (auto)",
-    "evidence_chunks": []
+    "evidence_chunks": [
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "c7ab6c78-3a34-4e1e-923f-135838f51e2a",
+        "headingPath": "Global Client Lead > Details",
+        "preview": "company: Jellyfish\nposted: 2026-12-03 22:40:16"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "e85ef835-1987-407d-8f43-c87426571853",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "Jellyfish\nHamburg\n130.000 - 150.000 €\n2026-12-03 22:40:16\n130.000 - 150.000 €\nHamburg\n2026-12-03 22:40:16\nAt Jellyfish, we believe in the power of diverse persp"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "c5c6b4bd-9c6a-49fe-89d1-53096652d80d",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "Following the successful development of our implementation proposition for Beiersdorf, the focus now is on a long-term global partnership that combines creativi"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "d553ea37-6b11-4a18-80b5-c6df9a37a79b",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- Scopes of work and commercial terms, agreed with Finance and the client's Procurement team\nYOU SUPPORT\n- Group capability teams as they bring their expertise "
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "798c5c2c-169a-4900-87ac-72f18dc7fce5",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- Growing large, multi-market client accounts with a track record of revenue and profit growth on large, multi-market accounts.\n- Building trusted relationships"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "d6f98139-3f72-4301-a750-b3574239ecf1",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "- The teams behind the Group's proprietary AI tools, including Pencil, Pencil Pro, Share of Model and Brandtech Brain\n- Finance, on scopes of work and commercia"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-client-lead-hamburg-122327",
+        "chunkId": "e03da8cc-c843-45a4-90b1-ac73b2edf382",
+        "headingPath": "Global Client Lead > Global Client Lead",
+        "preview": "If you want to join our collaborative team, we invite you to apply today with your resume in English.\nAdditional Information\nJoin Jellyfish and experience a wor"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "d6cbc40d-c5cb-4296-8d3e-88fc6a66379a",
+        "headingPath": "Global E-commerce and Retail Lead > Details",
+        "preview": "company: Jellyfish\nposted: 2026-12-05 19:40:10"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "edd86e27-e924-47e9-a536-e4ddef5eafd0",
+        "headingPath": "Global E-commerce and Retail Lead > Global E-commerce and Retail Lead",
+        "preview": "Jellyfish\nHamburg\n65.000 - 75.000 €\n2026-12-05 19:40:10\n65.000 - 75.000 €\nHamburg\n2026-12-05 19:40:10\nThe Brandtech Group brings together global talent, creativ"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "032cb24a-b632-4aa6-93be-f190daa49758",
+        "headingPath": "Global E-commerce and Retail Lead > Global E-commerce and Retail Lead",
+        "preview": "Operating at massive scale across international markets, you will help transform how they create, produce, adapt, and deliver content across an iconic portfolio"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "052eaa4a-c613-43f3-a849-d5c63cffbecd",
+        "headingPath": "Global E-commerce and Retail Lead > Global E-commerce and Retail Lead",
+        "preview": "- Champion the adoption of Pencil, working with creative, production and technology teams to develop scalable AI-powered workflows that drive efficiencies witho"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "b1d421dc-7d89-4339-aeb9-69c94ed15974",
+        "headingPath": "Global E-commerce and Retail Lead > Global E-commerce and Retail Lead",
+        "preview": "- Stakeholder management and communication skills, with the ability to build trusted relationships at senior levels and translate complex challenges into clear,"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-e-commerce-and-retail-lead-hamburg-23191",
+        "chunkId": "c439e2ec-8112-4d87-be49-369d9e2b4a10",
+        "headingPath": "Global E-commerce and Retail Lead > Global E-commerce and Retail Lead",
+        "preview": "- Experience working with beauty, skincare, personal care or FMCG brands is highly desirable, with an understanding of the importance of product claims, brand c"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "9b3dc293-ec35-4cf6-8c7e-049a5057e4fb",
+        "headingPath": "Global Programme Lead > Details",
+        "preview": "company: Jellyfish\nposted: 2026-12-05 19:40:10"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "7c747fce-f1d6-4391-a883-dc3efc013302",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Jellyfish\nHamburg\n75.000 - 85.000 €\n2026-12-05 19:40:10\n75.000 - 85.000 €\nHamburg\n2026-12-05 19:40:10\nThe Brandtech Group brings together global talent, creativ"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "77e3ec1a-eaeb-45b4-b1ba-79f7fbf42f1b",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Delivering this across multiple brands, markets, teams and workstreams requires strong programme management, coordination and operational oversight, so that the"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "5f22154e-4312-4c37-8d71-f251985a040f",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "- Build and own the global programme plan, bringing together priorities, milestones, ownership and dependencies across brands, markets, teams and workstreams.\n-"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "d5038a47-5318-49c1-b467-09a1cf34809b",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "- Run the programme rhythm, including steering groups, programme reviews, planning sessions and workstream check-ins, with clear actions and follow-through.\n- R"
+      },
+      {
+        "url": "https://www.arbeitnow.com/jobs/companies/jellyfish/global-programme-lead-hamburg-214017",
+        "chunkId": "29d3771a-ae15-454f-8aa5-02d899dcd9c9",
+        "headingPath": "Global Programme Lead > Global Programme Lead",
+        "preview": "Note: We emphasise skills, expertise and behavioural attributes over years of experience and traditional degrees.\nIf you want to join our collaborative team, we"
+      }
+    ]
   },
   {
     "id": "q27",
