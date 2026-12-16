@@ -51,6 +51,9 @@ internal sealed class FakeLlmClient : ILlmClient
 
     public string Reply { get; set; } = "{\"ok\":true}";
 
+    /// <summary>Report the reply as cut off at the output limit, as a provider does when it stops for length.</summary>
+    public bool Truncated { get; set; }
+
     public Task<LlmResponse> CompleteAsync(LlmRequest request, string model, CancellationToken ct)
     {
         Calls++;
@@ -60,7 +63,7 @@ internal sealed class FakeLlmClient : ILlmClient
             throw Throw;
         }
 
-        return Task.FromResult(new LlmResponse(Reply, 1000, 200, model + ModelSuffix));
+        return Task.FromResult(new LlmResponse(Reply, 1000, 200, model + ModelSuffix, Truncated));
     }
 }
 

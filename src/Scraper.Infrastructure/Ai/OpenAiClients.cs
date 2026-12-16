@@ -150,7 +150,8 @@ public sealed class OpenAiLlmClient(OpenAiHttp http) : ILlmClient
             content,
             json["usage"]?["prompt_tokens"]?.GetValue<int>() ?? 0,
             json["usage"]?["completion_tokens"]?.GetValue<int>() ?? 0,
-            json["model"]?.GetValue<string>() ?? model);
+            json["model"]?.GetValue<string>() ?? model,
+            Truncated: json["choices"]?[0]?["finish_reason"]?.GetValue<string>() == "length");
     }
 }
 

@@ -49,7 +49,6 @@ public sealed class AskHandler(
 {
     public const string Refusal = "I can't find this in the crawled job postings.";
     private const int TopK = 8;
-    private const int MaxOutputTokens = 700;
 
     public async Task<Result<AskDto>> Handle(AskCommand request, CancellationToken ct)
     {
@@ -128,13 +127,19 @@ public sealed class AskHandler(
         try
         {
             completion = await gateway.CompleteAsync(
-                new LlmRequest(PromptTemplates.Load(PromptTemplates.AskVersion), BuildUserPrompt(question, sources), JsonOutput: true, MaxOutputTokens, PromptTemplates.AskVersion),
+                new LlmRequest(PromptTemplates.Load(PromptTemplates.AskVersion), BuildUserPrompt(question, sources), JsonOutput: true, options.Value.AskMaxOutputTokens, PromptTemplates.AskVersion),
                 LlmRole.Chat, AiPurpose.Ask, null, ct);
         }
         catch (AiProviderException ex)
         {
             logger.LogWarning("The answer could not be generated: {Message}", ex.Message);
             return Error.Failure("ask.model_unavailable", $"The answer model is unavailable: {ex.Message}");
+        }
+
+        if (completion.Truncated)
+        {
+            logger.LogWarning("The answer model hit its output limit (Ai:AskMaxOutputTokens = {Limit})", options.Value.AskMaxOutputTokens);
+            return Error.Failure("ask.answer_too_long", "The answer was too long to finish. Ask a narrower question, for example name a company, a place or a skill.");
         }
 
         ParsedAnswer parsed;

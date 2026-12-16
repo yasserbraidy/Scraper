@@ -14,7 +14,8 @@ public enum LlmRole { Chat, Extraction, Judge }
 /// <param name="JsonSchema">When set, the provider is asked for structured output that must match this JSON schema exactly (strict mode); the schema belongs to the prompt version.</param>
 public sealed record LlmRequest(string System, string User, bool JsonOutput, int MaxOutputTokens, string PromptVersion, string? JsonSchema = null, string SchemaName = "output");
 
-public sealed record LlmResponse(string Text, int InputTokens, int OutputTokens, string Model);
+/// <param name="Truncated">The provider stopped because the output limit was reached, so <paramref name="Text"/> is cut off (a JSON answer is then incomplete).</param>
+public sealed record LlmResponse(string Text, int InputTokens, int OutputTokens, string Model, bool Truncated = false);
 
 public sealed record EmbeddingResult(IReadOnlyList<float[]> Vectors, int InputTokens, string Model);
 

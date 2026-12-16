@@ -50,6 +50,23 @@ public class AiGatewayTests
         Assert.Equal(2, rig.Usage.Rows.Count(r => r.CacheHit));
     }
 
+    /// <summary>A chat reply cut off at the output limit is returned as truncated and is not cached, so asking again after the limit is raised calls the model again instead of returning the broken text.</summary>
+    [Fact]
+    public async Task A_truncated_completion_is_not_cached()
+    {
+        var rig = Build();
+        rig.Llm.Truncated = true;
+        var request = new LlmRequest("system", "user", JsonOutput: true, 10, "ask.v1");
+
+        var first = await rig.Gateway.CompleteAsync(request, LlmRole.Chat, AiPurpose.Ask, null, CancellationToken.None);
+        var second = await rig.Gateway.CompleteAsync(request, LlmRole.Chat, AiPurpose.Ask, null, CancellationToken.None);
+
+        Assert.True(first.Truncated);
+        Assert.False(second.CacheHit);
+        Assert.Equal(2, rig.Llm.Calls);
+        Assert.Empty(rig.Cache.Entries);
+    }
+
     /// <summary>A cache hit is recorded as a call with zero cost, so real spend and avoided spend can be told apart.</summary>
     [Fact]
     public async Task Cache_hits_are_recorded_with_zero_cost_and_real_calls_with_cost()

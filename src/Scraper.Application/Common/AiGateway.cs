@@ -8,7 +8,8 @@ using Scraper.Domain.Enums;
 
 namespace Scraper.Application.Common;
 
-public sealed record CompletionResult(string Text, bool CacheHit, string Model);
+/// <param name="Truncated">The model hit its output limit: the text is cut off and was not cached.</param>
+public sealed record CompletionResult(string Text, bool CacheHit, string Model, bool Truncated = false);
 
 /// <summary>
 /// The only way application code calls a model. It applies, in one place, the rules every call must follow: model name from
@@ -138,11 +139,16 @@ public sealed class AiGateway(
         }
 
         var cost = PriceOrWarn(response.Model, response.InputTokens, response.OutputTokens);
-        await cache.AddIfAbsentAsync(
-            AiCacheEntry.Create(key, AiOperation.Chat, model, AiCachePayload.Wrap(response.Text), response.InputTokens, response.OutputTokens, clock.GetUtcNow()), ct);
+        if (!response.Truncated)
+        {
+            // A reply cut off at the output limit is never cached: the same question would return the broken text for ever, even after the limit is raised.
+            await cache.AddIfAbsentAsync(
+                AiCacheEntry.Create(key, AiOperation.Chat, model, AiCachePayload.Wrap(response.Text), response.InputTokens, response.OutputTokens, clock.GetUtcNow()), ct);
+        }
+
         await usage.RecordAsync(
             AiUsage.Create(clock.GetUtcNow(), AiOperation.Chat, purpose, response.Model, response.InputTokens, response.OutputTokens, cost, false, key, jobId, (int)sw.ElapsedMilliseconds), ct);
-        return new CompletionResult(response.Text, false, response.Model);
+        return new CompletionResult(response.Text, false, response.Model, response.Truncated);
     }
 
     private decimal PriceOrWarn(string model, int inputTokens, int outputTokens)

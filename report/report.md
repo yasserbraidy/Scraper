@@ -12,7 +12,7 @@ Track declared: **Track 1, GraphRAG**. Bonus: re-ranking and link-table edges ar
 
 | Item | Status |
 |---|---|
-| Unit tests | `node --test scripts/*.test.mjs`: **25 of 25 passed**, rerun on 2026-12-16 after the fresh-crawl changes. 263 .NET unit tests passed at the last ontology change (`docs/graph-diagnosis.md`); the .NET code was not changed by the fresh-crawl run and the tests were not rerun. Client checks: not rerun for this report |
+| Unit tests | `node --test scripts/*.test.mjs`: **25 of 25 passed**, rerun on 2026-12-16 after the fresh-crawl changes. **268 .NET unit tests passed** on 2026-12-16 after the last code change (a fix so that an answer cut off at the output limit is reported and not cached; before it, 263 at the last ontology change, `docs/graph-diagnosis.md`). Client checks: not rerun for this report |
 | Data | fresh crawl on 2026-12-16 with the compliant crawler: arbeitnow (max 160 pages) and weworkremotely (max 140 pages), Full mode, about 7 minutes (`docs/run-log.md`, Run 7). Remote OK was not crawled and stays excluded from AI |
 | Indexing | done: **3,668 current chunks** (arbeitnow 1,892, weworkremotely 1,776), 2,109 graph nodes, 4,161 edges (808 of them `LINKS_TO` from the link table), 5,497 evidence rows. 0 dead letters, 0 chunks without an embedding at the end |
 | Real model calls (embedding, extraction, answer, judge) | done: 8,332 paid calls, **$1.92** in total (`report/cost.md`) |

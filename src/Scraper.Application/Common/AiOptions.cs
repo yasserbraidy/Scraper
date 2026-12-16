@@ -69,6 +69,9 @@ public sealed class AiOptions
     /// </summary>
     public double AskMaxDistance { get; set; }
 
+    /// <summary>Upper bound on the length of one answer (JSON with the citation snippets). A listing question needs more room than a single fact; an answer cut off at this limit is reported, not cached.</summary>
+    public int AskMaxOutputTokens { get; set; } = 1500;
+
     /// <summary>Retrieved chunks the answer model sees are first re-ordered by a model (bonus). The number of top candidates to re-rank; 0 disables it.</summary>
     public int RerankTop { get; set; }
 
