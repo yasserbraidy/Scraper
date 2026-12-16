@@ -97,11 +97,11 @@ docker compose up --build
 - Sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` (admin) or `SEED_VIEWER_EMAIL` / `SEED_VIEWER_PASSWORD` (viewer).
 
 Set `CRAWLER_USER_AGENT` in `.env` to a descriptive User-Agent with a contact address, for example
-`ScraperBot/1.0 (+https://github.com/<you>/Scraper; mailto:you@example.com)`.
+`ScraperBot/1.0 (+https://github.com/yasserbraidy/Scraper; mailto:you@example.com)`.
 
 ## Run on a new machine
 
-Restores the indexed data (crawled pages, chunks, embeddings, knowledge graph, cost ledger) from `db/dump.sql.gz` so the final eval runs without crawling or paying for indexing again. Needs Docker with Compose, Node 20 or newer, and the repository checked out.
+Restores the indexed data (crawled pages, chunks, embeddings, knowledge graph, cost ledger) from `db/dump.sql.gz` so the final eval runs without crawling or paying for indexing again. The dump (about 58 MB) holds every table except the **data of `ai_cache`** (the model-response cache, 77 MB), which is restored **empty**: nothing needs it to work, and the only effect is that each question you ask and each judge call in the eval is paid for once instead of coming from the cache (about $0.05 per eval mode, as in step 5). Indexing is not repeated, because chunks, embeddings and the graph are in the dump. Needs Docker with Compose, Node 20 or newer, and the repository checked out.
 
 1. **Create `.env` in the repository root** (next to `docker-compose.yml`; it is git-ignored, never commit it): `cp .env.example .env`, then replace every `CHANGE_ME`. Variable names:
    `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `JWT_KEY`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_VIEWER_EMAIL`, `SEED_VIEWER_PASSWORD`,
@@ -109,7 +109,7 @@ Restores the indexed data (crawled pages, chunks, embeddings, knowledge graph, c
    The model key is **not** in `.env`: export `OPENAI_API_KEY` in the shell that runs `docker compose` (the eval asks and judges through the api container, which reads it from the environment).
    The eval scripts read `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (or `EVAL_EMAIL` / `EVAL_PASSWORD` if you prefer a separate account), and optionally `API_URL`.
 2. **Start the stack:** `docker compose up -d --build`. The migrator creates the empty schema and the two seed accounts.
-3. **Restore the data:** `bash scripts/restore-db.sh`. It stops api and worker, recreates the database named by `POSTGRES_DB`, loads `db/dump.sql.gz`, prints row counts (`page_chunks`, `chunk_embeddings`, `kg_node`, `kg_edge`, `kg_evidence`, ...), runs the migrator once more to re-create the seed accounts (the dump contains no users or tokens), and starts api and worker again.
+3. **Restore the data:** `bash scripts/restore-db.sh`. It stops api and worker, recreates the database named by `POSTGRES_DB`, loads `db/dump.sql.gz`, prints row counts (`page_chunks` 3873, `chunk_embeddings` 3873, `kg_node` 2109, `kg_edge` 4161, `kg_evidence` 5497, `ai_cache` 0, ...), runs the migrator once more to re-create the seed accounts (the dump contains no users or tokens), and starts api and worker again.
    The database user and name are read inside the postgres container; the script never prints a credential. To try a restore without touching the stack: `bash scripts/restore-db.sh --database restore_test --drop-after`.
 4. **Check:** `curl http://localhost:8080/health` returns 200. To keep the restored data from being re-indexed or changed, you can stop the worker: `docker compose stop worker`.
 5. **Run the final eval** (the credentials and `API_URL` come from `.env` through `--env-file`; `OPENAI_API_KEY` from your shell; each run calls the model for the answers and the judge, about $0.05 per mode):

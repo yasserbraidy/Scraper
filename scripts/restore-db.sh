@@ -51,10 +51,11 @@ echo "Restoring $file (this takes a minute)..."
 gunzip -c "$file" | psql_in "$target" >/dev/null
 
 echo "Row counts:"
-for t in pages page_versions page_chunks chunk_embeddings kg_node kg_edge kg_evidence ai_usage; do
+for t in pages page_versions page_chunks chunk_embeddings kg_node kg_edge kg_evidence ai_usage ai_cache; do
   n=$(printf 'SELECT count(*) FROM %s;\n' "$t" | psql_in "$target")
   printf '  %-18s %s\n' "$t" "$n"
 done
+echo "(ai_cache is restored empty by design: the dump holds its schema only.)"
 
 if [ -z "$scratch" ]; then
   echo "Seeding the admin and viewer accounts (the dump has no users)..."
