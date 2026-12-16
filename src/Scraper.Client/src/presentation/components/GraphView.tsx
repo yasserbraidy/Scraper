@@ -1,7 +1,9 @@
 import cytoscape, { type Core } from 'cytoscape';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { toElements } from '../../domain/graphElements';
 import type { GraphEdge, Subgraph } from '../../domain/models';
+import { Icon } from './common';
 
 const COLORS: Record<string, string> = {
   Job: '#0f766e',
@@ -20,6 +22,7 @@ export function GraphView({ graph, onSelectNode }: { graph: Subgraph; onSelectNo
   const box = useRef<HTMLDivElement>(null);
   const cy = useRef<Core | null>(null);
   const [selected, setSelected] = useState<GraphEdge | null>(null);
+  const [maximized, setMaximized] = useState(false);
   const names = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n.name])), [graph.nodes]);
   const edges = useMemo(() => new Map(graph.edges.map((e) => [e.id, e])), [graph.edges]);
   const pick = useRef(onSelectNode);
@@ -48,11 +51,39 @@ export function GraphView({ graph, onSelectNode }: { graph: Subgraph; onSelectNo
       instance.destroy();
       cy.current = null;
     };
-  }, [graph, edges]);
+  }, [graph, edges, maximized]);
 
-  return (
-    <div className="graph-view">
-      <div ref={box} className="graph-canvas" role="img" aria-label="Knowledge subgraph" />
+  // The canvas changes size when maximized (or restored): redraw it to fit, and let Esc restore it.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const g = cy.current;
+      if (!g) return;
+      g.resize();
+      g.fit(undefined, 32);
+      // A small graph should not be blown up to fill the screen.
+      if (g.zoom() > 1.3) {
+        g.zoom({ level: 1.3, renderedPosition: { x: g.width() / 2, y: g.height() / 2 } });
+        g.center();
+      }
+    });
+    if (!maximized) return () => cancelAnimationFrame(frame);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMaximized(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [maximized]);
+
+  const view = (
+    <div className={`graph-view${maximized ? ' maximized' : ''}`} role={maximized ? 'dialog' : undefined} aria-modal={maximized || undefined} aria-label={maximized ? 'Knowledge graph' : undefined}>
+      <div className="graph-stage">
+        <div ref={box} className="graph-canvas" role="img" aria-label="Knowledge subgraph" />
+        <button type="button" className="graph-max small" onClick={() => setMaximized((m) => !m)} aria-pressed={maximized} title={maximized ? 'Back to the panel (Esc)' : 'Maximize the graph'}>
+          <Icon name={maximized ? 'shrink' : 'expand'} />
+          {maximized ? 'Close' : 'Maximize'}
+        </button>
+      </div>
       <div className="graph-legend">
         {Object.entries(COLORS).map(([type, color]) => (
           <span key={type}>
@@ -80,4 +111,6 @@ export function GraphView({ graph, onSelectNode }: { graph: Subgraph; onSelectNo
       )}
     </div>
   );
+  // Maximized, it is drawn on the page itself so the side panel cannot clip or cover it.
+  return maximized ? createPortal(view, document.body) : view;
 }

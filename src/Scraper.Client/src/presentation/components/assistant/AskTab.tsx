@@ -21,6 +21,8 @@ export function AskTab({ active }: { active: boolean }) {
   const [question, setQuestion] = useState('');
   const [mode, setMode] = useState<AskMode>('rag');
   const [site, setSite] = useState('');
+  // The conversation being renamed (its title shows as an input) and the name typed so far.
+  const [renaming, setRenaming] = useState<{ id: string; title: string } | null>(null);
   const sites = useSites();
   const ask = useAsk();
   const convs = useConversations();
@@ -56,6 +58,11 @@ export function AskTab({ active }: { active: boolean }) {
     );
   }
 
+  function commitRename() {
+    if (renaming) convs.rename(renaming.id, renaming.title);
+    setRenaming(null);
+  }
+
   function submit(e: FormEvent) {
     e.preventDefault();
     send(question);
@@ -71,7 +78,34 @@ export function AskTab({ active }: { active: boolean }) {
           <Icon name="queue" />
           History{convs.list.length > 0 ? ` (${convs.list.length})` : ''}
         </button>
-        <span className="chat-title">{view === 'history' ? 'Past conversations' : (convs.current?.title ?? 'New conversation')}</span>
+        {renaming && view === 'chat' ? (
+          <input
+            className="chat-title-edit"
+            aria-label="Conversation name"
+            autoFocus
+            maxLength={80}
+            value={renaming.title}
+            onChange={(e) => setRenaming({ ...renaming, title: e.target.value })}
+            onBlur={commitRename}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') commitRename();
+              if (e.key === 'Escape') setRenaming(null);
+            }}
+          />
+        ) : (
+          <span className="chat-title">{view === 'history' ? 'Past conversations' : (convs.current?.title ?? 'New conversation')}</span>
+        )}
+        {view === 'chat' && convs.current && !renaming && (
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Rename this conversation"
+            title="Rename"
+            onClick={() => convs.current && setRenaming({ id: convs.current.id, title: convs.current.title })}
+          >
+            <Icon name="edit" />
+          </button>
+        )}
         <button type="button" className="small" onClick={() => {
             convs.startNew();
             shuffle();
@@ -99,6 +133,19 @@ export function AskTab({ active }: { active: boolean }) {
                   <small>
                     {c.turns.length} {c.turns.length === 1 ? 'question' : 'questions'} · {when(c.updatedAt)}
                   </small>
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label={`Rename “${c.title}”`}
+                  title="Rename"
+                  onClick={() => {
+                    convs.open(c.id);
+                    setRenaming({ id: c.id, title: c.title });
+                    setView('chat');
+                  }}
+                >
+                  <Icon name="edit" />
                 </button>
                 <button type="button" className="icon-btn" aria-label={`Delete “${c.title}”`} title="Delete" onClick={() => convs.remove(c.id)}>
                   <Icon name="close" />

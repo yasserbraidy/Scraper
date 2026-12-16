@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_CONVERSATIONS, normalize, titleOf, type Conversation } from './conversations';
+import { MAX_CONVERSATIONS, normalize, titleOf, trim, type Conversation } from './conversations';
 
 const conv = (id: string, updatedAt: number, turns: Conversation['turns'] = []): Conversation => ({ id, title: id, updatedAt, turns });
 
@@ -22,5 +22,11 @@ describe('conversations', () => {
   it('turns an unanswered question into an error after a reload', () => {
     const out = normalize([conv('a', 1, [{ id: 1, question: 'q', mode: 'rag' }])]);
     expect(out[0].turns[0].error).toContain('No answer');
+  });
+
+  /** A question that is still being answered in this session must not be marked as failed: only conversations loaded from storage are normalized. */
+  it('trim keeps an in-flight question pending', () => {
+    const out = trim([conv('a', 1, [{ id: 1, question: 'q', mode: 'rag' }])]);
+    expect(out[0].turns[0].error).toBeUndefined();
   });
 });

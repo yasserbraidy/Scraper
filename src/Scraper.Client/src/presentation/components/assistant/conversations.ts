@@ -25,12 +25,14 @@ export function titleOf(question: string): string {
   return t.length > 60 ? `${t.slice(0, 57)}…` : t;
 }
 
-/** Newest first, capped, and an answer that never arrived (page closed mid-request) becomes an explicit error instead of a spinner. */
+/** Newest first, and capped. */
+export function trim(list: Conversation[]): Conversation[] {
+  return [...list].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, MAX_CONVERSATIONS);
+}
+
+/** For conversations loaded from storage: an answer that never arrived (page closed mid-request) becomes an explicit error instead of a spinner. */
 export function normalize(list: Conversation[]): Conversation[] {
-  return [...list]
-    .sort((a, b) => b.updatedAt - a.updatedAt)
-    .slice(0, MAX_CONVERSATIONS)
-    .map((c) => ({
+  return trim(list).map((c) => ({
       ...c,
       turns: c.turns.map((t) => (t.result || t.error ? t : { ...t, error: 'No answer: the page was closed before it arrived.' })),
     }));
@@ -77,7 +79,7 @@ export function useConversations() {
         const next: Conversation = existing
           ? { ...existing, updatedAt: Date.now(), turns: [...existing.turns, turn] }
           : { id, title: titleOf(turn.question), updatedAt: Date.now(), turns: [turn] };
-        return normalize([next, ...l.filter((c) => c.id !== id)]);
+        return trim([next, ...l.filter((c) => c.id !== id)]);
       });
       return id;
     },
@@ -86,6 +88,11 @@ export function useConversations() {
 
   const patchTurn = useCallback((convId: string, turnId: number, patch: Partial<Turn>) => {
     setList((l) => l.map((c) => (c.id === convId ? { ...c, turns: c.turns.map((t) => (t.id === turnId ? { ...t, ...patch } : t)) } : c)));
+  }, []);
+
+  /** Gives a conversation a name of the user's choosing (an empty name falls back to the first question). */
+  const rename = useCallback((id: string, title: string) => {
+    setList((l) => l.map((c) => (c.id === id ? { ...c, title: title.trim() ? title.trim().slice(0, 80) : titleOf(c.turns[0]?.question ?? '') } : c)));
   }, []);
 
   const remove = useCallback((id: string) => {
@@ -98,5 +105,5 @@ export function useConversations() {
     setCurrentId(null);
   }, []);
 
-  return { list, current, currentId, open: setCurrentId, startNew: () => setCurrentId(null), addTurn, patchTurn, remove, clearAll };
+  return { list, current, currentId, open: setCurrentId, startNew: () => setCurrentId(null), addTurn, patchTurn, rename, remove, clearAll };
 }

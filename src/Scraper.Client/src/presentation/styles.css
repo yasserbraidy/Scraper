@@ -2439,3 +2439,45 @@ button.primary:focus-visible {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ───────── Graph maximize, rename ───────── */
+.graph-stage {
+  position: relative;
+}
+.graph-max {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--surface);
+}
+.graph-view.maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  grid-template-rows: 1fr auto auto;
+  overflow: auto;
+  animation: pop-in 0.2s ease-out;
+}
+.graph-view.maximized .graph-stage {
+  min-height: 0;
+}
+.graph-view.maximized .graph-canvas,
+.tab-scroll .graph-view.maximized .graph-canvas {
+  height: 100%;
+  min-height: 55vh;
+}
+.chat-title-edit {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-weight: 600;
+}
+.chat-bar .icon-btn {
+  flex: none;
+}
