@@ -377,3 +377,18 @@ $3 gate. Time: crawl about 6 minutes (arbeitnow is limited to 0.5 requests per s
 
 Crawl limits chosen to match the sample (120 pages per site): arbeitnow `maxPages` 160, weworkremotely `maxPages` 140, mode Full, started with
 `scripts/api-post.mjs` (new; reads the login from the environment like `scripts/api.mjs`, prints no credential). remoteok is not crawled and stays excluded from AI.
+
+## Run 7, stage 2: crawl and indexing (2026-12-16, times UTC)
+
+| Step | Observation |
+|---|---|
+| 12:02 | 3 workers started, queues empty of real-site jobs (only 21 old dead letters in `crawl.dlq`) |
+| 12:03:20 | crawls started with `scripts/api-post.mjs`: arbeitnow (maxPages 160), weworkremotely (maxPages 140), Full |
+| about 12:10 | both crawls Completed (about 7 minutes); the AI queue was draining |
+| 12:11 | **55 AI jobs dead-lettered**: "The provider rate limit is exhausted" (3 workers x prefetch 4 hit the OpenAI limit): 53 ExtractGraph, 2 EmbedChunks |
+| 12:16 | scaled to 1 worker, deleted the 55 `ai_dead_letters` rows (manual data fix: the reconciler skips dead keys), the reconciler re-queued them (44 + 19 jobs) |
+| 12:20 | all done: 0 dead letters, 0 chunks without embedding, 0 page versions without an extraction log row |
+
+Pages after the run: arbeitnow 265 (160 seen today, 145 of them new), weworkremotely 237 (140 seen today, 117 new). **202 older sample pages were not
+seen in this crawl** (the crawler does not mark unseen pages removed), so the database holds the new pages **and** the old ones. Current chunks 3,668
+(arbeitnow 1,892, weworkremotely 1,776), graph nodes 2,109, edges 4,161, evidence rows 5,497. `ai_usage` total $1.2035 -> $1.8757 (about $0.67 added, including about $0.03 of rehearsal questions).
