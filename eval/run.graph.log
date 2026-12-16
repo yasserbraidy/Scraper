@@ -1,0 +1,42 @@
+q01 single-fact   answered=false recall=1 correct=false grounded=-
+q02 single-fact   answered=true recall=1 correct=true grounded=true
+q03 single-fact   answered=true recall=1 correct=true grounded=true
+q04 single-fact   answered=false recall=0 correct=false grounded=-
+q05 single-fact   answered=true recall=1 correct=true grounded=true
+q06 single-fact   answered=true recall=1 correct=true grounded=false
+q07 single-fact   answered=true recall=1 correct=true grounded=true
+q08 single-fact   answered=true recall=0 correct=false grounded=true
+q09 single-fact   answered=true recall=1 correct=false grounded=true
+q10 single-fact   answered=true recall=1 correct=true grounded=true
+q11 multi-source  answered=false recall=0 correct=false grounded=-
+q12 multi-source  answered=true recall=0.5 correct=false grounded=true
+q13 multi-source  answered=true recall=1 correct=false grounded=true
+q14 multi-source  answered=false recall=1 correct=false grounded=-
+q15 multi-source  answered=true recall=1 correct=true grounded=false
+q16 multi-source  answered=true recall=1 correct=true grounded=true
+q17 multi-hop     answered=true recall=0.5 correct=false grounded=false
+q18 multi-hop     answered=true recall=0.5 correct=false grounded=false
+q19 multi-hop     answered=true recall=1 correct=false grounded=false
+q20 multi-hop     answered=true recall=1 correct=false grounded=false
+q21 multi-hop     answered=true recall=1 correct=true grounded=true
+q22 multi-hop     answered=true recall=1 correct=false grounded=true
+q23 multi-hop     answered=true recall=1 correct=false grounded=true
+q24 multi-hop     answered=true recall=0.5 correct=false grounded=false
+q25 listing       answered=true recall=0.5 correct=true grounded=true
+q26 listing       answered=true recall=0.6666666666666666 correct=true grounded=true
+q27 unanswerable  answered=false recall=- correct=- grounded=-
+q28 unanswerable  answered=false recall=- correct=- grounded=-
+q29 unanswerable  answered=false recall=- correct=- grounded=-
+q30 unanswerable  answered=false recall=- correct=- grounded=-
+
+Mode graph: 30 questions
+Recall@5          77.6%
+Correctness       42.3% (judge)
+Groundedness     68.2% of answers fully supported by their citations
+Refusal rate      100.0% on unanswerable
+False refusals    15.4% on answerable
+  single-fact   n=10 recall=80.0% correct=60.0% grounded=87.5% refusal=n/a
+  multi-source  n=6 recall=75.0% correct=33.3% grounded=75.0% refusal=n/a
+  multi-hop     n=8 recall=81.3% correct=12.5% grounded=37.5% refusal=n/a
+  listing       n=2 recall=58.3% correct=100.0% grounded=100.0% refusal=n/a
+  unanswerable  n=4 recall=n/a correct=n/a grounded=n/a refusal=100.0%
