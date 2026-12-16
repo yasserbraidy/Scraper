@@ -1621,8 +1621,8 @@
   {
     "id": "q19",
     "category": "multi-hop",
-    "question": "Which tool does Camunda's Senior Site Reliability Engineer role list as a must-have, and is Python required or nice-to-have?",
-    "expected_answer": "Kubernetes is a must-have. Python (or Go) is a nice-to-have, not required.",
+    "question": "Is Kubernetes a must-have for Camunda's Senior Site Reliability Engineer role, and is Python required or nice-to-have?",
+    "expected_answer": "Yes, Kubernetes is a must-have. Python (or Go) is a nice-to-have, not required.",
     "source_urls": [
       "https://www.arbeitnow.com/jobs/companies/camunda/remote-senior-site-reliability-engineer-440254"
     ],
