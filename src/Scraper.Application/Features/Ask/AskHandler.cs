@@ -66,6 +66,13 @@ public sealed class AskHandler(
             var o = options.Value;
             var seeds = await graph.LinkEntitiesAsync(EntityResolver.NormalizeText(question), 6, ct);
             var linkedBy = "entities";
+            if (seeds.Count == 0)
+            {
+                // A misspelt name ("kubernets") has no exact alias; accept names a couple of edits away.
+                seeds = await graph.LinkFuzzyAsync(EntityResolver.NormalizeText(question), 6, ct);
+                linkedBy = "fuzzy";
+            }
+
             if (seeds.Count == 0 && o.GraphLinkMaxDistance > 0)
             {
                 // No node name occurs in the question: fall back to meaning (node embeddings). A failed embedding is just "no link".

@@ -22,6 +22,7 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
     private sealed record EvidenceRow(Guid EdgeId, Guid ChunkId, string SourceUrl, string Span);
     private sealed record NodeInfoRow(Guid Id, string Type, string Name);
     private sealed record HitRow(Guid Id, string Type, string Name, int Degree);
+    private sealed record AliasRow(Guid NodeId, string Normalized);
     private sealed record CountRow(string Key, long Count);
     private sealed record TotalRow(long Value);
     private sealed record MergeRow(string Type, string Node, string Merged, string Rule);
@@ -154,6 +155,26 @@ public sealed class GraphRepository(AppDbContext db, TimeProvider clock) : IGrap
              ORDER BY length(n.name) DESC, n.name
              LIMIT {take}
              """).ToListAsync(ct)).Select(r => new GraphNodeHit(r.Id, r.Type, r.Name, r.Degree)).ToList();
+
+    public async Task<IReadOnlyList<GraphNodeHit>> LinkFuzzyAsync(string normalizedText, int take, CancellationToken ct)
+    {
+        // The alias table is small (one row per name of a node), so the comparison is done in memory.
+        var aliases = await db.Database.SqlQuery<AliasRow>(
+            $"""SELECT a.node_id AS "NodeId", a.normalized AS "Normalized" FROM kg_alias a WHERE length(a.normalized) >= {AliasMatcher.MinLength}""").ToListAsync(ct);
+        var ids = AliasMatcher.Match(normalizedText, aliases.Select(a => (a.NodeId, a.Normalized))).Take(take).ToArray();
+        if (ids.Length == 0)
+        {
+            return [];
+        }
+
+        var hits = (await db.Database.SqlQuery<HitRow>(
+            $"""
+             SELECT n.id AS "Id", n.type AS "Type", n.name AS "Name",
+                    (SELECT count(*) FROM kg_edge e WHERE e.source_id = n.id OR e.target_id = n.id)::int AS "Degree"
+             FROM kg_node n WHERE n.id = ANY({ids})
+             """).ToListAsync(ct)).Select(r => new GraphNodeHit(r.Id, r.Type, r.Name, r.Degree)).ToDictionary(h => h.Id);
+        return ids.Where(hits.ContainsKey).Select(i => hits[i]).ToList();
+    }
 
     public async Task<SubgraphDto> TraverseAsync(IReadOnlyList<Guid> seeds, int depth, int maxEdges, CancellationToken ct)
     {

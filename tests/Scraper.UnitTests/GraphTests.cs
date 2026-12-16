@@ -929,4 +929,33 @@ public class GraphTests
         Assert.Empty(GraphRanking.FairShare(Edges(Guid.NewGuid(), 3), 0));
         Assert.Empty(GraphRanking.FairShare([], 5));
     }
+
+    // --- typo-tolerant linking ---
+
+    /// <summary>A misspelt skill name in a question still finds the node (one edit away), while unrelated words and short names do not match.</summary>
+    [Fact]
+    public void Alias_matcher_finds_a_misspelt_name_but_not_unrelated_words()
+    {
+        var kube = Guid.NewGuid();
+        var react = Guid.NewGuid();
+        var go = Guid.NewGuid();
+        var aliases = new[] { (kube, "kubernetes"), (react, "react"), (go, "go") };
+
+        Assert.Equal([kube], AliasMatcher.Match("who needs kubernets", aliases));
+        Assert.Equal([kube], AliasMatcher.Match("kubernetess experience", aliases));
+        Assert.Empty(AliasMatcher.Match("who needs docker", aliases));
+        Assert.Empty(AliasMatcher.Match("who knows gp", aliases)); // names under five characters are never fuzzy-matched
+    }
+
+    /// <summary>Two names that differ by more than the allowed edits do not match, and a multi-word alias is matched across words.</summary>
+    [Fact]
+    public void Alias_matcher_respects_the_edit_limit_and_multi_word_names()
+    {
+        var a = Guid.NewGuid();
+        var b = Guid.NewGuid();
+        var aliases = new[] { (a, "senior site reliability engineer"), (b, "python") };
+
+        Assert.Equal([a], AliasMatcher.Match("a senior site reliabilty engineer role", aliases));
+        Assert.Empty(AliasMatcher.Match("pytorch", aliases));
+    }
 }

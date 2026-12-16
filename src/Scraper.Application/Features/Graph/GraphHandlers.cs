@@ -19,7 +19,20 @@ public sealed class SearchGraphValidator : AbstractValidator<SearchGraphQuery>
 public sealed class SearchGraphHandler(IGraphRepository graph) : IQueryHandler<SearchGraphQuery, IReadOnlyList<GraphNodeHit>>
 {
     public async Task<Result<IReadOnlyList<GraphNodeHit>>> Handle(SearchGraphQuery request, CancellationToken ct) =>
-        Result<IReadOnlyList<GraphNodeHit>>.Success(await graph.SearchNodesAsync(request.Text, request.Type, request.Take, ct));
+        Result<IReadOnlyList<GraphNodeHit>>.Success(await SearchWithTypoFallbackAsync(request, ct));
+
+    private async Task<IReadOnlyList<GraphNodeHit>> SearchWithTypoFallbackAsync(SearchGraphQuery request, CancellationToken ct)
+    {
+        var hits = await graph.SearchNodesAsync(request.Text, request.Type, request.Take, ct);
+        if (hits.Count > 0)
+        {
+            return hits;
+        }
+
+        // Nothing contains the text: try names a couple of edits away (a typo), then honour the type filter.
+        var fuzzy = await graph.LinkFuzzyAsync(Domain.Graph.EntityResolver.NormalizeText(request.Text), request.Take, ct);
+        return request.Type is null ? fuzzy : fuzzy.Where(h => h.Type == request.Type).ToList();
+    }
 }
 
 /// <summary>The neighbourhood of one node up to <paramref name="Depth"/> hops, with the evidence of every edge.</summary>

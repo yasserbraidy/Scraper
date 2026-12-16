@@ -282,6 +282,15 @@ internal sealed class FakeGraph : IGraphRepository
         return Task.FromResult<IReadOnlyList<GraphNodeHit>>(Seeds);
     }
 
+    public List<GraphNodeHit> FuzzySeeds { get; } = [];
+    public string? FuzzyQuestion { get; private set; }
+
+    public Task<IReadOnlyList<GraphNodeHit>> LinkFuzzyAsync(string normalizedText, int take, CancellationToken ct)
+    {
+        FuzzyQuestion = normalizedText;
+        return Task.FromResult<IReadOnlyList<GraphNodeHit>>(FuzzySeeds);
+    }
+
     public Task<SubgraphDto> TraverseAsync(IReadOnlyList<Guid> seeds, int depth, int maxEdges, CancellationToken ct)
     {
         TraversedDepth = depth;

@@ -56,6 +56,9 @@ public interface IGraphRepository
     /// <summary>Nodes whose any alias occurs in the question (both given in normalized form), longest names first.</summary>
     Task<IReadOnlyList<GraphNodeHit>> LinkEntitiesAsync(string normalizedQuestion, int take, CancellationToken ct);
 
+    /// <summary>Typo-tolerant version of <see cref="LinkEntitiesAsync"/>: nodes with an alias a few edits away from a word of the text, nearest first.</summary>
+    Task<IReadOnlyList<GraphNodeHit>> LinkFuzzyAsync(string normalizedText, int take, CancellationToken ct);
+
     /// <summary>Recursive traversal from the seeds, up to <paramref name="depth"/> hops, in both edge directions, at most <paramref name="maxEdges"/> edges.</summary>
     Task<SubgraphDto> TraverseAsync(IReadOnlyList<Guid> seeds, int depth, int maxEdges, CancellationToken ct);
 
