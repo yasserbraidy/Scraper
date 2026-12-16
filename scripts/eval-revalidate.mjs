@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
+const FRESH_SINCE = process.env.FRESH_SINCE ?? new Date().toISOString().slice(0, 10); // pages must have been fetched on or after this date
 const questions = JSON.parse(readFileSync(new URL('../eval/questions.json', import.meta.url), 'utf8'));
 
 function psql(sql) {
@@ -34,7 +35,7 @@ for (const q of questions) {
   const found = {};
   let text = '';
   for (const u of urls) {
-    const rows = psql(`select text from page_chunks where is_current and source_url = '${esc(u)}' order by chunk_index`).trim();
+    const rows = psql(`select c.heading_path || E'\\n' || c.text from page_chunks c join pages p on p.id = c.page_id where c.is_current and c.source_url = '${esc(u)}' and p.last_seen_at >= date '${FRESH_SINCE}' order by c.chunk_index`).trim();
     found[u] = rows.length > 0;
     text += `\n${rows}`;
   }
@@ -42,7 +43,7 @@ for (const q of questions) {
   const toks = tokensOf(q.expected_answer);
   const missing = toks.filter((t) => !hay.includes(norm(t)));
   const allSources = urls.length > 0 && Object.values(found).every(Boolean);
-  const verdict = !allSources ? 'invalid: source page missing' : missing.length === 0 ? 'valid' : `check: missing ${missing.join(' | ')}`;
+  const verdict = !allSources ? 'invalid: source page missing or not re-fetched' : missing.length === 0 ? 'valid' : `check: missing ${missing.join(' | ')}`;
   report.push({ id: q.id, category: q.category, verdict, sources: `${Object.values(found).filter(Boolean).length}/${urls.length}`, missing });
 }
 writeFileSync(new URL('../eval/revalidate.json', import.meta.url), JSON.stringify(report, null, 2));

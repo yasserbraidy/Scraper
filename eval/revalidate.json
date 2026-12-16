@@ -1,0 +1,216 @@
+[
+  {
+    "id": "q01",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q02",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q03",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q04",
+    "category": "single-fact",
+    "verdict": "check: missing We Work Remotely",
+    "sources": "1/1",
+    "missing": [
+      "We Work Remotely"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q06",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q07",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q08",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q09",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q10",
+    "category": "single-fact",
+    "verdict": "valid",
+    "sources": "1/1",
+    "missing": []
+  },
+  {
+    "id": "q11",
+    "category": "multi-source",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q12",
+    "category": "multi-source",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q13",
+    "category": "multi-source",
+    "verdict": "check: missing 57",
+    "sources": "2/2",
+    "missing": [
+      "57"
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "multi-source",
+    "verdict": "check: missing The Senior Engineer | Build (posted",
+    "sources": "2/2",
+    "missing": [
+      "The Senior Engineer",
+      "Build (posted"
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "multi-source",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q16",
+    "category": "multi-source",
+    "verdict": "check: missing The Global Client Lead",
+    "sources": "2/2",
+    "missing": [
+      "The Global Client Lead"
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q18",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q19",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q20",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q21",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q22",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q23",
+    "category": "multi-hop",
+    "verdict": "valid",
+    "sources": "2/2",
+    "missing": []
+  },
+  {
+    "id": "q24",
+    "category": "multi-hop",
+    "verdict": "check: missing Other Cologne | Impuls Energy Trading GmbH (Intraday Power Trader (m/w/d))",
+    "sources": "2/2",
+    "missing": [
+      "Other Cologne",
+      "Impuls Energy Trading GmbH (Intraday Power Trader (m/w/d))"
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "listing",
+    "verdict": "valid",
+    "sources": "6/6",
+    "missing": []
+  },
+  {
+    "id": "q26",
+    "category": "listing",
+    "verdict": "valid",
+    "sources": "3/3",
+    "missing": []
+  },
+  {
+    "id": "q27",
+    "category": "unanswerable",
+    "verdict": "unanswerable (check by hand)"
+  },
+  {
+    "id": "q28",
+    "category": "unanswerable",
+    "verdict": "unanswerable (check by hand)"
+  },
+  {
+    "id": "q29",
+    "category": "unanswerable",
+    "verdict": "unanswerable (check by hand)"
+  },
+  {
+    "id": "q30",
+    "category": "unanswerable",
+    "verdict": "unanswerable (check by hand)"
+  }
+]
