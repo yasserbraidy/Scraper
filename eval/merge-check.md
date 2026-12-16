@@ -1,148 +1,149 @@
-# Merge check: 20 random entity merges (hand check)
+# Merge check: 20 entity merges (hand check)
 
-Source: `kg_merge_log` of the database in `db/dump.sql.gz` (87 merges: exact 64, llm 14, alias 9). 20 rows drawn at random, so the rules appear roughly in proportion; `exact` merges are the least risky.
-For each row: the node that was kept, the name that was merged into it, the rule, and one stored evidence span that contains each name (from `kg_evidence`, on edges of the kept node).
-Tick **Human** after reading: correct = the two names are the same real-world entity; wrong = they are different entities.
+Seed: **20261216** (`MERGE_SEED=20261216 node scripts/merge-check.mjs` rebuilds this selection from the same database).
 
-**Reading note (found while generating this file):** 14 of the 20 sampled rows are `Job` nodes whose stored name carries listing-card text from the We Work Remotely page (age, company, "HQ: ...", contract type, salary), for example "Online English Teacher 18d Native Camp HQ: Japan ...". The merge joins the clean title to that long name. Such a name is often not found verbatim in the evidence text, which is why many snippet lines say so. The merges look right (same job), but the long names are a defect of the extraction (job names are not cleaned), not something the merge check measures.
+Source: `kg_merge_log` (87 merges in total: exact 64, llm 14, alias 9). Excluded: Job nodes whose names carry listing-card text and nodes without any stored evidence, 64 merges. Eligible: 23 merges (Location 14, Skill 9); 20 drawn with the seed.
 
-## 1. Job: "Telehealth Therapist (Remote, Maryland license) 7d Folio HQ: San Francisco, CA Contract $50,000 - $74,999 USD 🇺🇸 United States of America" merged into "Telehealth Therapist (Remote, Maryland license)"
+For each row: the kept node, the name merged into it, the rule, and one source snippet per name (evidence span if one contains the name, otherwise the text of an evidence chunk of the kept node).
+Tick **Human**: correct = the two names are the same real-world entity; wrong = they are different entities.
 
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
+## 1. Skill: "GCP" merged into "Google Cloud"
+
+- Rule: `alias`
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/0g/remote-senior-devops-engineer-314207 | span: "Our platform runs on five providers: Google Cloud"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/proxify-ab-senior-data-engineer-5 | span: "Familiarity with cloud platforms (AWS, GCP, or Azure)."
 - Human: [ ] correct   [ ] wrong
 
-## 2. Job: "Online English Teacher" merged into "Online English Teacher 18d Native Camp HQ: Japan Featured Contract Anywhere in the World"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/native-camp-online-english-teacher-37 | .... Join us today to experience the benefits that we provide. ONLINE ENGLISH TEACHER (Home-Based job position) What we offer: ・Complete flexibility (24/7) ・100% remote ・Easy-to-follow teaching materials provided ・No minimu...
-- Human: [ ] correct   [ ] wrong
-
-## 3. Skill: "Excel" merged into "Microsoft Excel"
+## 2. Skill: "BigQuery" merged into "Google BigQuery"
 
 - Rule: `llm`
-- Kept name snippet: https://www.arbeitnow.com/jobs/companies/access-destination-services/remote-portfolio-accountant-384566 | Proficiency in Microsoft Excel
-- Merged name snippet: https://weworkremotely.com/remote-jobs/aecom-proposal-specialist-iii | A strong working knowledge of Adobe Creative Cloud, including InDesign and Acrobat, as well as Microsoft Word, Excel and PowerPoint.
+- Kept name snippet: https://weworkremotely.com/remote-jobs/proxify-ab-senior-data-engineer-5 | span: "Experience with data warehouse platforms (e.g., Amazon Redshift, Google BigQuery, Snowflake)."
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535 | span: "Familiarity with modern data stack tools (e.g., Snowflake, dbt, BigQuery)."
 - Human: [ ] correct   [ ] wrong
 
-## 4. Job: "Customer Happiness Advocate (Remote - Canada)" merged into "Customer Happiness Advocate (Remote - Canada) 13d Boosted listing Turtles HQ: Finland Boosted Full-Time 🇨🇦 Canada"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/turtles-customer-happiness-advocate-remote-canada | ...h an office in Helsinki, Finland and remote teams globally. Customer Happiness Advocate (Remote - Canada) Job description Are you looking to join a high growth tech company? Are you passionate about people? Then we are l...
-- Human: [ ] correct   [ ] wrong
-
-## 5. Skill: "Artificial Intelligence" merged into "artificial intelligence (AI)"
+## 3. Skill: "SIEM" merged into "SIEM/SOAR"
 
 - Rule: `llm`
-- Kept name snippet: https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer | you'll use artificial intelligence (AI) as a genuine part of your daily engineering work
-- Merged name snippet: https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer | you'll use artificial intelligence (AI) as a genuine part of your daily engineering work
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563 | span: "Background in AI/ML-driven security, SIEM/SOAR, detection and response, or cloud security platforms."
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/artemis/remote-senior-account-executive-enterprise-69563 | span: "Background in AI/ML-driven security, SIEM/SOAR, detection and response, or cloud security platforms."
 - Human: [ ] correct   [ ] wrong
 
-## 6. Location: "München" merged into "Munich"
+## 4. Skill: "Software Localization" merged into "localization"
+
+- Rule: `llm`
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-shona-ui-technical-marketing-remote-128387 | span: "excel at software localization"
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-shona-ui-technical-marketing-remote-128387 | span: "excel at software localization"
+- Human: [ ] correct   [ ] wrong
+
+## 5. Skill: "Customer Service Skills" merged into "Customer Service"
+
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/remote-jobs/disabled-veteran-solutions-customer-service-agent-fully-remote | span: "experienced customer service professionals who are confident managing inbound calls, navigating multiple computer systems, solving problems, and providing accurate, compassionate assistance"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/nogigiddy-entry-level-account-manager-4 | chunk text: "... - Communication Skills: Exceptional verbal and written communication skills. - Customer Service Skills: Strong ability to understand and meet client needs. - Organizational Skills: Ability to manage multiple tasks and prioritize effectively. - Interpersonal S..."
+- Human: [ ] correct   [ ] wrong
+
+## 6. Location: "U.S." merged into "United States of America"
 
 - Rule: `alias`
-- Kept name snippet: https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-full-stack-developer-munich-bavaria-147876 | Munich
-- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alexander-thamm-gmbh/principal-devops-engineer-munich-223016 | Standorte in München
+- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-director-business-solutions | span: "region: 🇺🇸 United States of America"
+- Merged name snippet: https://weworkremotely.com/company/discord | span: "Discord HQ: Remote (U.S.)"
 - Human: [ ] correct   [ ] wrong
 
-## 7. Job: "Senior / Staff Threat Intelligence Analyst, Hacks" merged into "Senior / Staff Threat Intelligence Analyst, Hacks 26d TRM Labs HQ: United States Full-Time $100,000 or more USD 🇬🇧 United Kingdom of Great Britain and Northern Ireland 🇸🇬 Singapore 🇺🇸 United Sta"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 8. Location: "Deutschland" merged into "Germany"
+## 7. Location: "München" merged into "Munich"
 
 - Rule: `alias`
-- Kept name snippet: https://weworkremotely.com/company/fivetran | Fivetran HQ: Remote, Germany, EMEA
-- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356 | Du sprichst mindestens verhandlungssicheres Deutsch und wohnst in Deutschland.
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-full-stack-developer-munich-bavaria-147876 | span: "Munich"
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alexander-thamm-gmbh/principal-devops-engineer-munich-223016 | span: "Standorte in München"
 - Human: [ ] correct   [ ] wrong
 
-## 9. Job: "Customer Service Agent - Fully Remote" merged into "Customer Service Agent - Fully Remote 3d Disabled Veteran Solutions HQ: Elizabethtown, Pennsylvania, United States Full-Time USA Only"
+## 8. Skill: "PowerPoint" merged into "MS PowerPoint"
 
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
+- Rule: `llm`
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/alixpartners/executive-recruiting-director-emea-490325 | span: "Proficiency in MS PowerPoint, Teams, Word, and Excel."
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alixpartners/executive-recruiting-director-emea-490325 | span: "Proficiency in MS PowerPoint, Teams, Word, and Excel."
 - Human: [ ] correct   [ ] wrong
 
-## 10. Job: "DeFi Trader" merged into "DeFi Trader 8d Boosted listing Acera HQ: Populierestraat 18/A,9550Herzele BoostedFeatured Full-Time $50,000 - $74,999 USD Anywhere in the World"
+## 9. Location: "Atlanta, Georgia" merged into "Atlanta"
 
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/acera-defi-trader | ...chain technology, and market analysis. We are looking for a DeFi trader to support our trading activities through market research, network analysis, and assessment of decentralized trading opportunities. This position is...
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/company/gusto-inc | span: "HQ: Atlanta, GA"
+- Merged name snippet: https://weworkremotely.com/company/nogigiddy | span: "Atlanta, Georgia"
 - Human: [ ] correct   [ ] wrong
 
-## 11. Job: "Help Desk Technician (Tier 3) 4d Chenega Advanced Solutions and Intelligence Services, LLC HQ: Lorton, Virginia, United States Full-Time $75,000 - $99,999 USD USA Only" merged into "Help Desk Technician (Tier 3)"
-
-- Rule: `exact`
-- Kept name snippet: https://weworkremotely.com/remote-jobs/chenega-advanced-solutions-and-intelligence-services-llc-help-desk-technician-tier-3 | ...Help Desk Technician (Tier 3) Remote Are you ready to enhance your skills and build your career in a rapidly evolving business climate? Are you looking for a career where professional development is embedded in your empl...
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 12. Job: "Remote Stock & Options Trader: Firm-Funded Account + Coaching (Profit Share)" merged into "Remote Stock & Options Trader: Firm-Funded Account + Coaching (Profit Share) 8d Maverick Trading HQ: Salt Lake City, UT, USA Contract Anywhere in the World"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 13. Job: "EU Economic and Financial Policy Specialist" merged into "EU Economic and Financial Policy Specialist 19d QR 8 LTD HQ: London, United Kingdom Contract Anywhere in the World"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/qr-8-ltd-eu-economic-and-financial-policy-specialist | ...We are seeking an experienced EU Economic and Financial Policy Specialist to support research, analysis, and advisory work related to European Union economic governance, financial regulation, monetary policy, and macroec...
-- Human: [ ] correct   [ ] wrong
-
-## 14. Job: "Entry-Level Account Manager" merged into "Entry-Level Account ManagerNew NoGigiddy HQ: Atlanta, Georgia Featured Top 100 Contract Anywhere in the World"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/nogigiddy-entry-level-account-manager-4 | Entry-Level Account Manager
-- Human: [ ] correct   [ ] wrong
-
-## 15. Job: "Director, Customer Services" merged into "Director, Customer Services 5d Elation Health HQ: Remote Full-Time Anywhere in the World"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 16. Job: "Commercial General Liability Claims Representative - Property Damage/Garagekeepers" merged into "Commercial General Liability Claims Representative - Property Damage/GaragekeepersNew Berkshire Hathaway Direct Insurance Company HQ: United States Full-Time $50,000 - $74,999 USD USA Only"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 17. Job: "Enterprise Customer Success Manager 4d Samsara HQ: Remote Top 100 Full-Time Anywhere in the World" merged into "Enterprise Customer Success Manager"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 18. Job: "Work at Home Call Center Representative (Alabama Only)" merged into "Work at Home Call Center Representative (Alabama Only) 1d InfoCision Management Corporation HQ: Alabama, United States Full-Time $10,000 - $25,000 USD USA Only"
-
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Human: [ ] correct   [ ] wrong
-
-## 19. Location: "US" merged into "United States of America"
+## 10. Skill: "Postgres" merged into "PostgreSQL"
 
 - Rule: `alias`
-- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-director-business-solutions | region: 🇺🇸 United States of America
-- Merged name snippet: https://weworkremotely.com/remote-jobs/abnormal-head-of-ai-security | $100,000 or more USD
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356 | span: "Gutes Wissen über Datenbanken und Datenmodellierung, zum Beispiel mit PostgreSQL"
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356 | span: "Gutes Wissen über Datenbanken und Datenmodellierung, zum Beispiel mit PostgreSQL"
 - Human: [ ] correct   [ ] wrong
 
-## 20. Job: "Senior Analyst, Payment Integrity" merged into "Senior Analyst, Payment IntegrityNew Oscar Health HQ: Remote Full-Time USA Only"
+## 11. Location: "Anywhere in the World" merged into "Remote"
 
-- Rule: `exact`
-- Kept name snippet: (no stored evidence span or evidence chunk contains this exact name)
-- Merged name snippet: https://weworkremotely.com/remote-jobs/oscar-health-senior-analyst-payment-integrity-1 | Oscar Health is hiring a Senior Analyst, Payment Integrity
+- Rule: `alias`
+- Kept name snippet: https://weworkremotely.com/company/kit | span: "Kit HQ: Remote"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/abnormal-enterprise-platform-engineer-emea | span: "region: Anywhere in the World"
+- Human: [ ] correct   [ ] wrong
+
+## 12. Location: "Frankfurt" merged into "Frankfurt am Main"
+
+- Rule: `llm`
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/veeamsoftware/remote-senior-sales-engineer-277198 | span: "Standort: Raum Frankfurt am Main, Gießen, Wiesbaden, Darmstadt"
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/veeamsoftware/remote-senior-sales-engineer-277198 | span: "Standort: Raum Frankfurt am Main, Gießen, Wiesbaden, Darmstadt"
+- Human: [ ] correct   [ ] wrong
+
+## 13. Location: "London" merged into "London, England"
+
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/company/veracode | span: "Veracode HQ: London, England;"
+- Merged name snippet: https://weworkremotely.com/company/veracode | span: "Veracode HQ: London, England;"
+- Human: [ ] correct   [ ] wrong
+
+## 14. Location: "New York, NY" merged into "New York"
+
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-sr-manager-enterprise-analytics-g-a | span: "HQ: New York, NY"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/6sense-sr-manager-enterprise-analytics-g-a | span: "HQ: New York, NY"
+- Human: [ ] correct   [ ] wrong
+
+## 15. Location: "USA" merged into "United States of America"
+
+- Rule: `alias`
+- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-director-business-solutions | span: "region: 🇺🇸 United States of America"
+- Merged name snippet: https://weworkremotely.com/company/onit | span: "Onit HQ: Remote - USA"
+- Human: [ ] correct   [ ] wrong
+
+## 16. Skill: "Excel" merged into "Microsoft Excel"
+
+- Rule: `llm`
+- Kept name snippet: https://www.arbeitnow.com/jobs/companies/access-destination-services/remote-portfolio-accountant-384566 | span: "Proficiency in Microsoft Excel"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/aecom-proposal-specialist-iii | span: "A strong working knowledge of Adobe Creative Cloud, including InDesign and Acrobat, as well as Microsoft Word, Excel and PowerPoint."
+- Human: [ ] correct   [ ] wrong
+
+## 17. Location: "US" merged into "United States of America"
+
+- Rule: `alias`
+- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-director-business-solutions | span: "region: 🇺🇸 United States of America"
+- Merged name snippet: https://weworkremotely.com/company/celonis | span: "Celonis HQ: Remote, US"
+- Human: [ ] correct   [ ] wrong
+
+## 18. Location: "Pearland" merged into "Pearland, TX"
+
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/company/oasis-marketing-solutions | span: "Oasis Marketing Solutions HQ: Pearland, TX"
+- Merged name snippet: https://weworkremotely.com/company/oasis-marketing-solutions | span: "Oasis Marketing Solutions HQ: Pearland, TX"
+- Human: [ ] correct   [ ] wrong
+
+## 19. Location: "Deutschland" merged into "Germany"
+
+- Rule: `alias`
+- Kept name snippet: https://weworkremotely.com/company/fivetran | span: "Fivetran HQ: Remote, Germany, EMEA"
+- Merged name snippet: https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356 | span: "Du sprichst mindestens verhandlungssicheres Deutsch und wohnst in Deutschland."
+- Human: [ ] correct   [ ] wrong
+
+## 20. Location: "San Francisco, CA" merged into "San Francisco"
+
+- Rule: `llm`
+- Kept name snippet: https://weworkremotely.com/remote-jobs/6sense-sr-manager-enterprise-analytics-g-a | span: "HQ: San Francisco, CA"
+- Merged name snippet: https://weworkremotely.com/remote-jobs/6sense-sr-manager-enterprise-analytics-g-a | span: "HQ: San Francisco, CA"
 - Human: [ ] correct   [ ] wrong
 
