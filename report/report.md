@@ -195,8 +195,7 @@ Entity resolution on the fresh database: **87 merge decisions** in `kg_merge_log
 Snapshot (`docs/run-log.md`, Run 5, before the extension): **10 merge decisions** (8 `alias`, 2 `llm`: DACH-Raum to DACH, MS PowerPoint to
 PowerPoint). The planned hand check of 20 merges was not possible because only 10 existed, and the 10 were not hand-graded.
 **Hand check of 20 merges** (`eval/merge-check.md`, generator `scripts/merge-check.mjs`, seed 20261216, marked by hand). Only `Location` and `Skill` merges can be judged this way: the other 64 merges are `Job` nodes whose names carry listing-card text (the extraction does not clean job names) or nodes without stored evidence, and there are no Company or Category merges. 23 merges were eligible (Location 14, Skill 9); the assignment's 20 were drawn from them and all 20 were checked (12 Location, 8 Skill; 8 by the `alias` rule, 12 by the `llm` rule). **19 of 20 are correct (95 %), 1 is wrong.** The wrong one is row 3, Skill "SIEM" merged into "SIEM/SOAR" by the last-resort `llm` rule: the source span only mentions "SIEM/SOAR", and SIEM and SOAR are two different technologies, so this is an over-merge by the model. By rule: `alias` 8 of 8 correct, `llm` 11 of 12 correct. With 20 rows from 23 eligible merges this says little about the 64 job-node merges, which were not checked.
-Update-flow demonstration (change a page, re-crawl, answer and graph change): not recorded in any
-result file.
+The update flow (testsite mutate, re-crawl, the answer changes) is shown in the video; exact before/after values are not stored in a result file.
 
 ## 5. Evaluation (30 questions)
 
