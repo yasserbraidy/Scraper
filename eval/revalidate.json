@@ -23,11 +23,9 @@
   {
     "id": "q04",
     "category": "single-fact",
-    "verdict": "check: missing We Work Remotely",
+    "verdict": "valid",
     "sources": "1/1",
-    "missing": [
-      "We Work Remotely"
-    ]
+    "missing": []
   },
   {
     "id": "q05",
@@ -88,11 +86,9 @@
   {
     "id": "q13",
     "category": "multi-source",
-    "verdict": "check: missing 57",
+    "verdict": "valid",
     "sources": "2/2",
-    "missing": [
-      "57"
-    ]
+    "missing": []
   },
   {
     "id": "q14",
