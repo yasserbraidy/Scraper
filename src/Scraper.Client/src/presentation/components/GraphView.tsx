@@ -4,12 +4,12 @@ import { toElements } from '../../domain/graphElements';
 import type { GraphEdge, Subgraph } from '../../domain/models';
 
 const COLORS: Record<string, string> = {
-  Job: '#3b82f6',
-  Company: '#f59e0b',
-  Skill: '#10b981',
-  Location: '#8b5cf6',
-  Category: '#ec4899',
-  Seniority: '#06b6d4',
+  Job: '#0f766e',
+  Company: '#d97706',
+  Skill: '#2563eb',
+  Location: '#64748b',
+  Category: '#65a30d',
+  Seniority: '#e11d48',
 };
 
 /**
@@ -35,7 +35,7 @@ export function GraphView({ graph, onSelectNode }: { graph: Subgraph; onSelectNo
         { selector: 'node', style: { label: 'data(label)', 'font-size': 10, 'text-valign': 'top', 'text-margin-y': -4, 'background-color': (n) => COLORS[n.data('type') as string] ?? '#6b7280', width: 16, height: 16, 'text-wrap': 'ellipsis', 'text-max-width': '120px' } },
         { selector: 'node[depth = 0]', style: { width: 24, height: 24 } },
         { selector: 'edge', style: { label: 'data(label)', 'font-size': 7, 'curve-style': 'bezier', 'target-arrow-shape': 'triangle', width: 1.4, 'line-color': '#94a3b8', 'target-arrow-color': '#94a3b8', 'text-rotation': 'autorotate' } },
-        { selector: 'edge:selected', style: { width: 3, 'line-color': '#3b82f6', 'target-arrow-color': '#3b82f6' } },
+        { selector: 'edge:selected', style: { width: 3, 'line-color': '#0f766e', 'target-arrow-color': '#0f766e' } },
       ],
       minZoom: 0.3,
       maxZoom: 3,
