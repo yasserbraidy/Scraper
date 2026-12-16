@@ -1,50 +1,111 @@
 import { useState } from 'react';
 import { useAiUsage } from '../../application/hooks';
-import type { AiTotals, AiUsageGroup } from '../../domain/models';
-import { ErrorBox, Loading, PageHeader } from '../components/common';
+import type { AiUsageGroup } from '../../domain/models';
+import { AiSummaryCards, num, short, usd } from '../components/aiStats';
+import { Empty, ErrorBox, Loading, PageHeader } from '../components/common';
 
-const usd = (v: number) => `$${v.toFixed(v < 1 ? 4 : 2)}`;
-
-function Table({ title, rows }: { title: string; rows: AiUsageGroup[] }) {
+function Share({ value, max, tone }: { value: number; max: number; tone?: 'ok' }) {
+  const pct = max > 0 ? Math.max(value > 0 ? 2 : 0, (value / max) * 100) : 0;
   return (
-    <section className="card">
-      <h3>{title}</h3>
-      <table className="table">
-        <thead>
-          <tr>
-            <th>{title.replace('By ', '')}</th>
-            <th>Calls</th>
-            <th>Cache hits</th>
-            <th>Tokens in / out</th>
-            <th>Cost</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.key}>
-              <td>{r.key}</td>
-              <td>{r.totals.calls}</td>
-              <td>{r.totals.cacheHits}</td>
-              <td>
-                {r.totals.inputTokens} / {r.totals.outputTokens}
-              </td>
-              <td>{usd(r.totals.costUsd)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <span className={`share${tone ? ` share-${tone}` : ''}`} aria-hidden="true">
+      <span style={{ width: `${pct}%` }} />
+    </span>
+  );
+}
+
+function UsageTable({ title, rows, mono }: { title: string; rows: AiUsageGroup[]; mono?: boolean }) {
+  const maxCost = Math.max(0, ...rows.map((r) => r.totals.costUsd));
+  const totalCost = rows.reduce((s, r) => s + r.totals.costUsd, 0);
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>{title}</h2>
+          <div className="sub">
+            {rows.length} {rows.length === 1 ? 'row' : 'rows'} · {usd(totalCost)} paid
+          </div>
+        </div>
+      </div>
+      <div className="panel-body flush">
+        {rows.length === 0 ? (
+          <Empty>No calls in this period.</Empty>
+        ) : (
+          <div className="table-wrap">
+            <table className="usage-table">
+              <thead>
+                <tr>
+                  <th>{title.replace('By ', '')}</th>
+                  <th className="num">Calls</th>
+                  <th>Cache hits</th>
+                  <th className="num">Tokens in / out</th>
+                  <th className="num">Cost</th>
+                  <th>Share of spend</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => {
+                  const hit = r.totals.calls > 0 ? r.totals.cacheHits / r.totals.calls : 0;
+                  return (
+                    <tr key={r.key}>
+                      <td className={mono ? 'mono' : undefined}>{r.key}</td>
+                      <td className="num">{num(r.totals.calls)}</td>
+                      <td>
+                        <span className="hit">
+                          <Share value={hit} max={1} tone="ok" />
+                          <span>{(hit * 100).toFixed(0)}%</span>
+                        </span>
+                      </td>
+                      <td className="num" title={`${num(r.totals.inputTokens)} in / ${num(r.totals.outputTokens)} out`}>
+                        {short(r.totals.inputTokens)} / {short(r.totals.outputTokens)}
+                      </td>
+                      <td className="num strong">{usd(r.totals.costUsd)}</td>
+                      <td>
+                        <span className="hit">
+                          <Share value={r.totals.costUsd} max={maxCost} />
+                          <span>{totalCost > 0 ? ((r.totals.costUsd / totalCost) * 100).toFixed(0) : 0}%</span>
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
 
-function Stat({ label, totals, note }: { label: string; totals: AiTotals; note?: string }) {
+function DayChart({ rows }: { rows: AiUsageGroup[] }) {
+  if (rows.length === 0) return null;
+  const sorted = [...rows].sort((a, b) => a.key.localeCompare(b.key));
+  const max = Math.max(...sorted.map((r) => r.totals.calls), 1);
   return (
-    <div className="stat">
-      <span>{label}</span>
-      <strong>{usd(totals.costUsd)}</strong>
-      <small>{totals.calls} calls</small>
-      {note && <small>{note}</small>}
-    </div>
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>Calls per day</h2>
+          <div className="sub">Paid calls (solid) and calls served from the cache (light)</div>
+        </div>
+      </div>
+      <div className="panel-body">
+        <div className="day-chart">
+          {sorted.map((r) => {
+            const paid = r.totals.calls - r.totals.cacheHits;
+            return (
+              <div key={r.key} className="day" title={`${r.key}: ${num(paid)} paid, ${num(r.totals.cacheHits)} cached, ${usd(r.totals.costUsd)}`}>
+                <div className="day-bar">
+                  <span className="cached" style={{ height: `${(r.totals.cacheHits / max) * 100}%` }} />
+                  <span className="paid" style={{ height: `${(paid / max) * 100}%` }} />
+                </div>
+                <small>{r.key.slice(5)}</small>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -52,44 +113,31 @@ export function AiCostPage() {
   const [days, setDays] = useState(30);
   const usage = useAiUsage(days);
   const u = usage.data;
-  // A cache hit is recorded at zero cost, so show what it saved: the cached tokens at the average price of the paid calls.
-  const paidTokens = u ? u.real.inputTokens + u.real.outputTokens : 0;
-  const cachedTokens = u ? u.cached.inputTokens + u.cached.outputTokens : 0;
-  const saved = u && paidTokens > 0 ? (u.real.costUsd / paidTokens) * cachedTokens : 0;
-  const ratio = u && u.total.calls > 0 ? u.total.cacheHits / u.total.calls : 0;
   return (
     <>
-      <PageHeader title="AI cost" subtitle="Every model call is recorded: indexing, extraction, answers and judging. Cache hits cost nothing." />
-      <label className="ask-options">
-        Last
-        <select aria-label="Days" value={days} onChange={(e) => setDays(Number.parseInt(e.target.value, 10))}>
-          {[1, 7, 30, 90].map((d) => (
-            <option key={d} value={d}>
-              {d} days
-            </option>
-          ))}
-        </select>
-      </label>
+      <PageHeader title="AI cost" subtitle="Every model call is recorded: indexing, extraction, answers and judging. Cache hits are never billed.">
+        <label className="inline">
+          Period
+          <select aria-label="Days" value={days} onChange={(e) => setDays(Number.parseInt(e.target.value, 10))}>
+            {[1, 7, 30, 90].map((d) => (
+              <option key={d} value={d}>
+                Last {d} days
+              </option>
+            ))}
+          </select>
+        </label>
+      </PageHeader>
       {usage.isLoading && <Loading />}
       {usage.isError && <ErrorBox error={usage.error} />}
       {u && (
         <>
-          <div className="stats">
-            <Stat label="Total spent" totals={u.real} />
-            <Stat
-              label="Served from cache (no charge)"
-              totals={u.cached}
-              note={saved > 0 ? `Saved about ${usd(saved)} (estimate at the average paid price)` : 'Cache hits are never billed'}
-            />
-            <div className="stat">
-              <span>Cache hit ratio</span>
-              <strong>{(ratio * 100).toFixed(1)}%</strong>
-              <small>{u.total.calls} calls in total</small>
-            </div>
+          <AiSummaryCards u={u} />
+          <DayChart rows={u.byDay} />
+          <div className="two-tables">
+            <UsageTable title="By purpose" rows={u.byPurpose} />
+            <UsageTable title="By model" rows={u.byModel} mono />
           </div>
-          <Table title="By purpose" rows={u.byPurpose} />
-          <Table title="By model" rows={u.byModel} />
-          <Table title="By day" rows={u.byDay} />
+          <UsageTable title="By day" rows={[...u.byDay].sort((a, b) => b.key.localeCompare(a.key))} />
         </>
       )}
     </>

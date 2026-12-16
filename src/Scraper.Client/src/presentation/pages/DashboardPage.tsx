@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import {
+  useAiUsage,
   useCrawlDetail,
   useCrawls,
   useDeadLetters,
@@ -15,6 +16,7 @@ import {
 import { isAdmin } from '../../domain/roles';
 import type { Crawl, CrawlMode } from '../../domain/models';
 import { Badge, Empty, ErrorBox, Icon, Loading, PageHeader, Panel, type IconName } from '../components/common';
+import { AiSummaryCards } from '../components/aiStats';
 import { Legend, Lines, StackedBars } from '../components/charts';
 import { formatDateTime, shortId } from '../components/format';
 
@@ -28,13 +30,29 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title="Dashboard" subtitle="Crawl progress, queue and workers, refreshed automatically." live />
-      <SystemPanel />
-      <ChartsRow />
       {admin && <StartCrawlForm onStarted={(id, count) => count === 1 && navigate(`/crawls/${id}`)} />}
+      <SystemPanel />
+      <AiUsageRow />
+      <ChartsRow />
       <CrawlsPanel />
       <CrawlErrors crawlId={latest} />
       {admin && <DeadLetterPanel />}
     </>
+  );
+}
+
+/** AI spend at a glance (last 30 days); the AI cost page has the breakdown. */
+function AiUsageRow() {
+  const usage = useAiUsage(30);
+  if (!usage.data) return null;
+  return (
+    <section className="ai-row" aria-label="AI usage">
+      <div className="ai-row-head">
+        <h2>AI usage · last 30 days</h2>
+        <Link to="/ai-cost">Details →</Link>
+      </div>
+      <AiSummaryCards u={usage.data} />
+    </section>
   );
 }
 

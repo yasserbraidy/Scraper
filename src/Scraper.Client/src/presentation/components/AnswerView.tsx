@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { splitAnswer } from '../../domain/answer';
 import { evidencePath } from '../../domain/graphElements';
 import type { AskResponse } from '../../domain/models';
@@ -10,6 +11,13 @@ import { GraphView } from './GraphView';
  */
 export function AnswerView({ result, idPrefix, compact }: { result: AskResponse; idPrefix: string; compact?: boolean }) {
   const edges = result.subgraph?.edges.length ?? 0;
+  const [copied, setCopied] = useState(false);
+  function copy() {
+    void navigator.clipboard?.writeText(result.answer).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  }
   return (
     <div className="answer-view">
       <div className="ask-head">
@@ -17,6 +25,11 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
         <Badge tone="neutral" plain>
           {result.mode === 'graph' ? 'GraphRAG' : 'RAG'} · {result.stats.retrieval}
         </Badge>
+        {result.stats.cacheHit && (
+          <Badge tone="ok" plain>
+            cached · free
+          </Badge>
+        )}
         {result.stats.removedCitations + result.stats.removedClaims > 0 && (
           <Badge tone="info" plain>
             {result.stats.removedCitations} citation(s) and {result.stats.removedClaims} unsupported sentence(s) removed
@@ -50,7 +63,14 @@ export function AnswerView({ result, idPrefix, compact }: { result: AskResponse;
           ))}
         </ol>
       )}
-      {compact && edges > 0 && <small className="muted">Used {edges} graph edges. Open the Ask page to see the subgraph.</small>}
+      {result.answered && (
+        <div className="answer-tools">
+          <button type="button" className="small" onClick={copy}>
+            {copied ? 'Copied' : 'Copy answer'}
+          </button>
+        </div>
+      )}
+      {compact && edges > 0 && <small className="muted">Used {edges} graph edges. Switch to the Graph tab to explore it.</small>}
       {!compact && result.subgraph && edges > 0 && (
         <>
           <h3>Subgraph used</h3>

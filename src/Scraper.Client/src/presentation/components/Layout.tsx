@@ -2,14 +2,24 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../application/auth';
 import { Icon } from './common';
 import { useTheme } from '../theme';
-import { ChatDock } from './ChatDock';
+import { AssistantPanel } from './assistant/AssistantPanel';
+import { AssistantProvider, useAssistant } from './assistant/context';
 
 export function Layout() {
+  return (
+    <AssistantProvider>
+      <Shell />
+    </AssistantProvider>
+  );
+}
+
+function Shell() {
   const { user, logout } = useAuth();
+  const assistant = useAssistant();
   const { theme, toggle } = useTheme();
   const next = theme === 'dark' ? 'light' : 'dark';
   return (
-    <div className="shell">
+    <div className={`shell${assistant.open ? ' with-assistant' : ''}`}>
       <aside className="sidebar">
         <div className="brand">
           <span className="brand-logo">
@@ -34,18 +44,6 @@ export function Layout() {
             <Icon name="retry" />
             Changes
           </NavLink>
-          <NavLink to="/search">
-            <Icon name="search" />
-            Search
-          </NavLink>
-          <NavLink to="/ask">
-            <Icon name="bolt" />
-            Ask
-          </NavLink>
-          <NavLink to="/graph">
-            <Icon name="link" />
-            Graph
-          </NavLink>
           <NavLink to="/ai-cost">
             <Icon name="shield" />
             AI cost
@@ -54,6 +52,11 @@ export function Layout() {
             <Icon name="docs" />
             Documents
           </NavLink>
+          <span className="nav-label">Assistant</span>
+          <button type="button" className={`nav-action${assistant.open ? ' on' : ''}`} aria-pressed={assistant.open} onClick={assistant.toggle}>
+            <Icon name="spark" />
+            Ask, search, graph
+          </button>
         </nav>
         <button type="button" className="theme-toggle" onClick={toggle} aria-label={`Switch to ${next} mode`}>
           <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
@@ -91,7 +94,13 @@ export function Layout() {
           . Postings remain the property of their publishers.
         </footer>
       </main>
-      <ChatDock />
+      <AssistantPanel />
+      {!assistant.open && (
+        <button type="button" className="chat-fab primary" onClick={() => assistant.show()} aria-label="Open the AI assistant">
+          <Icon name="spark" />
+          Ask AI
+        </button>
+      )}
     </div>
   );
 }

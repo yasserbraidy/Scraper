@@ -255,7 +255,7 @@ h3 {
 }
 .content {
   min-width: 0;
-  max-width: 1280px;
+  max-width: none;
   width: 100%;
   margin: 0 auto;
   padding: 2rem 2.25rem 4rem;
@@ -1301,21 +1301,6 @@ pre.raw {
   border-radius: 999px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
 }
-.chat-dock {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-  min-width: min(380px, 100vw);
-  max-width: min(520px, 100vw);
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.16);
-}
 .chat-head {
   display: flex;
   align-items: center;
@@ -1461,11 +1446,6 @@ td:not(:first-child) {
   color: var(--muted);
   margin-left: 0.3rem;
 }
-@media (max-width: 600px) {
-  .chat-dock {
-    min-width: 100vw;
-  }
-}
 
 @media (max-width: 960px) {
   .shell {
@@ -1486,4 +1466,281 @@ td:first-child {
 td .url {
   overflow-wrap: anywhere;
   word-break: normal;
+}
+
+/* ───────── Docked assistant (its own column; the page shrinks when it opens) ───────── */
+.shell.with-assistant {
+  grid-template-columns: var(--sidebar) minmax(0, 1fr) fit-content(480px);
+}
+.assistant {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  max-width: 480px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+.assistant[hidden],
+.assistant-pane[hidden] {
+  display: none;
+}
+.assistant-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.assistant-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.assistant-tabs button {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+}
+.assistant-tabs button.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: var(--accent-soft);
+}
+.chat-head strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tab-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+.tab-form {
+  display: grid;
+  gap: 0.6rem;
+}
+.tab-form .search-input input {
+  padding: 0.65rem 0.8rem 0.65rem 2.4rem;
+}
+.tab-scroll .graph-canvas {
+  height: 340px;
+}
+.tab-scroll .results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.chat-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.answer-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+label.inline {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.nav-action {
+  justify-content: flex-start;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+}
+.nav-action.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  .shell.with-assistant {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assistant {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    height: auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* ───────── AI usage ───────── */
+.ai-row {
+  margin-bottom: 1.25rem;
+}
+.ai-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.ai-row-head h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.ai-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.ai-row .ai-cards {
+  margin-bottom: 0;
+}
+.ai-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.ai-card > div {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+.ai-card strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.ai-card small,
+.ai-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ai-card-ok .stat-icon {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.two-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.two-tables .panel,
+.usage-table {
+  min-width: 0;
+}
+.usage-table th.num,
+.usage-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.usage-table td.strong {
+  font-weight: 700;
+}
+.usage-table td.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+.hit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+.share {
+  display: inline-block;
+  width: 84px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--neutral-soft);
+  overflow: hidden;
+}
+.share > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.share-ok > span {
+  background: var(--ok);
+}
+.day-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 160px;
+  overflow-x: auto;
+}
+.day {
+  flex: 1 0 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3rem;
+}
+.day-bar {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.day-bar .paid {
+  background: var(--accent);
+}
+.day-bar .cached {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.day small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.usage-table th,
+.usage-table td {
+  padding: 0.7rem 0.9rem;
+}
+.share {
+  width: 64px;
+}
+.usage-table td:first-child {
+  min-width: 0;
+}
+.usage-table th,
+.usage-table td {
+  padding: 0.65rem 0.6rem;
+}
+.usage-table th:first-child,
+.usage-table td:first-child {
+  padding-left: 1.1rem;
+}
+.usage-table .share {
+  width: 44px;
+}
+.usage-table .hit {
+  gap: 0.35rem;
 }

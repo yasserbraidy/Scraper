@@ -1,26 +1,27 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useAsk, useSites } from '../../application/hooks';
-import type { AskMode, AskResponse } from '../../domain/models';
-import { ApiError } from '../../infrastructure/api/httpClient';
-import { AnswerView } from './AnswerView';
-import { Icon, Loading } from './common';
+import { useAsk, useSites } from '../../../application/hooks';
+import type { AskMode, AskResponse } from '../../../domain/models';
+import { ApiError } from '../../../infrastructure/api/httpClient';
+import { AnswerView } from '../AnswerView';
+import { Icon, Loading } from '../common';
 
 interface Turn {
   id: number;
   question: string;
+  mode: AskMode;
   result?: AskResponse;
   error?: string;
 }
 
 const SUGGESTIONS = ['Which Arbeitnow jobs need Kubernetes?', 'What does Camunda want in a Senior SRE?', 'Which companies hire in Berlin?'];
 
-/**
- * A chat popup docked to the right edge of every page. The conversation lives here (not in a page), so it survives navigation.
- * The panel is as wide as its content, within a minimum and a maximum.
- */
-export function ChatDock() {
-  const [open, setOpen] = useState(false);
+const MODE_HINT: Record<AskMode, string> = {
+  rag: 'RAG finds the most relevant passages and answers from them.',
+  graph: 'GraphRAG follows links between companies, skills and places, so it suits multi-step questions.',
+};
+
+/** The chat: questions answered only from the crawled pages, each claim cited. */
+export function AskTab({ active }: { active: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [question, setQuestion] = useState('');
   const [mode, setMode] = useState<AskMode>('rag');
@@ -30,34 +31,23 @@ export function ChatDock() {
   const next = useRef(1);
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
-  const { pathname } = useLocation();
 
   useEffect(() => {
-    if (open) input.current?.focus();
-  }, [open]);
+    if (active) input.current?.focus();
+  }, [active]);
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: 'end' });
   }, [turns, ask.isPending]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  // The Ask page is the full version of this chat.
-  if (pathname === '/ask') return null;
-
-  function send(text: string) {
+  function send(text: string, m: AskMode = mode) {
     const q = text.trim();
     if (!q || ask.isPending) return;
     const id = next.current++;
-    setTurns((t) => [...t, { id, question: q }]);
+    setTurns((t) => [...t, { id, question: q, mode: m }]);
     setQuestion('');
     ask.mutate(
-      { question: q, mode, site: mode === 'rag' && site ? site : undefined },
+      { question: q, mode: m, site: m === 'rag' && site ? site : undefined },
       {
         onSuccess: (result) => setTurns((t) => t.map((x) => (x.id === id ? { ...x, result } : x))),
         onError: (err) =>
@@ -73,38 +63,15 @@ export function ChatDock() {
     send(question);
   }
 
-  if (!open) {
-    return (
-      <button type="button" className="chat-fab primary" onClick={() => setOpen(true)} aria-label="Open the AI chat">
-        <Icon name="chat" />
-        Ask AI
-      </button>
-    );
-  }
+  const last = turns[turns.length - 1];
+  const otherMode: AskMode = last?.mode === 'rag' ? 'graph' : 'rag';
 
   return (
-    <aside className="chat-dock" role="dialog" aria-label="AI chat">
-      <header className="chat-head">
-        <div>
-          <strong>Ask the crawled data</strong>
-          <small>Every answer cites its sources.</small>
-        </div>
-        <div className="chat-head-actions">
-          {turns.length > 0 && (
-            <button type="button" className="small" onClick={() => setTurns([])} title="Start a new conversation">
-              Clear
-            </button>
-          )}
-          <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close the chat" title="Close (Esc)">
-            <Icon name="close" />
-          </button>
-        </div>
-      </header>
-
+    <>
       <div className="chat-body" aria-live="polite">
         {turns.length === 0 && (
           <div className="chat-empty">
-            <p>Ask about jobs, companies, skills or places. Try:</p>
+            <p>Ask about jobs, companies, skills or places. Answers come only from the crawled pages. Try:</p>
             {SUGGESTIONS.map((s) => (
               <button key={s} type="button" className="chip-btn" onClick={() => send(s)}>
                 {s}
@@ -125,6 +92,16 @@ export function ChatDock() {
             {!t.result && !t.error && <Loading label="Retrieving and answering…" />}
           </div>
         ))}
+        {last?.result && !ask.isPending && (
+          <div className="chat-actions">
+            <button type="button" className="small" onClick={() => send(last.question, otherMode)}>
+              Try again with {otherMode === 'graph' ? 'GraphRAG' : 'RAG'}
+            </button>
+            <button type="button" className="small" onClick={() => setTurns([])}>
+              New conversation
+            </button>
+          </div>
+        )}
         <div ref={end} />
       </div>
 
@@ -166,7 +143,8 @@ export function ChatDock() {
             Send
           </button>
         </div>
+        <small className="muted">{MODE_HINT[mode]}</small>
       </form>
-    </aside>
+    </>
   );
 }

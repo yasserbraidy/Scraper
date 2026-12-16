@@ -1,9 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { OpenAssistant } from './components/assistant/context';
 import { RequireRole } from './components/RequireRole';
 import { AiCostPage } from './pages/AiCostPage';
-import { AskPage } from './pages/AskPage';
-import { GraphPage } from './pages/GraphPage';
 import { ActivityPage } from './pages/ActivityPage';
 import { ChangesPage } from './pages/ChangesPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -11,7 +10,6 @@ import { DocumentPage } from './pages/DocumentPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { CrawlPage } from './pages/CrawlPage';
 import { LoginPage } from './pages/LoginPage';
-import { SearchPage } from './pages/SearchPage';
 
 export function App() {
   return (
@@ -29,9 +27,9 @@ export function App() {
         <Route path="jobs" element={<Navigate to="/" replace />} />
         <Route path="activity" element={<ActivityPage />} />
         <Route path="changes" element={<ChangesPage />} />
-        <Route path="search" element={<SearchPage />} />
-        <Route path="ask" element={<AskPage />} />
-        <Route path="graph" element={<GraphPage />} />
+        <Route path="search" element={<OpenAssistant tab="search" />} />
+        <Route path="ask" element={<OpenAssistant tab="ask" />} />
+        <Route path="graph" element={<OpenAssistant tab="graph" />} />
         <Route path="ai-cost" element={<AiCostPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="documents/:id" element={<DocumentPage />} />
