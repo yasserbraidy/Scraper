@@ -4,8 +4,8 @@
 `expected_answer`, `source_urls` (the pages that contain the answer) and `gold_status`.
 
 **The set is a draft.** Every question was drafted from the cleaned sample documents in `docs/sample-data/`, and the expected
-answers have to be checked against the live pages by a person. Every gold answer carries `"gold_status": "needs human check"` until a person has checked it;
-do not report results as final while any are unchecked. Gold evidence is by page URL; chunk ids exist only after indexing, so adding them needs a running, indexed stack. The unanswerable questions were chosen because the corpus
+answers have to be checked against the live pages by a person. Every gold answer carries a `gold_status`: `human checked` (a person compared it with the live page), `verified against stored chunks (auto)` (compared with the text in `page_chunks`, not by a person) or `needs human check`;
+do not report results as final while any are not `human checked`. Gold evidence is by page URL; chunk ids exist only after indexing, so adding them needs a running, indexed stack. The unanswerable questions were chosen because the corpus
 does not contain the answer.
 
 Run (needs the stack up and a key exported in the shell for the answer and judge calls):

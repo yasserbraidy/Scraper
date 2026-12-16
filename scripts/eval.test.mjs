@@ -60,7 +60,7 @@ test('eval/questions.json has the required mix of 30 questions', () => {
   );
   for (const q of qs) {
     assert.ok(q.id && q.question && q.expected_answer, q.id);
-    assert.equal(q.gold_status, 'needs human check', `${q.id} gold answer must be marked`);
+    assert.ok(['needs human check', 'verified against stored chunks (auto)', 'human checked'].includes(q.gold_status), `${q.id} gold answer must be marked`);
     assert.ok(q.category === 'unanswerable' || q.source_urls.length > 0, `${q.id} needs source urls`);
   }
 });
