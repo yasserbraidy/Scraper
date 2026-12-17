@@ -18,6 +18,13 @@ see [docs/test-site.md](docs/test-site.md).
 Relative times such as "2 hours ago" are never stored: `<time datetime>` elements are replaced by their absolute date and the sites' relative-time
 labels are removed, so a page is versioned only when its real content changes.
 
+## At a glance
+
+- **Crawler:** three real job boards (static, paginated, JavaScript-rendered), RabbitMQ jobs with retry and dead-letter queues, Redis-shared politeness state.
+- **Scaling (local test site, 737 pages):** 305 pages/min with 1 worker, 1,295 pages/min with 8 workers (4.26x; see [Benchmark](#benchmark)).
+- **RAG and GraphRAG:** cited answers over a fresh crawl indexed on 2026-12-16: 3,668 chunks, 2,109 graph nodes, 4,161 edges. Evaluated on 30 questions; the gold answers are auto-verified, not human-checked. Results, costs ($1.92 total model spend) and limits: [report/report.md](report/report.md).
+- **Quality gates:** CI runs format, build, .NET unit tests, client lint and tests, and a Docker end-to-end smoke test.
+
 | Part | Technology |
 |---|---|
 | API, workers, migrator | .NET 11, Clean Architecture, CQRS + Result pattern (MediatR), Repository pattern, EF Core |
